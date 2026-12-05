@@ -405,6 +405,9 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
       };
       setSession(s);
       goTo("PAY", s);
+      if (typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        window.location.href = data.qrData;
+      }
     } catch {
       setError({ message: "Couldn't reach the server. Check your connection and try again." });
     } finally {
@@ -802,6 +805,12 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                   </p>
 
                   {generalError}
+                  <a
+                    href={session.qrData}
+                    className="md:hidden w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#E86F1D] bg-[#FBF2E7] px-4 py-3 text-sm font-bold text-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
+                  >
+                    {hi ? "UPI ऐप से भुगतान करें" : "Pay using UPI App"}
+                  </a>
                   <button type="button" onClick={handlePaid} disabled={busy} className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed">
                     {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                     <span>{hi ? "मैंने भुगतान पूरा कर लिया है" : "I Have Completed the Payment"}</span>
