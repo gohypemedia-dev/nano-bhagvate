@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
-import { X, Heart, ShieldCheck, Copy, Check, Loader2, CheckCircle2, Award } from "lucide-react";
+import { X, Heart, ShieldCheck, Copy, Check, Loader2, CheckCircle2, Award, IndianRupee } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { MEMBERSHIP_PLANS, PRESET_AMOUNTS, formatINR } from "@/lib/donation-config";
 import {
@@ -692,9 +692,9 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
             {step === "PAY" && session && (
               // Phones: one compact column. Laptops (md+): QR card left, details and actions right,
               // so the whole step fits on screen without scrolling.
-              <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-6 md:items-center">
+              <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-x-6 md:gap-y-3 md:items-start">
                 {/* Payment card, styled after the Trust's printed UPI standee */}
-                <div className="rounded-2xl border-[3px] border-[#C9A24B] bg-white overflow-hidden shadow-sm">
+                <div className="order-2 md:order-1 md:row-span-2 rounded-2xl border-[3px] border-[#C9A24B] bg-white overflow-hidden shadow-sm">
                   <div className="flex flex-col items-center text-center px-3 pt-3 pb-2.5 md:px-4 md:pt-4 md:pb-3">
                     <div className="w-full flex items-center justify-center gap-2.5">
                       <div className="relative w-11 h-11 md:w-14 md:h-14 shrink-0 rounded-full border-[3px] md:border-4 border-[#14532D] bg-white overflow-hidden shadow">
@@ -732,7 +732,7 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                   </div>
                 </div>
 
-                <div className="space-y-3">
+                <div className="order-1 md:order-2 space-y-3">
                   {resumed && (
                     <p className="text-xs text-[#2B201A]/70 bg-[#FBF2E7] border border-[#E7D8C8] rounded-xl p-2.5">
                       {hi ? "पहले शुरू किए गए दान को जारी रख रहे हैं।" : "Continuing the donation you started earlier."}{" "}
@@ -803,36 +803,57 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
 
                   {generalError}
                   <div className="md:hidden space-y-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#2B201A]/60 text-center">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#2B201A]/60">
                       {hi ? "UPI ऐप चुनें" : "Pay directly with"}
                     </p>
-                    <div className="grid grid-cols-2 gap-2">
-                      <a
-                        href={session.qrData.replace(/^upi:\/\/pay\?/, "tez://upi/pay?")}
-                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
-                      >
-                        Google Pay
-                      </a>
-                      <a
-                        href={session.qrData.replace(/^upi:\/\/pay\?/, "phonepe://pay?")}
-                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
-                      >
-                        PhonePe
-                      </a>
-                      <a
-                        href={session.qrData.replace(/^upi:\/\/pay\?/, "paytmmp://pay?")}
-                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
-                      >
-                        Paytm
-                      </a>
-                      <a
-                        href={session.qrData}
-                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
-                      >
-                        {hi ? "अन्य UPI ऐप" : "Other UPI"}
-                      </a>
+                    <div className="flex flex-col gap-2">
+                      {[
+                        {
+                          label: "Google Pay",
+                          href: session.qrData.replace(/^upi:\/\/pay\?/, "tez://upi/pay?"),
+                          iconUrl: "https://cdn.simpleicons.org/googlepay/4285F4",
+                        },
+                        {
+                          label: "PhonePe",
+                          href: session.qrData.replace(/^upi:\/\/pay\?/, "phonepe://pay?"),
+                          iconUrl: "https://cdn.simpleicons.org/phonepe/5F259F",
+                        },
+                        {
+                          label: "Paytm",
+                          href: session.qrData.replace(/^upi:\/\/pay\?/, "paytmmp://pay?"),
+                          iconUrl: "https://cdn.simpleicons.org/paytm/002970",
+                        },
+                        {
+                          label: hi ? "अन्य UPI ऐप (BHIM आदि)" : "Other UPI App (BHIM, etc.)",
+                          href: session.qrData,
+                          iconUrl: null,
+                        },
+                      ].map((app) => (
+                        <a
+                          key={app.label}
+                          href={app.href}
+                          className="flex items-center justify-between rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3.5 py-2.5 text-sm font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF9F2] transition-colors"
+                        >
+                          <span className="flex items-center gap-3">
+                            {app.iconUrl ? (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img src={app.iconUrl} alt="" className="w-6 h-6 object-contain shrink-0" />
+                            ) : (
+                              <span className="w-6 h-6 rounded-md bg-[#2F5A43] text-white flex items-center justify-center shrink-0">
+                                <IndianRupee className="w-3.5 h-3.5" aria-hidden="true" />
+                              </span>
+                            )}
+                            <span>{app.label}</span>
+                          </span>
+                          <span className="text-[#2B201A]/40 text-base leading-none" aria-hidden="true">›</span>
+                        </a>
+                      ))}
                     </div>
                   </div>
+                </div>
+
+                <div className="order-3 md:order-3 space-y-3">
+                  {generalError}
                   <button type="button" onClick={handlePaid} disabled={busy} className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed">
                     {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                     <span>{hi ? "मैंने भुगतान पूरा कर लिया है" : "I Have Completed the Payment"}</span>
