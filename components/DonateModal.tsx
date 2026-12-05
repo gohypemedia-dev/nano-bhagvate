@@ -405,9 +405,6 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
       };
       setSession(s);
       goTo("PAY", s);
-      if (typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        window.location.href = data.qrData;
-      }
     } catch {
       setError({ message: "Couldn't reach the server. Check your connection and try again." });
     } finally {
@@ -805,12 +802,37 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                   </p>
 
                   {generalError}
-                  <a
-                    href={session.qrData}
-                    className="md:hidden w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#E86F1D] bg-[#FBF2E7] px-4 py-3 text-sm font-bold text-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
-                  >
-                    {hi ? "UPI ऐप से भुगतान करें" : "Pay using UPI App"}
-                  </a>
+                  <div className="md:hidden space-y-2">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#2B201A]/60 text-center">
+                      {hi ? "UPI ऐप चुनें" : "Pay directly with"}
+                    </p>
+                    <div className="grid grid-cols-2 gap-2">
+                      <a
+                        href={session.qrData.replace(/^upi:\/\/pay\?/, "tez://upi/pay?")}
+                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
+                      >
+                        Google Pay
+                      </a>
+                      <a
+                        href={session.qrData.replace(/^upi:\/\/pay\?/, "phonepe://pay?")}
+                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
+                      >
+                        PhonePe
+                      </a>
+                      <a
+                        href={session.qrData.replace(/^upi:\/\/pay\?/, "paytmmp://pay?")}
+                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
+                      >
+                        Paytm
+                      </a>
+                      <a
+                        href={session.qrData}
+                        className="inline-flex items-center justify-center rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3 py-2.5 text-xs font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#E86F1D] hover:text-white transition-colors"
+                      >
+                        {hi ? "अन्य UPI ऐप" : "Other UPI"}
+                      </a>
+                    </div>
+                  </div>
                   <button type="button" onClick={handlePaid} disabled={busy} className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed">
                     {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                     <span>{hi ? "मैंने भुगतान पूरा कर लिया है" : "I Have Completed the Payment"}</span>
