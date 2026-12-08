@@ -15,8 +15,43 @@ import {
   validateEmail,
   validateMobile,
   validateName,
+  parseRupees,
 } from "@/lib/validation/donation";
 import { cachedFetch } from "@/lib/client-cache";
+import { useSmoothScroll } from "@/components/animation/SmoothScrollProvider";
+
+// Links that open a UPI app with exactly the same payment details as the QR.
+// Android: an intent:// link hands the app the QR's own upi://pay URI, so the payee
+// (UPI ID, name, merchant code) and amount match what scanning would show.
+// iOS has no intents, so the app's own URL scheme is used with the same query.
+function upiAppLinks(qrData: string, hi: boolean) {
+  const query = qrData.replace(/^upi:\/\/pay\?/i, "");
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  const isAndroid = /android/i.test(ua);
+  const android = (pkg: string) => `intent://pay?${query}#Intent;scheme=upi;package=${pkg};end`;
+  return [
+    {
+      label: "Google Pay",
+      href: isAndroid ? android("com.google.android.apps.nbu.paisa.user") : `gpay://upi/pay?${query}`,
+      iconUrl: "https://cdn.simpleicons.org/googlepay/4285F4",
+    },
+    {
+      label: "PhonePe",
+      href: isAndroid ? android("com.phonepe.app") : `phonepe://pay?${query}`,
+      iconUrl: "https://cdn.simpleicons.org/phonepe/5F259F",
+    },
+    {
+      label: "Paytm",
+      href: isAndroid ? android("net.one97.paytm") : `paytmmp://pay?${query}`,
+      iconUrl: "https://cdn.simpleicons.org/paytm/002970",
+    },
+    {
+      label: hi ? "अन्य UPI ऐप (BHIM आदि)" : "Other UPI App (BHIM, etc.)",
+      href: qrData,
+      iconUrl: null,
+    },
+  ];
+}
 
 // SELECT → PAY (QR shown) → SUBMITTED (donor tapped "I have paid"; QR hidden, the Trust
 // is emailed a link to approve) → DONE (approved by the Trust, or matched to a bank alert).
@@ -81,7 +116,13 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
   const [resumed, setResumed] = useState(false);
   const [eventAmounts, setEventAmounts] = useState<number[] | null>(null);
 
-  const [selectedAmount, setSelectedAmount] = useState<number>(PRESET_AMOUNTS[0] ?? 1);
+  const [selectedAmount, setSelectedAmountRaw] = useState<number>(PRESET_AMOUNTS[0] ?? 1);
+  // What the donor sees in the editable amount box; kept in step with the presets.
+  const [amountText, setAmountText] = useState<string>(String(PRESET_AMOUNTS[0] ?? 1));
+  const setSelectedAmount = (amt: number) => {
+    setSelectedAmountRaw(amt);
+    setAmountText(amt > 0 ? String(amt) : "");
+  };
   const [planId, setPlanId] = useState<string>(MEMBERSHIP_PLANS[0].id);
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
@@ -162,6 +203,25 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
     }
   }
 
+  // Freeze the page behind the modal: pause Lenis smooth scrolling (it otherwise grabs
+  // the wheel and scrolls the website) and lock native scrolling too.
+  const { stop: stopPageScroll, start: startPageScroll } = useSmoothScroll();
+  useEffect(() => {
+    if (!donateModal.isOpen) return;
+    stopPageScroll();
+    const html = document.documentElement;
+    const prevHtml = html.style.overflow;
+    const prevBody = document.body.style.overflow;
+    html.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+      startPageScroll();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [donateModal.isOpen]);
+
   useEffect(() => {
     if (!donateModal.isOpen) return;
   const onKey = (e: KeyboardEvent) => e.key === "Escape" && handleClose();
@@ -199,7 +259,8 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
         ) {
           setEventAmounts(matched.customAmounts);
           if (!donateModal.amount) {
-            setSelectedAmount(matched.customAmounts[0]);
+            setSelectedAmountRaw(matched.customAmounts[0]);
+            setAmountText(String(matched.customAmounts[0]));
           }
         }
       })
@@ -495,7 +556,7 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
   const stepIndex = { SELECT: 0, PAY: 1, SUBMITTED: 1, DONE: 2 }[step];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-labelledby="donate-title">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-labelledby="donate-title" data-lenis-prevent>
       {/* Never taller than the screen: the body scrolls inside the card only if it really has to.
           The PAY step is wider on laptops so the QR and the actions sit side by side. */}
       <div
@@ -593,6 +654,32 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                         );
                       })}
                     </div>
+                    <label htmlFor="donate-custom-amount" className="block text-xs font-semibold text-[#2B201A]/80 mt-3 mb-1">
+                      {hi ? "या अपनी राशि दर्ज करें (₹)" : "Or enter your own amount (₹)"}
+                    </label>
+                    <div className="relative">
+                      <IndianRupee className="w-4 h-4 text-[#2B201A]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <input
+                        id="donate-custom-amount"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        maxLength={7}
+                        placeholder={hi ? "राशि" : "Amount"}
+                        value={amountText}
+                        onChange={(e) => {
+                          const text = e.target.value.replace(/\D/g, "").slice(0, 7);
+                          const amt = parseRupees(text) ?? 0;
+                          setAmountText(text);
+                          setSelectedAmountRaw(amt);
+                          if (error?.field === "amount" && validateAmount(amt, minAmount) === null) setError(null);
+                        }}
+                        onBlur={() => handleBlurField("amount")}
+                        aria-invalid={error?.field === "amount"}
+                        className="input-warm pl-9! tabular-nums"
+                      />
+                    </div>
+                    {fieldError("amount")}
                   </div>
                 )}
 
@@ -807,28 +894,7 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                       {hi ? "UPI ऐप चुनें" : "Pay directly with"}
                     </p>
                     <div className="flex flex-col gap-2">
-                      {[
-                        {
-                          label: "Google Pay",
-                          href: session.qrData.replace(/^upi:\/\/pay\?/, "tez://upi/pay?"),
-                          iconUrl: "https://cdn.simpleicons.org/googlepay/4285F4",
-                        },
-                        {
-                          label: "PhonePe",
-                          href: session.qrData.replace(/^upi:\/\/pay\?/, "phonepe://pay?"),
-                          iconUrl: "https://cdn.simpleicons.org/phonepe/5F259F",
-                        },
-                        {
-                          label: "Paytm",
-                          href: session.qrData.replace(/^upi:\/\/pay\?/, "paytmmp://pay?"),
-                          iconUrl: "https://cdn.simpleicons.org/paytm/002970",
-                        },
-                        {
-                          label: hi ? "अन्य UPI ऐप (BHIM आदि)" : "Other UPI App (BHIM, etc.)",
-                          href: session.qrData,
-                          iconUrl: null,
-                        },
-                      ].map((app) => (
+                      {upiAppLinks(session.qrData, hi).map((app) => (
                         <a
                           key={app.label}
                           href={app.href}
