@@ -230,7 +230,6 @@ export default function InitiativesPage() {
                       <h2 className="font-sans text-sm min-[380px]:text-[15px] sm:text-lg md:text-xl lg:text-[16px] xl:text-[19px] 2xl:text-[22px] font-bold text-[#E86F1D] uppercase tracking-normal sm:tracking-wide whitespace-nowrap">
                         {lang === "hi" ? item.titleHi : item.title}
                       </h2>
-                      <HeadingDivider align="left" className="!py-0" />
 
                       {/* 4. Description */}
                       <p className="text-sm sm:text-base text-[#2B201A]/85 font-sans leading-relaxed">

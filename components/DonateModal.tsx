@@ -46,9 +46,9 @@ function upiAppLinks(qrData: string, hi: boolean) {
       iconUrl: "https://cdn.simpleicons.org/paytm/002970",
     },
     {
-      label: hi ? "अन्य UPI ऐप (BHIM आदि)" : "Other UPI App (BHIM, etc.)",
-      href: qrData,
-      iconUrl: null,
+      label: "BHIM",
+      href: isAndroid ? android("in.org.npci.upiapp") : qrData,
+      iconUrl: "https://cdn.simpleicons.org/bhim/F47B20",
     },
   ];
 }
@@ -353,7 +353,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
       if (err) setError({ message: err, field: "email" });
       else if (error?.field === "email") setError(null);
     } else if (field === "mobile") {
-      const err = validateMobile(donorPhone, false);
+      const err = validateMobile(donorPhone, true);
       if (err) setError({ message: err, field: "mobile" });
       else if (error?.field === "mobile") setError(null);
     } else if (field === "amount" && !isMembership) {
@@ -384,7 +384,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
       return;
     }
 
-    const mobileErr = validateMobile(donorPhone, false);
+    const mobileErr = validateMobile(donorPhone, true);
     if (mobileErr) {
       setError({ message: mobileErr, field: "mobile" });
       document.getElementById("donate-mobile")?.focus();
@@ -631,7 +631,7 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                     <label className="block text-xs font-bold uppercase text-[#2B201A]/80 tracking-wider mb-2">
                       {hi ? "योगदान की राशि चुनें" : "Select Contribution Amount"}
                     </label>
-                    <div className="grid grid-cols-3 gap-2.5">
+                    <div className="grid grid-cols-3 gap-3">
                       {activePresetAmounts.map((amt) => {
                         const selected = selectedAmount === amt;
                         return (
@@ -643,10 +643,10 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                               setSelectedAmount(amt);
                               if (error?.field === "amount") setError(null);
                             }}
-                            className={`py-2.5 px-3 rounded-xl border text-sm font-bold transition-all ${
+                            className={`py-3.5 px-3 rounded-xl border text-base font-bold transition-all duration-150 cursor-pointer ${
                               selected
-                                ? "bg-[#E86F1D] text-white border-[#E86F1D] shadow-warm-sm"
-                                : "bg-[#FBF2E7] border-[#E7D8C8] text-[#2B201A] hover:border-[#E86F1D]"
+                                ? "bg-[#E86F1D] text-white border-[#E86F1D] shadow-warm-sm ring-2 ring-[#E86F1D]/25 scale-[1.02]"
+                                : "bg-[#FBF2E7]/80 border-[#E7D8C8] text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF5EA]"
                             }`}
                           >
                             {formatINR(amt)}
@@ -707,21 +707,21 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                   </div>
                   <div>
                     <label htmlFor="donate-mobile" className="block text-xs font-semibold text-[#2B201A]/80 mb-1">
-                      {hi ? "मोबाइल नंबर " : "Mobile Number "}
-                      <span className="font-normal text-[#2B201A]/50">({hi ? "वैकल्पिक" : "optional"})</span>
+                      {hi ? "मोबाइल नंबर *" : "Mobile Number *"}
                     </label>
                     <input
                       id="donate-mobile"
                       type="tel"
                       autoComplete="tel"
                       inputMode="numeric"
+                      required
                       maxLength={10}
                       placeholder="+91"
                       value={donorPhone}
                       onChange={(e) => {
                         const sanitized = e.target.value.replace(/\D/g, "").slice(0, 10);
                         setDonorPhone(sanitized);
-                        if (error?.field === "mobile" && validateMobile(sanitized, false) === null) setError(null);
+                        if (error?.field === "mobile" && validateMobile(sanitized, true) === null) setError(null);
                       }}
                       onBlur={() => handleBlurField("mobile")}
                       className="input-warm"
@@ -820,15 +820,6 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                 </div>
 
                 <div className="order-1 md:order-2 space-y-3">
-                  {resumed && (
-                    <p className="text-xs text-[#2B201A]/70 bg-[#FBF2E7] border border-[#E7D8C8] rounded-xl p-2.5">
-                      {hi ? "पहले शुरू किए गए दान को जारी रख रहे हैं।" : "Continuing the donation you started earlier."}{" "}
-                      <button type="button" onClick={resetAll} className="font-bold text-[#E86F1D] underline underline-offset-2">
-                        {hi ? "नया दान शुरू करें" : "Start a new donation"}
-                      </button>
-                    </p>
-                  )}
-
                   {session.membership && (
                     <p className="text-xs text-[#2B201A]/75">
                       <strong>{localizeProgramName(session.program, hi)}</strong>:{" "}
@@ -889,11 +880,11 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                   </p>
 
                   {generalError}
-                  <div className="md:hidden space-y-2">
+                  <div className="space-y-2">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#2B201A]/60">
                       {hi ? "UPI ऐप चुनें" : "Pay directly with"}
                     </p>
-                    <div className="flex flex-col gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {upiAppLinks(session.qrData, hi).map((app) => (
                         <a
                           key={app.label}
@@ -901,7 +892,12 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                           className="flex items-center justify-between rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3.5 py-2.5 text-sm font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF9F2] transition-colors"
                         >
                           <span className="flex items-center gap-3">
-                            {app.iconUrl ? (
+                            {app.label === "BHIM" ? (
+                              <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+                                <path fill="#F47B20" d="M12.5 3L5 19.5h4.2l7.5-16.5z" />
+                                <path fill="#008C45" d="M16.5 5.5L9.5 21h4.2l7-15.5z" />
+                              </svg>
+                            ) : app.iconUrl ? (
                               /* eslint-disable-next-line @next/next/no-img-element */
                               <img src={app.iconUrl} alt="" className="w-6 h-6 object-contain shrink-0" />
                             ) : (

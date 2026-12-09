@@ -84,10 +84,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col shrink-0 justify-center">
-              <span className="font-editorial text-[13px] lg:text-[14px] xl:text-[17px] 2xl:text-xl font-bold tracking-tight text-[#2B201A] leading-tight group-hover:text-[#E86F1D] transition-colors whitespace-nowrap">
+              <span className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight group-hover:text-[#E86F1D] transition-colors whitespace-nowrap">
                 NAMO BHAGWATE
               </span>
-              <span className="text-[8px] lg:text-[8.5px] xl:text-[10.5px] 2xl:text-xs font-extrabold tracking-[0.12em] xl:tracking-[0.14em] text-[#B8893E] uppercase whitespace-nowrap">
+              <span className="text-[18px] font-extrabold tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap">
                 VASUDEVAYA TRUST
               </span>
             </div>
@@ -187,10 +187,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col min-w-0 shrink">
-              <span className="font-editorial text-sm sm:text-base font-bold tracking-tight text-[#2B201A] leading-tight truncate">
+              <span className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
                 NAMO BHAGWATE
               </span>
-              <span className="text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.12em] text-[#B8893E] uppercase truncate">
+              <span className="text-[18px] font-extrabold tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap">
                 VASUDEVAYA TRUST
               </span>
             </div>
@@ -290,10 +290,10 @@ export default function Header() {
                     />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-xs font-bold text-[#2B201A] leading-tight">
+                    <h3 className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
                       NAMO BHAGWATE
                     </h3>
-                    <p className="text-[8px] font-bold tracking-widest text-[#B8893E] uppercase">
+                    <p className="text-[18px] font-extrabold tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap">
                       VASUDEVAYA TRUST
                     </p>
                   </div>

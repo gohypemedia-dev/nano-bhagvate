@@ -1,6 +1,6 @@
 // Shared by the donate modal and the API. Contains no secrets.
 
-export const PRESET_AMOUNTS = [1, 5, 10, 499, 999, 2100, 5100, 11000];
+export const PRESET_AMOUNTS = [101, 501, 1001];
 
 // Membership prices live here so the server, not the browser, decides what a plan costs.
 // Shown on the membership page's plan cards and printed on the membership certificate:
