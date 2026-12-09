@@ -58,6 +58,8 @@ model Donation {
   donorName          String
   donorEmail         String
   donorMobile        String?
+  aadhaarNumber      String?
+  photoUrl           String?
   amountPaise        Int
   currency           String              @default("INR")
   status             DonationStatus      @default(PENDING_PAYMENT)
@@ -351,6 +353,7 @@ model Member {
   state            String?
   pincode          String?
   photoUrl         String?
+  aadhaarNumber    String?
   validUntil       DateTime?
   userId           String?
   createdAt        DateTime  @default(now())

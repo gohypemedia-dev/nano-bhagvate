@@ -27,6 +27,7 @@ import {
 
 export default function MembershipPage() {
   const { lang, openDonateModal } = useApp();
+  const [aadhaarNumber, setAadhaarNumber] = useState("");
   const [planId, setPlanId] = useState<string>(MEMBERSHIP_PLANS[0].id);
   const [formData, setFormData] = useState({
     fullName: "",
@@ -352,7 +353,11 @@ export default function MembershipPage() {
 
                   <div className="card-action">
                     <button
-                      onClick={() => openDonateModal(lang === "hi" ? tier.nameHi : tier.name, tier.price, true)}
+                      onClick={() => {
+                        const matched = MEMBERSHIP_PLANS.find((p) => p.price === tier.price);
+                        if (matched) setPlanId(matched.id);
+                        document.getElementById("membership-registration")?.scrollIntoView({ behavior: "smooth" });
+                      }}
                       className={tier.buttonStyle}
                     >
                       {lang === "hi" ? `सदस्यता लें — ₹${tier.price.toLocaleString("en-IN")}` : `Join Now — ₹${tier.price.toLocaleString("en-IN")}`}
@@ -517,7 +522,7 @@ export default function MembershipPage() {
       </SectionReveal>
 
       {/* MEMBERSHIP REGISTRATION FORM */}
-      <section className="section-py bg-[#FBF2E7]/60 border-t border-[#E7D8C8]">
+      <section id="membership-registration" className="section-py bg-[#FBF2E7]/60 border-t border-[#E7D8C8]">
         <div className="page-container max-w-4xl space-y-8">
           {/* Form Card (White Background) */}
           <div className="p-6 sm:p-10 space-y-8 bg-white border border-[#E7D8C8] rounded-[24px] shadow-sm">
@@ -771,8 +776,21 @@ export default function MembershipPage() {
                     />
                   </div>
 
-                  {/* Empty 3rd Column for exact 3-col alignment */}
-                  <div className="hidden sm:block" />
+                  <div>
+                    <label htmlFor="mem-aadhaar" className="block text-xs font-bold text-[#1F1712] mb-1.5">
+                      {lang === "hi" ? "आधार नंबर (वैकल्पिक)" : "Aadhaar Number (optional)"}
+                    </label>
+                    <input
+                      id="mem-aadhaar"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={12}
+                      placeholder={lang === "hi" ? "12 अंकों का आधार नंबर" : "12-digit Aadhaar Number"}
+                      value={aadhaarNumber}
+                      onChange={(e) => setAadhaarNumber(e.target.value.replace(/\D/g, "").slice(0, 12))}
+                      className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] focus:border-[#E86F1D] focus:ring-1 focus:ring-[#E86F1D] rounded-lg text-sm text-[#1F1712] placeholder:text-[#9CA3AF] outline-none transition-all tabular-nums"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -869,8 +887,21 @@ export default function MembershipPage() {
                     />
                   </div>
 
-                  {/* Empty 3rd Column for exact 3-col alignment */}
-                  <div className="hidden sm:block" />
+                  <div>
+                    <label htmlFor="mem-aadhaar" className="block text-xs font-bold text-[#1F1712] mb-1.5">
+                      {lang === "hi" ? "आधार नंबर (वैकल्पिक)" : "Aadhaar Number (optional)"}
+                    </label>
+                    <input
+                      id="mem-aadhaar"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={12}
+                      placeholder={lang === "hi" ? "12 अंकों का आधार नंबर" : "12-digit Aadhaar Number"}
+                      value={aadhaarNumber}
+                      onChange={(e) => setAadhaarNumber(e.target.value.replace(/\D/g, "").slice(0, 12))}
+                      className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] focus:border-[#E86F1D] focus:ring-1 focus:ring-[#E86F1D] rounded-lg text-sm text-[#1F1712] placeholder:text-[#9CA3AF] outline-none transition-all tabular-nums"
+                    />
+                  </div>
                 </div>
 
                 {/* Row 3: Occupation, Occupation Details, Empty Col (3 Equal Columns) */}
@@ -912,8 +943,21 @@ export default function MembershipPage() {
                     />
                   </div>
 
-                  {/* Empty 3rd Column for exact 3-col alignment */}
-                  <div className="hidden sm:block" />
+                  <div>
+                    <label htmlFor="mem-aadhaar" className="block text-xs font-bold text-[#1F1712] mb-1.5">
+                      {lang === "hi" ? "आधार नंबर (वैकल्पिक)" : "Aadhaar Number (optional)"}
+                    </label>
+                    <input
+                      id="mem-aadhaar"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={12}
+                      placeholder={lang === "hi" ? "12 अंकों का आधार नंबर" : "12-digit Aadhaar Number"}
+                      value={aadhaarNumber}
+                      onChange={(e) => setAadhaarNumber(e.target.value.replace(/\D/g, "").slice(0, 12))}
+                      className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] focus:border-[#E86F1D] focus:ring-1 focus:ring-[#E86F1D] rounded-lg text-sm text-[#1F1712] placeholder:text-[#9CA3AF] outline-none transition-all tabular-nums"
+                    />
+                  </div>
                 </div>
               </div>
 

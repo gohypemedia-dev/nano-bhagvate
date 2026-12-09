@@ -30,6 +30,14 @@ export async function POST(request: Request) {
     const issue = parsed.error.issues[0];
     return jsonError(issue?.message ?? "Please check your details.", 400, { field: issue?.path[0] });
   }
+  const aadhaarNumber =
+    typeof body?.aadhaarNumber === "string" && /^\d{12}$/.test(body.aadhaarNumber.trim())
+      ? body.aadhaarNumber.trim()
+      : null;
+  const photoUrl =
+    typeof body?.photoUrl === "string" && body.photoUrl.startsWith("data:image/") && body.photoUrl.length <= 400_000
+      ? body.photoUrl
+      : null;
 
   const { name, email, mobile, program, amount, planId } = parsed.data;
   const user = await getCurrentUser();
@@ -75,12 +83,29 @@ export async function POST(request: Request) {
           donorName: name,
           donorEmail: email,
           donorMobile: mobile || null,
+          aadhaarNumber,
+          photoUrl,
           amountPaise,
           upiUri,
           submitTokenHash,
           approvalTokenHash: sha256(approveToken),
         },
       });
+      if (plan && photoUrl) {
+        await prisma.member.create({
+          data: {
+            name,
+            email,
+            phone: mobile || null,
+            tier: plan.id.toUpperCase(),
+            role: `${plan.name.replace(/\s*Membership$/i, "")} Member`,
+            status: "ACTIVE",
+            photoUrl,
+            aadhaarNumber,
+            userId: user?.id ?? null,
+          },
+        }).catch((e) => console.error("[donations] member create failed:", e));
+      }
       // Tell the approvers right away, so they can approve as soon as the money shows up
       // in the UPI app, whether or not the donor taps "I have completed the payment".
       const approveUrl = approvalLink(request, approveToken);

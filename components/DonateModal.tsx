@@ -127,6 +127,34 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
   const [donorPhone, setDonorPhone] = useState("");
+  const [aadhaarNumber, setAadhaarNumber] = useState("");
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      setPhotoUrl(null);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onload = () => {
+        const maxW = 400;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          setPhotoUrl(canvas.toDataURL("image/jpeg", 0.8));
+        }
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -432,7 +460,11 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
       const res = await fetch("/api/donations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          ...payload,
+          ...(isMembership && aadhaarNumber.trim() ? { aadhaarNumber: aadhaarNumber.trim() } : {}),
+          ...(isMembership && photoUrl ? { photoUrl } : {}),
+        }),
       });
       if (!res.ok) {
         const errObj = await readError(res);
@@ -754,6 +786,40 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                     {hi ? "भुगतान सत्यापन के बाद आपकी पावती और रसीद यहाँ भेजी जाएगी।" : "Your confirmation will be sent here after we verify the payment."}
                   </p>
                 </div>
+
+                {isMembership && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="donate-aadhaar" className="block text-xs font-semibold text-[#2B201A]/80 mb-1">
+                        {hi ? "आधार नंबर " : "Aadhaar Number "}
+                        <span className="font-normal text-[#2B201A]/50">({hi ? "वैकल्पिक" : "optional"})</span>
+                      </label>
+                      <input
+                        id="donate-aadhaar"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={12}
+                        placeholder={hi ? "12 अंकों का आधार नंबर" : "12-digit Aadhaar"}
+                        value={aadhaarNumber}
+                        onChange={(e) => setAadhaarNumber(e.target.value.replace(/\D/g, "").slice(0, 12))}
+                        className="input-warm tabular-nums"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="donate-photo" className="block text-xs font-semibold text-[#2B201A]/80 mb-1">
+                        {hi ? "फोटो अपलोड करें " : "Your Photo "}
+                        <span className="font-normal text-[#2B201A]/50">({hi ? "वैकल्पिक" : "optional"})</span>
+                      </label>
+                      <input
+                        id="donate-photo"
+                        type="file"
+                        accept="image/*"
+                        onChange={handlePhotoChange}
+                        className="block w-full text-xs text-[#2B201A]/75 file:mr-2.5 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#FBF2E7] file:text-[#E86F1D] hover:file:bg-[#F5E6D3] cursor-pointer border border-[#E7D8C8] rounded-xl bg-white p-1"
+                      />
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-start gap-2 text-xs text-[#2B201A]/70 bg-[#FBF2E7] p-3 rounded-xl border border-[#E7D8C8]">
                   <ShieldCheck className="w-4 h-4 text-[#2F5A43] shrink-0 mt-0.5" />

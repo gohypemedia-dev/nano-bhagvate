@@ -16,6 +16,26 @@ export default function MemberCarousel() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
   const [isHovered, setIsHovered] = useState(false);
+  const [allMembers, setAllMembers] = useState<Member[]>(membersData);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/members")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active || !Array.isArray(data?.members) || data.members.length === 0) return;
+        const dbMembers: Member[] = data.members.map((m: { name: string; role?: string | null; tier?: string; photoUrl: string }) => ({
+          name: m.name,
+          role: m.role || (m.tier ? `${m.tier} Member` : "Member"),
+          image: m.photoUrl,
+        }));
+        setAllMembers([...membersData, ...dbMembers]);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -48,7 +68,7 @@ export default function MemberCarousel() {
       {/* Carousel Viewport (Fractional basis so exact cards fit without right cutoff) */}
       <div className="overflow-hidden py-1" ref={emblaRef}>
         <div className="flex -ml-3 sm:-ml-4 touch-pan-y">
-          {membersData.map((member: Member, idx: number) => (
+          {allMembers.map((member: Member, idx: number) => (
             <div
               key={`${member.name}-${idx}`}
               className="pl-3 sm:pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6 min-w-0 shrink-0"
