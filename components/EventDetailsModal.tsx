@@ -328,7 +328,7 @@ export default function EventDetailsModal({
                 {scheduleList.map((item, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg bg-white border border-[#EFE5D8] px-3.5 py-2.5 hover:border-[#E86F1D]/50 transition-colors shadow-2xs flex items-center justify-between gap-3"
+                    className="rounded-lg bg-white border border-[#EFE5D8] px-3 sm:px-3.5 py-2.5 hover:border-[#E86F1D]/50 transition-colors shadow-2xs flex flex-wrap items-center justify-between gap-2 sm:gap-3"
                   >
                     {/* Left: Date & Day Badge */}
                     <div className="flex items-center gap-2">
@@ -458,7 +458,7 @@ export default function EventDetailsModal({
                     : undefined
                 );
               }}
-              className="flex-1 sm:flex-initial px-5 py-2 rounded-lg bg-[#E86F1D] hover:bg-[#D25E12] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap active:scale-95"
+              className="flex-1 sm:flex-initial px-3 sm:px-5 py-2 rounded-lg bg-[#E86F1D] hover:bg-[#D25E12] text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer text-center leading-tight active:scale-95"
             >
               <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
               <span>{lang === "hi" ? "सहयोग / पंजीकरण करें" : "Register / Support Event"}</span>

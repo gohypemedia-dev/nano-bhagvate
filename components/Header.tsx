@@ -187,26 +187,17 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col min-w-0 shrink">
-              <span className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
+              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] lg:tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap truncate">
                 NAMO BHAGWATE
               </span>
-              <span className="text-[18px] font-extrabold tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap">
+              <span className="text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-extrabold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] lg:tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap truncate">
                 VASUDEVAYA TRUST
               </span>
             </div>
           </Link>
 
-          {/* Mobile Controls: Orange Donate Button (ALWAYS VISIBLE per PM Audit) + Language + Cart + Account + Hamburger */}
+          {/* Mobile Controls: Language + Cart + Hamburger (Donate & Account are inside the menu drawer) */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            {/* Always visible orange donate button on mobile/tablet */}
-            <button
-              onClick={() => openDonateModal("General Donation")}
-              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 bg-[#E86F1D] hover:bg-[#D25E12] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm transition-all shrink-0 cursor-pointer"
-            >
-              <Heart className="w-3.5 h-3.5 fill-current" />
-              <span className="hidden xs:inline sm:inline">{lang === "hi" ? "दान" : "Donate"}</span>
-            </button>
-
             {/* Language Toggle */}
             <button
               onClick={() => setLang(lang === "en" ? "hi" : "en")}
@@ -230,28 +221,6 @@ export default function Header() {
                 </span>
               )}
             </button>
-
-            {/* Account Icon (Instant 0ms render) */}
-            {user ? (
-              <Link
-                href="/account"
-                className="p-1.5 sm:p-2 rounded-lg min-h-[36px] min-w-[36px] flex items-center justify-center border border-[#B8893E] bg-[#FBF2E7] text-[#E86F1D] cursor-pointer"
-                aria-label="Account"
-                title={user.name}
-              >
-                <User className="w-4 h-4" />
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={() => openAuthModal()}
-                className="p-1.5 sm:p-2 rounded-lg min-h-[36px] min-w-[36px] flex items-center justify-center border border-[#E7D8C8] text-[#2B201A] cursor-pointer"
-                aria-label={lang === "hi" ? "साइन इन करें" : "Sign in"}
-                title={lang === "hi" ? "साइन इन करें" : "Sign in"}
-              >
-                <User className="w-4 h-4" />
-              </button>
-            )}
 
             {/* Mobile Hamburger Toggle */}
             <button
