@@ -13,14 +13,14 @@ interface PreloaderProps {
 
 export default function Preloader({
   oncePerSession = true,
-  minDuration = 1400,
+  minDuration = 450,
 }: PreloaderProps) {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Check session storage if oncePerSession is active (bypassed in development for easy inspection)
-    if (oncePerSession && typeof window !== "undefined" && process.env.NODE_ENV !== "development") {
+    // Check session storage if oncePerSession is active
+    if (oncePerSession && typeof window !== "undefined") {
       const alreadyLoaded = sessionStorage.getItem("nbv_preloader_seen");
       if (alreadyLoaded) {
         setLoading(false);
@@ -56,7 +56,7 @@ export default function Preloader({
           if (oncePerSession && typeof window !== "undefined") {
             sessionStorage.setItem("nbv_preloader_seen", "true");
           }
-        }, 220);
+        }, 80);
       }
     };
 
@@ -77,7 +77,7 @@ export default function Preloader({
           exit={{
             y: "-100%",
             transition: {
-              duration: 0.95,
+              duration: 0.45,
               ease: [0.76, 0, 0.24, 1], // Modern luxury curtain easing curve
             },
           }}
