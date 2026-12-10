@@ -19,21 +19,59 @@ export async function GET(request: Request) {
     where.status = status;
   }
 
-  const orders = await prisma.order.findMany({
-    where,
-    include: {
-      items: true,
-      user: {
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          phone: true,
+  const [orders, ebookDonations] = await Promise.all([
+    prisma.order.findMany({
+      where,
+      include: {
+        items: true,
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            phone: true,
+          },
         },
       },
-    },
-    orderBy: { createdAt: "desc" },
-  });
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.donation.findMany({
+      where: {
+        OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }],
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
 
-  return Response.json({ orders });
+  const mappedEbooks = ebookDonations.map((d) => ({
+    id: d.id,
+    orderNumber: d.donationId,
+    shippingName: d.donorName,
+    shippingEmail: d.donorEmail,
+    shippingPhone: d.donorMobile || "",
+    shippingAddress: "Digital Download (E-Book PDF)",
+    totalAmount: Math.round(d.amountPaise / 100),
+    currency: d.currency,
+    status: d.status === "VERIFIED" ? "DELIVERED" : "PENDING",
+    paymentStatus: d.status === "VERIFIED" ? "PAID" : "PENDING",
+    paymentMethod: "UPI",
+    createdAt: d.createdAt,
+    updatedAt: d.verifiedAt ?? d.createdAt,
+    items: [
+      {
+        id: d.id,
+        title: d.program || "E-Book (PDF)",
+        quantity: 1,
+        price: Math.round(d.amountPaise / 100),
+      },
+    ],
+    user: {
+      id: d.userId || d.id,
+      name: d.donorName,
+      email: d.donorEmail,
+      phone: d.donorMobile,
+    },
+  }));
+
+  return Response.json({ orders: [...mappedEbooks, ...orders] });
 }
