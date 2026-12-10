@@ -57,6 +57,11 @@ export default async function AdminOrdersPage() {
         price: Math.round(d.amountPaise / 100),
       },
     ],
+    user: {
+      name: d.donorName,
+      email: d.donorEmail,
+      phone: d.donorMobile,
+    },
   }));
 
   const serializedOrders = orders.map((o) => ({
