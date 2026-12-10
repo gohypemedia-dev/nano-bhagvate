@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       videoProvider: data.videoProvider || null,
       focalPoint: data.focalPoint || null,
       aspectRatio: data.aspectRatio || (data.type === "VIDEO" ? "16/9" : null),
-      displayOrder: data.displayOrder === 0 ? firstOrder : data.displayOrder,
+      displayOrder: firstOrder,
       date: data.date || null,
       isActive: data.isActive,
     },
