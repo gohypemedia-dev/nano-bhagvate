@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -17,6 +18,21 @@ export default function AdminNav() {
   const router = useRouter();
   const pathname = usePathname();
   const { pendingPath, navigate } = useAdminNavigation();
+  const [pendingOrdersCount, setPendingOrdersCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/orders?paymentStatus=PENDING")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !Array.isArray(data?.orders)) return;
+        setPendingOrdersCount(data.orders.filter((o: { paymentStatus?: string }) => o.paymentStatus === "PENDING").length);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   // Active state tracks optimistic pending path immediately on click (0ms switch)
   const effectivePath = pendingPath ? pendingPath.split("?")[0] : pathname;
@@ -52,6 +68,7 @@ export default function AdminNav() {
       label: "Book Orders",
       active: isOrders,
       icon: Package,
+      badge: pendingOrdersCount,
     },
     {
       href: "/admin/events",
@@ -106,6 +123,11 @@ export default function AdminNav() {
               <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             )}
             <span>{link.label}</span>
+            {"badge" in link && typeof link.badge === "number" && link.badge > 0 && (
+              <span className="ml-0.5 px-1.5 py-0.5 text-[10px] font-extrabold leading-none rounded-full bg-[#E86F1D] text-white">
+                {link.badge}
+              </span>
+            )}
           </Link>
         );
       })}

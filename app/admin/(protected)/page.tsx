@@ -92,6 +92,7 @@ export default async function AdminDashboard({
 
   const where: Prisma.DonationWhereInput = {
     ...typeWhere,
+    NOT: { OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }] },
     ...(status ? { status } : {}),
     ...(q
       ? {
