@@ -33,7 +33,32 @@ export async function PATCH(
   });
 
   if (!existing) {
-    return jsonError("Order not found.", 404);
+    const ebookDonation = await prisma.donation.findUnique({ where: { id } });
+    if (!ebookDonation) {
+      return jsonError("Order not found.", 404);
+    }
+    const nextDonationStatus =
+      parsed.data.paymentStatus === "PAID" || parsed.data.status === "DELIVERED"
+        ? "VERIFIED"
+        : parsed.data.paymentStatus === "FAILED" || parsed.data.status === "CANCELLED"
+        ? "REJECTED"
+        : ebookDonation.status;
+    const updatedDonation = await prisma.donation.update({
+      where: { id },
+      data: {
+        status: nextDonationStatus,
+        verifiedAt: nextDonationStatus === "VERIFIED" ? new Date() : ebookDonation.verifiedAt,
+        rejectedAt: nextDonationStatus === "REJECTED" ? new Date() : ebookDonation.rejectedAt,
+      },
+    });
+    return Response.json({
+      order: {
+        id: updatedDonation.id,
+        orderNumber: updatedDonation.donationId,
+        status: updatedDonation.status === "VERIFIED" ? "DELIVERED" : "PLACED",
+        paymentStatus: updatedDonation.status === "VERIFIED" ? "PAID" : "PENDING",
+      },
+    });
   }
 
   const status = parsed.data.status ?? existing.status;
