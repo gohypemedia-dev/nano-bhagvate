@@ -27,15 +27,44 @@ export async function GET() {
     return jsonError("Unauthorized. Please log in.", 401);
   }
 
-  const orders = await prisma.order.findMany({
-    where: { userId: user.id },
-    include: {
-      items: true,
-    },
-    orderBy: { createdAt: "desc" },
-  });
+  const [orders, ebookDonations] = await Promise.all([
+    prisma.order.findMany({
+      where: { userId: user.id },
+      include: {
+        items: true,
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.donation.findMany({
+      where: {
+        status: "VERIFIED",
+        AND: [
+          { OR: [{ userId: user.id }, { donorEmail: user.email }] },
+          { OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }] },
+        ],
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
 
-  return Response.json({ orders });
+  const ebookOrders = ebookDonations.map((d) => ({
+    id: d.id,
+    orderNumber: d.donationId,
+    status: "DELIVERED",
+    totalAmount: Math.round(d.amountPaise / 100),
+    createdAt: d.createdAt,
+    isEbook: true,
+    items: [
+      {
+        id: d.id,
+        title: d.program || "E-Book (PDF): Guide to Sugarcane Farming in North India",
+        quantity: 1,
+        price: Math.round(d.amountPaise / 100),
+      },
+    ],
+  }));
+
+  return Response.json({ orders: [...ebookOrders, ...orders] });
 }
 
 const createOrderSchema = z.object({

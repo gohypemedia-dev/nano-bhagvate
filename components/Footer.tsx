@@ -30,10 +30,10 @@ export default function Footer() {
                 />
               </div>
               <div className="flex flex-col justify-center">
-                <h3 className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
+                <h3 className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#E86F1D] leading-tight whitespace-nowrap">
                   {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
                 </h3>
-                <p className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#2B201A] uppercase leading-tight whitespace-nowrap">
+                <p className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
                   {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
                 </p>
               </div>

@@ -41,9 +41,16 @@ export default async function AdminUserPage({ params, searchParams }: {
   if (!user) notFound();
   const now = new Date();
   const donationWhere = userDonationsWhere(user);
-  const [donationCount, orderCount, activityCount, activeSessions, verified, paidOrders, lastSignIn, members] = await Promise.all([
-    prisma.donation.count({ where: donationWhere }),
+  const nonEbookDonationWhere = {
+    AND: [donationWhere, { NOT: { OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }] } }],
+  };
+  const ebookDonationWhere = {
+    AND: [donationWhere, { OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }] }],
+  };
+  const [donationCount, rawOrderCount, ebookOrderCount, activityCount, activeSessions, verified, paidOrders, lastSignIn, members] = await Promise.all([
+    prisma.donation.count({ where: nonEbookDonationWhere }),
     prisma.order.count({ where: { userId: id } }),
+    prisma.donation.count({ where: ebookDonationWhere }),
     prisma.userActivity.count({ where: { userId: id } }),
     prisma.userSession.count({ where: { userId: id, expiresAt: { gt: now } } }),
     prisma.donation.aggregate({ where: { AND: [donationWhere, { status: "VERIFIED", currency: "INR" }] }, _sum: { amountPaise: true } }),
@@ -53,15 +60,33 @@ export default async function AdminUserPage({ params, searchParams }: {
       id: true, userId: true, name: true, tier: true, status: true, role: true, validUntil: true, createdAt: true,
     } }),
   ]);
+  const orderCount = rawOrderCount + ebookOrderCount;
   const total = tab === "donations" ? donationCount : tab === "orders" ? orderCount : tab === "activity" ? activityCount : 0;
   const page = Math.min(pageNumber(query.page), Math.max(1, Math.ceil(total / USER_PAGE_SIZE)));
   const recent = tab === "overview";
   const pagination = { skip: recent ? 0 : (page - 1) * USER_PAGE_SIZE, take: recent ? 10 : USER_PAGE_SIZE };
-  const [donations, orders, activities] = await Promise.all([
-    tab === "donations" || recent ? prisma.donation.findMany({ where: donationWhere, orderBy: [{ createdAt: "desc" }, { id: "desc" }], ...pagination, select: donationSelect }) : [],
+  const [donations, rawOrders, ebookDonations, activities] = await Promise.all([
+    tab === "donations" || recent ? prisma.donation.findMany({ where: nonEbookDonationWhere, orderBy: [{ createdAt: "desc" }, { id: "desc" }], ...pagination, select: donationSelect }) : [],
     tab === "orders" || recent ? prisma.order.findMany({ where: { userId: id }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], ...pagination, select: orderSelect }) : [],
+    tab === "orders" || recent ? prisma.donation.findMany({ where: ebookDonationWhere, orderBy: [{ createdAt: "desc" }, { id: "desc" }], ...pagination, select: donationSelect }) : [],
     tab === "activity" || recent ? prisma.userActivity.findMany({ where: { userId: id }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], ...pagination, select: { id: true, type: true, provider: true, createdAt: true } }) : [],
   ]);
+  const mappedEbookOrders = ebookDonations.map((d) => ({
+    id: d.id,
+    orderNumber: d.donationId,
+    totalAmount: Math.round(d.amountPaise / 100),
+    currency: d.currency,
+    status: d.status === "VERIFIED" ? "DELIVERED" : d.status,
+    paymentStatus: d.status === "VERIFIED" ? "PAID" : "PENDING",
+    paymentMethod: "UPI",
+    refundStatus: null,
+    refundReference: null,
+    refundedAt: null,
+    createdAt: d.createdAt,
+    updatedAt: d.verifiedAt ?? d.createdAt,
+    items: [{ id: d.id, title: d.program || "E-Book (PDF)", quantity: 1 }],
+  }));
+  const orders = [...mappedEbookOrders, ...rawOrders];
   const member = members.find((m) => m.userId === id) ?? members[0];
   const tier = member?.tier ?? user.membershipTier;
   const memberStatus = member?.validUntil && member.validUntil < now ? "EXPIRED" : member?.status ?? user.membershipStatus;

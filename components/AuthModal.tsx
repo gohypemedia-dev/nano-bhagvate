@@ -120,10 +120,10 @@ export default function AuthModal() {
                 />
               </div>
               <div className="flex flex-col shrink-0 min-w-0 pr-1">
-                <span className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
+                <span className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#E86F1D] leading-tight whitespace-nowrap">
                   NAMO BHAGWATE
                 </span>
-                <span className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#2B201A] uppercase leading-tight whitespace-nowrap">
+                <span className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
                   VASUDEVAYA TRUST
                 </span>
               </div>

@@ -15,7 +15,7 @@ import {
 import HeadingDivider from "@/components/HeadingDivider";
 
 export default function BooksPage() {
-  const { lang, addToCart, setIsCartOpen, openDonateModal } = useApp();
+  const { lang, addToCart, setIsCartOpen, openDonateModal, user, openAuthModal } = useApp();
   const [quantity, setQuantity] = useState(1);
   const [addedNotice, setAddedNotice] = useState(false);
 
@@ -43,6 +43,10 @@ export default function BooksPage() {
   };
 
   const handleBuyNow = () => {
+    if (!user) {
+      openAuthModal();
+      return;
+    }
     addToCart(
       {
         id: product.id,
@@ -202,13 +206,17 @@ export default function BooksPage() {
                 </div>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    if (!user) {
+                      openAuthModal();
+                      return;
+                    }
                     openDonateModal(
                       lang === "hi" ? `ई-बुक (PDF): ${product.titleHi}` : `E-Book (PDF): ${product.title}`,
                       product.ebookPrice,
                       false
-                    )
-                  }
+                    );
+                  }}
                   className="shrink-0 px-4 py-2.5 rounded-xl bg-[#2F5A43] hover:bg-[#234532] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   {lang === "hi" ? "ई-बुक डाउनलोड करें" : "Buy & Download E-Book"}

@@ -1554,6 +1554,19 @@ export default function AccountPage() {
                           })}
                         </div>
 
+                        {/* E-Book Download Button */}
+                        {order.items?.some((it: { title?: string }) => it.title?.includes("E-Book") || it.title?.includes("ई-बुक")) && (
+                          <div className="pt-2">
+                            <a
+                              href="/books/sugarcane-guide.pdf"
+                              download="Guide-to-Sugarcane-Farming.pdf"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2F5A43] hover:bg-[#234532] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                            >
+                              <span>{hi ? "ई-बुक (PDF) डाउनलोड करें" : "Download E-Book (PDF)"}</span>
+                            </a>
+                          </div>
+                        )}
+
                         {/* Live Dispatch Tracking Status Banner (for undelivered active orders) */}
                         {order.status !== "DELIVERED" && order.status !== "CANCELLED" && (
                           <div className="bg-[#FAF3EA]/80 rounded-2xl border border-[#E86F1D]/25 p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
