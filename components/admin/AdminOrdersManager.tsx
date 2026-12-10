@@ -418,7 +418,7 @@ export default function AdminOrdersManager({ initialOrders }: Props) {
                             Refunded
                           </span>
                         )}
-                        {!isPaid && (
+                        {!isPaid && order.paymentStatus !== "FAILED" && order.status !== "CANCELLED" && (
                           <button
                             onClick={() => handleUpdatePaymentStatus(order.id, "PAID")}
                             disabled={isUpdating}

@@ -18,15 +18,20 @@ export default function AdminNav() {
   const router = useRouter();
   const pathname = usePathname();
   const { pendingPath, navigate } = useAdminNavigation();
-  const [pendingOrdersCount, setPendingOrdersCount] = useState(0);
+  const [counts, setCounts] = useState({ donations: 0, users: 0, members: 0, orders: 0 });
 
   useEffect(() => {
     let active = true;
-    fetch("/api/admin/orders?paymentStatus=PENDING")
+    fetch("/api/admin/notifications")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!active || !Array.isArray(data?.orders)) return;
-        setPendingOrdersCount(data.orders.filter((o: { paymentStatus?: string }) => o.paymentStatus === "PENDING").length);
+        if (!active || !data) return;
+        setCounts({
+          donations: Number(data.donations) || 0,
+          users: Number(data.users) || 0,
+          members: Number(data.members) || 0,
+          orders: Number(data.orders) || 0,
+        });
       })
       .catch(() => {});
     return () => {
@@ -50,25 +55,28 @@ export default function AdminNav() {
       label: "Donations",
       active: isDonations,
       icon: HeartHandshake,
+      badge: counts.donations,
     },
     {
       href: "/admin/users",
       label: "Users",
       active: effectivePath.startsWith("/admin/users"),
       icon: UserRound,
+      badge: counts.users,
     },
     {
       href: "/admin/members",
       label: "Members",
       active: isMembers,
       icon: Users,
+      badge: counts.members,
     },
     {
       href: "/admin/orders",
       label: "Book Orders",
       active: isOrders,
       icon: Package,
-      badge: pendingOrdersCount,
+      badge: counts.orders,
     },
     {
       href: "/admin/events",

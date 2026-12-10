@@ -55,8 +55,18 @@ export async function PATCH(
       order: {
         id: updatedDonation.id,
         orderNumber: updatedDonation.donationId,
-        status: updatedDonation.status === "VERIFIED" ? "DELIVERED" : "PLACED",
-        paymentStatus: updatedDonation.status === "VERIFIED" ? "PAID" : "PENDING",
+        status:
+          updatedDonation.status === "VERIFIED"
+            ? "DELIVERED"
+            : updatedDonation.status === "REJECTED"
+            ? "CANCELLED"
+            : "PLACED",
+        paymentStatus:
+          updatedDonation.status === "VERIFIED"
+            ? "PAID"
+            : updatedDonation.status === "REJECTED"
+            ? "FAILED"
+            : "PENDING",
       },
     });
   }
