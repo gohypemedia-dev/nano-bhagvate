@@ -419,6 +419,64 @@ export default function CartDrawer() {
                   </div>
                 )}
 
+                {/* Direct UPI App Buttons */}
+                <div className="space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#2B201A]/60">
+                    {hi ? "UPI ऐप चुनें" : "Pay directly with"}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {(() => {
+                      const query = upiUri.replace(/^upi:\/\/pay\?/i, "");
+                      const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+                      const isAndroid = /android/i.test(ua);
+                      const android = (pkg: string) => `intent://pay?${query}#Intent;scheme=upi;package=${pkg};end`;
+                      const apps = [
+                        {
+                          label: "Google Pay",
+                          href: isAndroid ? android("com.google.android.apps.nbu.paisa.user") : `gpay://upi/pay?${query}`,
+                          iconUrl: "https://cdn.simpleicons.org/googlepay/4285F4",
+                        },
+                        {
+                          label: "PhonePe",
+                          href: isAndroid ? android("com.phonepe.app") : `phonepe://pay?${query}`,
+                          iconUrl: "https://cdn.simpleicons.org/phonepe/5F259F",
+                        },
+                        {
+                          label: "Paytm",
+                          href: isAndroid ? android("net.one97.paytm") : `paytmmp://pay?${query}`,
+                          iconUrl: "https://cdn.simpleicons.org/paytm/002970",
+                        },
+                        {
+                          label: "BHIM",
+                          href: isAndroid ? android("in.org.npci.upiapp") : upiUri,
+                          iconUrl: null,
+                        },
+                      ];
+                      return apps.map((app) => (
+                        <a
+                          key={app.label}
+                          href={app.href}
+                          className="flex items-center justify-between rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3.5 py-2.5 text-sm font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF9F2] transition-colors"
+                        >
+                          <span className="flex items-center gap-3">
+                            {app.label === "BHIM" ? (
+                              <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+                                <path fill="#F47B20" d="M12.5 3L5 19.5h4.2l7.5-16.5z" />
+                                <path fill="#008C45" d="M16.5 5.5L9.5 21h4.2l7-15.5z" />
+                              </svg>
+                            ) : app.iconUrl ? (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img src={app.iconUrl} alt="" className="w-6 h-6 object-contain shrink-0" />
+                            ) : null}
+                            <span>{app.label}</span>
+                          </span>
+                          <span className="text-[#2B201A]/40 text-base leading-none" aria-hidden="true">›</span>
+                        </a>
+                      ));
+                    })()}
+                  </div>
+                </div>
+
                 {/* Payment Completed Button */}
                 <button
                   type="button"
