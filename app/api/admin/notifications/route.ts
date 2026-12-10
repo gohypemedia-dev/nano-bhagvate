@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   const [donations, users, members, pendingPhysicalOrders, pendingEbookOrders] = await Promise.all([
     prisma.donation.count({
       where: {
-        status: "SUBMITTED",
+        status: "PENDING_VERIFICATION",
         NOT: { OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }] },
       },
     }),
@@ -30,7 +30,7 @@ export async function GET(request: Request) {
     }),
     prisma.donation.count({
       where: {
-        status: { in: ["PENDING_PAYMENT", "SUBMITTED"] },
+        status: { in: ["PENDING_PAYMENT", "PENDING_VERIFICATION"] },
         OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }],
       },
     }),

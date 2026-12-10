@@ -85,10 +85,10 @@ export default function Header() {
             </div>
             <div className="flex flex-col shrink-0 justify-center">
               <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.11em] xl:tracking-[0.15em] 2xl:tracking-[0.17em] text-[#E86F1D] leading-tight transition-colors whitespace-nowrap">
-                NAMO BHAGWATE
+                {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
               </span>
               <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.01em] xl:tracking-[0.04em] 2xl:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
-                VASUDEVAYA TRUST
+                {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
               </span>
             </div>
           </Link>
@@ -101,7 +101,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-1.5 xl:px-2 2xl:px-3 py-1 xl:py-1.5 rounded-lg text-[11px] xl:text-[12px] 2xl:text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
+                  className={`px-1.5 xl:px-2 2xl:px-3 py-1 xl:py-1.5 rounded-lg text-[12.5px] xl:text-[13.5px] 2xl:text-[15.5px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? "text-[#E86F1D] bg-[#FBF2E7] font-bold shadow-xs"
                       : "text-[#2B201A]/85 hover:text-[#E86F1D] hover:bg-[#FBF2E7]/70"
@@ -188,10 +188,10 @@ export default function Header() {
             </div>
             <div className="flex flex-col min-w-0 shrink">
               <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] lg:tracking-[0.17em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
-                NAMO BHAGWATE
+                {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
               </span>
               <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] lg:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
-                VASUDEVAYA TRUST
+                {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
               </span>
             </div>
           </Link>
