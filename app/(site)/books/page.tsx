@@ -15,7 +15,7 @@ import {
 import HeadingDivider from "@/components/HeadingDivider";
 
 export default function BooksPage() {
-  const { lang, addToCart, setIsCartOpen } = useApp();
+  const { lang, addToCart, setIsCartOpen, openDonateModal } = useApp();
   const [quantity, setQuantity] = useState(1);
   const [addedNotice, setAddedNotice] = useState(false);
 
@@ -23,7 +23,8 @@ export default function BooksPage() {
     id: "sugarcane-guide-01",
     title: "Guide to Sugarcane Farming in North India",
     titleHi: "उत्तर भारत में गन्ना खेती की मार्गदर्शिका - डॉ. बक्शी राम (पद्म श्री से सम्मानित)",
-    price: 95.0,
+    price: 155.0,
+    ebookPrice: 49.0,
     image: "/images/sugarcane-guide-book.webp",
   };
 
@@ -179,6 +180,38 @@ export default function BooksPage() {
 
                 <button onClick={handleBuyNow} className="btn-primary w-full">
                   <span>{lang === "hi" ? "अभी खरीदें" : "Buy It Now"}</span>
+                </button>
+              </div>
+
+              {/* E-Book (PDF Download) Option */}
+              <div className="rounded-2xl border border-[#E7D8C8] bg-[#FBF2E7]/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#2F5A43] bg-[#2F5A43]/10 px-2 py-0.5 rounded-full">
+                      {lang === "hi" ? "ई-बुक (PDF)" : "E-Book (PDF)"}
+                    </span>
+                    <span className="text-sm font-extrabold text-[#E86F1D]">
+                      ₹{product.ebookPrice.toFixed(2)}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#2B201A]/75">
+                    {lang === "hi"
+                      ? "भुगतान के बाद तुरंत PDF डाउनलोड करें और पढ़ें।"
+                      : "Instant PDF download after payment to read anytime."}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openDonateModal(
+                      lang === "hi" ? `ई-बुक (PDF): ${product.titleHi}` : `E-Book (PDF): ${product.title}`,
+                      product.ebookPrice,
+                      false
+                    )
+                  }
+                  className="shrink-0 px-4 py-2.5 rounded-xl bg-[#2F5A43] hover:bg-[#234532] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  {lang === "hi" ? "ई-बुक डाउनलोड करें" : "Buy & Download E-Book"}
                 </button>
               </div>
 

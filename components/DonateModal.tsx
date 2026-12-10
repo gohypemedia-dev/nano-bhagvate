@@ -171,6 +171,9 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
   const isMembership = Boolean(
     donateModal.isMembership || donateModal.program?.toLowerCase().includes("membership"),
   );
+  const isEbook = Boolean(
+    donateModal.program?.includes("E-Book") || donateModal.program?.includes("ई-बुक"),
+  );
   const plan = MEMBERSHIP_PLANS.find((p) => p.id === planId) ?? MEMBERSHIP_PLANS[0];
   const activePresetAmounts: number[] =
     donateModal.customAmounts && donateModal.customAmounts.length === 6
@@ -629,7 +632,16 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
             {/* STEP 1: AMOUNT + DETAILS */}
             {step === "SELECT" && (
               <form onSubmit={handleCreate} noValidate className="space-y-5">
-                {isMembership ? (
+                {isEbook ? (
+                  <div className="rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-4 py-3 flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#2B201A]/75">
+                      {hi ? "ई-बुक मूल्य" : "E-Book Price"}
+                    </span>
+                    <span className="text-lg font-extrabold text-[#E86F1D] tabular-nums">
+                      {formatINR(selectedAmount)}
+                    </span>
+                  </div>
+                ) : isMembership ? (
                   <div>
                     <label className="block text-xs font-bold uppercase text-[#2B201A]/80 tracking-wider mb-2.5">
                       {hi ? "सदस्यता योजना चुनें" : "Select Membership Plan"}
@@ -987,7 +999,7 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                     <span>{hi ? "मैंने भुगतान पूरा कर लिया है" : "I Have Completed the Payment"}</span>
                   </button>
                   <button type="button" onClick={resetAll} className="w-full text-xs font-semibold text-[#2B201A]/60 hover:text-[#2B201A] py-1">
-                    {hi ? "रद्द करें और राशि बदलें" : "Cancel and change amount"}
+                    {hi ? "रद्द करें या राशि बदलें" : "Cancel or change amount"}
                   </button>
                 </div>
               </div>
@@ -1081,6 +1093,15 @@ function localizeError(msg: string | undefined, isHi: boolean): string {
                   <strong className="wrap-anywhere">{session.email}</strong>.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  {(session.program?.includes("E-Book") || session.program?.includes("ई-बुक")) && (
+                    <a
+                      href="/books/sugarcane-guide.pdf"
+                      download="Guide-to-Sugarcane-Farming.pdf"
+                      className="btn-primary"
+                    >
+                      <span>{hi ? "ई-बुक (PDF) डाउनलोड करें" : "Download E-Book (PDF)"}</span>
+                    </a>
+                  )}
                   {certificateUrl && (
                     <a href={certificateUrl} target="_blank" rel="noopener" className="btn-secondary">
                       <Award className="w-4 h-4" />

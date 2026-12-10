@@ -434,6 +434,11 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {[...events]
+              .filter((event) => {
+                const end = new Date(event.endDate || event.startDate);
+                end.setHours(23, 59, 59, 999);
+                return end.getTime() >= Date.now();
+              })
               .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime())
               .slice(0, 3)
               .map((event) => {
