@@ -7,19 +7,57 @@ export const dynamic = "force-dynamic";
 export default async function AdminOrdersPage() {
   await requireAdminPage();
 
-  const orders = await prisma.order.findMany({
-    include: {
-      items: true,
-      user: {
-        select: {
-          name: true,
-          email: true,
-          phone: true,
+  const [orders, ebookDonations] = await Promise.all([
+    prisma.order.findMany({
+      include: {
+        items: true,
+        user: {
+          select: {
+            name: true,
+            email: true,
+            phone: true,
+          },
         },
       },
-    },
-    orderBy: { createdAt: "desc" },
-  });
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.donation.findMany({
+      where: {
+        OR: [{ program: { contains: "E-Book" } }, { program: { contains: "ई-बुक" } }],
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
+
+  const serializedEbooks = ebookDonations.map((d) => ({
+    id: d.id,
+    orderNumber: d.donationId,
+    totalAmount: Math.round(d.amountPaise / 100),
+    currency: d.currency,
+    status: d.status === "VERIFIED" ? "DELIVERED" : "PLACED",
+    paymentStatus: (d.status === "VERIFIED" ? "PAID" : d.status === "REJECTED" ? "FAILED" : "PENDING") as "PENDING" | "PAID" | "FAILED",
+    paymentMethod: "PREPAID" as const,
+    shippingName: d.donorName,
+    shippingEmail: d.donorEmail,
+    shippingPhone: d.donorMobile || "",
+    shippingAddress: "Digital Download (E-Book PDF)",
+    shippingCity: "",
+    shippingState: "",
+    shippingPincode: "",
+    refundStatus: null,
+    refundReference: null,
+    refundedAt: null,
+    createdAt: d.createdAt.toISOString(),
+    items: [
+      {
+        id: d.id,
+        bookId: "ebook-sugarcane",
+        title: d.program || "E-Book (PDF)",
+        quantity: 1,
+        price: Math.round(d.amountPaise / 100),
+      },
+    ],
+  }));
 
   const serializedOrders = orders.map((o) => ({
     id: o.id,
@@ -51,5 +89,5 @@ export default async function AdminOrdersPage() {
     user: o.user,
   }));
 
-  return <AdminOrdersManager initialOrders={serializedOrders} />;
+  return <AdminOrdersManager initialOrders={[...serializedEbooks, ...serializedOrders]} />;
 }
