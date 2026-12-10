@@ -74,7 +74,7 @@ export default function Header() {
           
           {/* 1. LEFT: Trust Logo + Brand Name */}
           <Link href="/" className="flex items-center gap-1.5 lg:gap-2 xl:gap-3 shrink-0 group whitespace-nowrap">
-            <div className="relative w-[38px] h-[38px] lg:w-[44px] lg:h-[44px] xl:w-[54px] xl:h-[54px] 2xl:w-[60px] 2xl:h-[60px] rounded-full overflow-hidden border-2 border-[#B8893E] shadow-sm transition-transform group-hover:scale-105 shrink-0 bg-white">
+            <div className="relative w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] xl:w-[60px] xl:h-[60px] 2xl:w-[66px] 2xl:h-[66px] rounded-full overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
               <Image
                 src="/images/logo.jpg"
                 alt="Namo Bhagwate Vasudevaya Trust Logo"
@@ -84,10 +84,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col shrink-0 justify-center">
-              <span className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight group-hover:text-[#E86F1D] transition-colors whitespace-nowrap">
+              <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.11em] xl:tracking-[0.15em] 2xl:tracking-[0.17em] text-[#E86F1D] leading-tight transition-colors whitespace-nowrap">
                 NAMO BHAGWATE
               </span>
-              <span className="text-[18px] font-extrabold tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap">
+              <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.01em] xl:tracking-[0.04em] 2xl:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
                 VASUDEVAYA TRUST
               </span>
             </div>
@@ -101,7 +101,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-1.5 lg:px-2 xl:px-2.5 2xl:px-3 py-1 xl:py-1.5 rounded-lg text-[11px] xl:text-[12.5px] 2xl:text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
+                  className={`px-1.5 xl:px-2 2xl:px-3 py-1 xl:py-1.5 rounded-lg text-[11px] xl:text-[12px] 2xl:text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? "text-[#E86F1D] bg-[#FBF2E7] font-bold shadow-xs"
                       : "text-[#2B201A]/85 hover:text-[#E86F1D] hover:bg-[#FBF2E7]/70"
@@ -187,10 +187,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col min-w-0 shrink">
-              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] lg:tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap truncate">
+              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] lg:tracking-[0.17em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
                 NAMO BHAGWATE
               </span>
-              <span className="text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-extrabold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] lg:tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap truncate">
+              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] lg:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
                 VASUDEVAYA TRUST
               </span>
             </div>
@@ -262,7 +262,7 @@ export default function Header() {
                     <h3 className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
                       NAMO BHAGWATE
                     </h3>
-                    <p className="text-[18px] font-extrabold tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap">
+                    <p className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#2B201A] uppercase leading-tight whitespace-nowrap">
                       VASUDEVAYA TRUST
                     </p>
                   </div>

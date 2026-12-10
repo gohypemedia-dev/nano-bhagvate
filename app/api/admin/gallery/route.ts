@@ -45,6 +45,9 @@ export async function POST(request: Request) {
 
   const data = parsed.data;
 
+  const minAgg = await prisma.galleryItem.aggregate({ _min: { displayOrder: true } });
+  const firstOrder = (minAgg._min.displayOrder ?? 0) - 1;
+
   const item = await prisma.galleryItem.create({
     data: {
       type: data.type,
@@ -58,7 +61,7 @@ export async function POST(request: Request) {
       videoProvider: data.videoProvider || null,
       focalPoint: data.focalPoint || null,
       aspectRatio: data.aspectRatio || (data.type === "VIDEO" ? "16/9" : null),
-      displayOrder: data.displayOrder,
+      displayOrder: data.displayOrder === 0 ? firstOrder : data.displayOrder,
       date: data.date || null,
       isActive: data.isActive,
     },

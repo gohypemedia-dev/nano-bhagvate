@@ -123,7 +123,7 @@ export default function AuthModal() {
                 <span className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
                   NAMO BHAGWATE
                 </span>
-                <span className="text-[18px] font-extrabold tracking-[0.05em] text-[#B8893E] uppercase leading-tight whitespace-nowrap">
+                <span className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#2B201A] uppercase leading-tight whitespace-nowrap">
                   VASUDEVAYA TRUST
                 </span>
               </div>

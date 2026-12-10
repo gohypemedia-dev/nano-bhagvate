@@ -254,9 +254,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-6 sm:gap-10 text-xs sm:text-sm font-bold tracking-widest uppercase text-[#E86F1D]"
               >
                 <span>Namo Bhagwate Vasudevaya Trust</span>
-                <span className="text-[#E86F1D] text-sm sm:text-base font-bold select-none opacity-80">ॐ</span>
                 <span className="font-hindi">नमो भगवते वासुदेवाय ट्रस्ट</span>
-                <span className="text-[#E86F1D] text-sm sm:text-base font-bold select-none opacity-80">ॐ</span>
               </div>
             ))}
           </div>
@@ -266,9 +264,7 @@ export default function HomePage() {
             {[...Array(6)].map((_, i) => (
               <div key={`ticker-2-${i}`} className="inline-flex items-center gap-6 sm:gap-10 text-xs sm:text-sm font-bold tracking-widest uppercase text-[#E86F1D]">
                 <span>Namo Bhagwate Vasudevaya Trust</span>
-                <span className="text-[#E86F1D] text-sm sm:text-base font-bold select-none opacity-80">ॐ</span>
                 <span className="font-hindi">नमो भगवते वासुदेवाय ट्रस्ट</span>
-                <span className="text-[#E86F1D] text-sm sm:text-base font-bold select-none opacity-80">ॐ</span>
               </div>
             ))}
           </div>
