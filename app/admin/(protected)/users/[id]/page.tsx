@@ -6,6 +6,7 @@ import { formatIST, rupeesFromPaise, STATUS_LABELS } from "@/lib/admin-format";
 import { pageNumber, queryValue, USER_PAGE_SIZE, userDonationsWhere, userMembersWhere, userProfileSelect, type UserSearchParams } from "@/lib/server/admin-users";
 import { cellClass, panelClass, UserEmpty, UserPagination, UserStats, UserStatus } from "@/components/admin/users/UserWidgets";
 import AutoRefresh from "@/components/admin/AutoRefresh";
+import UserTabs from "@/components/admin/users/UserTabs";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "User History | Namo Bhagwate Admin" };
@@ -116,9 +117,7 @@ export default async function AdminUserPage({ params, searchParams }: {
       { label: "Verified contributions (INR)", value: rupeesFromPaise(verified._sum.amountPaise ?? 0) },
       { label: "Paid, uncancelled orders (INR)", value: money(paidOrders._sum.totalAmount ?? 0, "INR") },
     ]} />
-    <nav aria-label="User history sections" className="flex gap-2 overflow-x-auto pb-1">
-      {tabs.map((item) => <Link key={item.value} href={`/admin/users/${id}?tab=${item.value}`} aria-current={tab === item.value ? "page" : undefined} className={`shrink-0 rounded-lg px-3 py-2 text-sm font-semibold ${tab === item.value ? "bg-[#2B201A] text-white" : "border border-[#E7D8C8] bg-white hover:bg-[#FBF2E7]"}`}>{item.label}</Link>)}
-    </nav>
+    <UserTabs userId={id} activeTab={tab} tabs={tabs}>
 
     {recent && <>
       <div className="grid gap-4 lg:grid-cols-2">
@@ -188,5 +187,6 @@ export default async function AdminUserPage({ params, searchParams }: {
       {!activities.length && <UserEmpty>No account activity has been recorded yet. Registration date: {formatIST(user.createdAt)} IST.</UserEmpty>}
     </section>}
     {!recent && <UserPagination page={page} total={total} pageSize={USER_PAGE_SIZE} href={(nextPage) => `/admin/users/${id}?tab=${tab}&page=${nextPage}`} />}
+    </UserTabs>
   </div>;
 }
