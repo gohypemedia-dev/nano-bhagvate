@@ -34,7 +34,7 @@ export default async function AdminOrdersPage() {
     orderNumber: d.donationId,
     totalAmount: Math.round(d.amountPaise / 100),
     currency: d.currency,
-    status: d.status === "VERIFIED" ? "DELIVERED" : "PLACED",
+    status: (d.status === "VERIFIED" ? "DELIVERED" : "PLACED") as "DELIVERED" | "PLACED",
     paymentStatus: (d.status === "VERIFIED" ? "PAID" : d.status === "REJECTED" ? "FAILED" : "PENDING") as "PENDING" | "PAID" | "FAILED",
     paymentMethod: "PREPAID" as const,
     shippingName: d.donorName,
