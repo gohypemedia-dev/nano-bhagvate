@@ -22,13 +22,20 @@ export default function AdminNav() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/admin/notifications")
+    if (pathname.startsWith("/admin/users")) {
+      const nowIso = new Date().toISOString();
+      localStorage.setItem("nbv_admin_users_seen_at", nowIso);
+      setCounts((prev) => ({ ...prev, users: 0 }));
+    }
+    const usersSince = localStorage.getItem("nbv_admin_users_seen_at");
+    const qs = usersSince ? `?usersSince=${encodeURIComponent(usersSince)}` : "";
+    fetch(`/api/admin/notifications${qs}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active || !data) return;
         setCounts({
           donations: Number(data.donations) || 0,
-          users: Number(data.users) || 0,
+          users: pathname.startsWith("/admin/users") ? 0 : Number(data.users) || 0,
           members: Number(data.members) || 0,
           orders: Number(data.orders) || 0,
         });
