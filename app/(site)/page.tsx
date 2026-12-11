@@ -52,7 +52,7 @@ export default function HomePage() {
       timeText: "4:00 PM – 7:30 PM IST Daily",
       location: "Gurugram Ashram & Live Stream",
       address: "Namo Bhagwate Vasudevaya Trust Ashram, Sector 48, Gurugram, Haryana - 122018",
-      contactPhone: "+91 9910762692",
+      contactPhone: "+91 88606 65000",
       isPublished: true,
     },
     {
@@ -68,7 +68,7 @@ export default function HomePage() {
       timeText: "6:00 AM – 9:00 AM IST",
       location: "Vrindavan Seva Kendra",
       address: "Raman Reti Road, Near Bhaktivedanta Hospital, Vrindavan, Uttar Pradesh - 281121",
-      contactPhone: "+91 9910762692",
+      contactPhone: "+91 88606 65000",
       isPublished: true,
     },
     {
@@ -84,7 +84,7 @@ export default function HomePage() {
       timeText: "10:00 AM – 2:00 PM IST (Followed by Mahaprasad)",
       location: "Main Auditorium",
       address: "Trust Central Auditorium, Gurugram / Delhi NCR",
-      contactPhone: "+91 9910762692",
+      contactPhone: "+91 88606 65000",
       isPublished: true,
     },
   ];

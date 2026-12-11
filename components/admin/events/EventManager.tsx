@@ -93,7 +93,7 @@ export default function EventManager({ initialEvents }: EventManagerProps) {
       location: "",
       address: "",
       mapUrl: "",
-      contactPhone: "+91 9910762692",
+      contactPhone: "+91 88606 65000",
       isPublished: true,
       customAmounts: [499, 999, 1499, 2100, 5100, 11000],
     });
@@ -543,7 +543,7 @@ export default function EventManager({ initialEvents }: EventManagerProps) {
                     type="text"
                     value={formData.contactPhone}
                     onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                    placeholder="+91 9910762692"
+                    placeholder="+91 88606 65000"
                     className="w-full px-3 py-2 text-sm rounded-lg border border-[#E7D8C8] bg-white focus:outline-none focus:ring-2 focus:ring-[#E86F1D]"
                   />
                 </div>

@@ -16,7 +16,7 @@ const events = [
     timeText: "4:00 PM – 7:30 PM IST Daily",
     location: "Gurugram Ashram & Live Stream",
     address: "Namo Bhagwate Vasudevaya Trust Ashram, Sector 48, Gurugram, Haryana - 122018",
-    contactPhone: "+91 9910762692",
+    contactPhone: "+91 88606 65000",
     isPublished: true,
   },
   {
@@ -31,7 +31,7 @@ const events = [
     timeText: "6:00 AM – 9:00 AM IST",
     location: "Vrindavan Seva Kendra",
     address: "Raman Reti Road, Near Bhaktivedanta Hospital, Vrindavan, Uttar Pradesh - 281121",
-    contactPhone: "+91 9910762692",
+    contactPhone: "+91 88606 65000",
     isPublished: true,
   },
   {
@@ -46,7 +46,7 @@ const events = [
     timeText: "10:00 AM – 2:00 PM IST (Followed by Mahaprasad)",
     location: "Main Auditorium",
     address: "Trust Central Auditorium, Gurugram / Delhi NCR",
-    contactPhone: "+91 9910762692",
+    contactPhone: "+91 88606 65000",
     isPublished: true,
   },
   {
@@ -61,7 +61,7 @@ const events = [
     timeText: "9:00 AM – 4:00 PM IST",
     location: "Trust Gaushala, Vrindavan",
     address: "Namo Bhagwate Vasudevaya Gaushala complex, Vrindavan, UP",
-    contactPhone: "+91 9910762692",
+    contactPhone: "+91 88606 65000",
     isPublished: true,
   },
   {
@@ -76,7 +76,7 @@ const events = [
     timeText: "All Day Residential Camp",
     location: "Rishikesh Ashram Kendra",
     address: "Swargashram Road, Rishikesh, Uttarakhand - 249304",
-    contactPhone: "+91 9910762692",
+    contactPhone: "+91 88606 65000",
     isPublished: true,
   },
   {
@@ -91,7 +91,7 @@ const events = [
     timeText: "10:00 AM – 5:00 PM IST",
     location: "Central Ashram, Gurugram",
     address: "Namo Bhagwate Vasudevaya Trust Ashram, Sector 48, Gurugram, Haryana - 122018",
-    contactPhone: "+91 9910762692",
+    contactPhone: "+91 88606 65000",
     isPublished: true,
   },
 ];

@@ -50,10 +50,44 @@ export default function CartDrawer() {
   const [orderError, setOrderError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Trust UPI payment config (matching donation system)
-  const upiId = "9910762692@ybl";
-  const upiName = "AANIKET";
-  const upiUri = `upi://pay?mc=8211&pa=${upiId}&pn=${encodeURIComponent(upiName)}&am=${cartTotal.toFixed(2)}&cu=INR&tn=BOOK-ORDER&tr=${encodeURIComponent(`ORD-${Date.now()}`)}&url=${encodeURIComponent("https://namobhagwatevasudevaya.com")}`;
+  // Trust UPI payment config (loaded from server env, matching donation system)
+  const [upiConfig, setUpiConfig] = useState<{ upiId: string; upiName: string; upiMcc: string }>({
+    upiId: "",
+    upiName: "NAMO BHAGWATE VASUDEVAYA TRUST",
+    upiMcc: "",
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/upi-config")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        setUpiConfig({
+          upiId: typeof data.upiId === "string" ? data.upiId : "",
+          upiName: typeof data.upiName === "string" && data.upiName ? data.upiName : "NAMO BHAGWATE VASUDEVAYA TRUST",
+          upiMcc: typeof data.upiMcc === "string" ? data.upiMcc : "",
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const upiId = upiConfig.upiId;
+  const upiName = upiConfig.upiName;
+  const upiParams = [
+    ...(upiConfig.upiMcc ? [`mc=${encodeURIComponent(upiConfig.upiMcc)}`] : []),
+    `pa=${upiId}`,
+    `pn=${encodeURIComponent(upiName)}`,
+    `am=${cartTotal.toFixed(2)}`,
+    "cu=INR",
+    "tn=BOOK-ORDER",
+    `tr=${encodeURIComponent(`ORD-${Date.now()}`)}`,
+    `url=${encodeURIComponent("https://namobhagwatevasudevaya.com")}`,
+  ].join("&");
+  const upiUri = upiId ? `upi://pay?${upiParams}` : "";
 
   // Shipping Form State
   const [shippingName, setShippingName] = useState("");
@@ -112,6 +146,7 @@ export default function CartDrawer() {
   };
 
   const copyUpiId = () => {
+    if (!upiId) return;
     navigator.clipboard.writeText(upiId);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);

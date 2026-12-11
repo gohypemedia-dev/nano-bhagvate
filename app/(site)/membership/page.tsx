@@ -1040,8 +1040,8 @@ export default function MembershipPage() {
                       <li className="font-medium">
                         <span>
                           {lang === "hi"
-                            ? "भुगतान का स्क्रीनशॉट ट्रस्ट कार्यालय को व्हाट्सएप पर भेजें: +91 9910762692 / +91 88606 65000"
-                            : "Share the screenshot over WhatsApp with Trust Office Incharge at +91 9910762692 or +91 88606 65000."}
+                            ? "भुगतान का स्क्रीनशॉट ट्रस्ट कार्यालय को व्हाट्सएप पर भेजें: +91 88606 65000"
+                            : "Share the screenshot over WhatsApp with Trust Office Incharge at +91 88606 65000."}
                         </span>
                       </li>
                       <li className="font-medium">
