@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { QRCodeSVG, QRCodeCanvas } from "qrcode.react";
-import { X, Heart, ShieldCheck, Copy, Check, Loader2, CheckCircle2, Award, IndianRupee, Download } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import { X, Heart, ShieldCheck, Copy, Check, Loader2, CheckCircle2, Award, IndianRupee } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { MEMBERSHIP_PLANS, PRESET_AMOUNTS, formatINR } from "@/lib/donation-config";
 import {
@@ -20,22 +20,21 @@ import {
 import { cachedFetch } from "@/lib/client-cache";
 import { useSmoothScroll } from "@/components/animation/SmoothScrollProvider";
 
-// The Trust's Yes Bank UPI ID accepts payments typed by hand or scanned from a QR, but its
-// bank declines any payment started from a website link (UPI "intent" mode), whatever the
-// link contains. So these buttons copy the UPI ID and open the app's home screen; the donor
-// then pays "To UPI ID" by hand, which the bank accepts.
-const UPI_APPS = [
-  { label: "Google Pay", pkg: "com.google.android.apps.nbu.paisa.user", ios: "gpay://" },
-  { label: "PhonePe", pkg: "com.phonepe.app", ios: "phonepe://" },
-  { label: "Paytm", pkg: "net.one97.paytm", ios: "paytmmp://" },
-  { label: "BHIM", pkg: "in.org.npci.upiapp", ios: "bhim://" },
-];
-
-function openAppHref(app: (typeof UPI_APPS)[number]) {
+// Buttons that open a UPI app with the payee and amount already filled in. The site does not
+// wait for any result from the app. The link carries only the fields a hand-typed payment has
+// (UPI ID, name, amount, note). Note: the payee's bank must allow payments opened from a link
+// ("UPI intent"); the Trust's current Yes Bank QR-only UPI ID declines them after the PIN.
+function upiPayLinks(s: { upiId: string; upiName: string; amount: number; donationId: string }) {
+  const enc = (v: string) => encodeURIComponent(v).replace(/%40/g, "@");
+  const query = `pa=${enc(s.upiId)}&pn=${enc(s.upiName)}&am=${s.amount.toFixed(2)}&cu=INR&tn=${enc(s.donationId)}`;
   const isAndroid = typeof navigator !== "undefined" && /android/i.test(navigator.userAgent);
-  if (!isAndroid) return app.ios;
-  const store = encodeURIComponent(`https://play.google.com/store/apps/details?id=${app.pkg}`);
-  return `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${app.pkg};S.browser_fallback_url=${store};end`;
+  const android = (pkg: string) => `intent://pay?${query}#Intent;scheme=upi;package=${pkg};end`;
+  return [
+    { label: "Google Pay", href: isAndroid ? android("com.google.android.apps.nbu.paisa.user") : `gpay://upi/pay?${query}` },
+    { label: "PhonePe", href: isAndroid ? android("com.phonepe.app") : `phonepe://pay?${query}` },
+    { label: "Paytm", href: isAndroid ? android("net.one97.paytm") : `paytmmp://pay?${query}` },
+    { label: "Other UPI app", href: `upi://pay?${query}` },
+  ];
 }
 
 // SELECT → PAY (QR shown) → SUBMITTED (donor tapped "I have paid"; QR hidden, the Trust
@@ -535,28 +534,6 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
     } catch { }
   }
 
-  // Copy the UPI ID first (a page loses clipboard access once the app opens), then open the app.
-  async function copyAndOpen(href: string) {
-    if (!session) return;
-    try {
-      await navigator.clipboard.writeText(session.upiId);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch { }
-    window.location.href = href;
-  }
-
-  // Save the QR as an image, so the donor can scan it from the gallery in any UPI app.
-  function saveQr() {
-    if (!session) return;
-    const canvas = document.getElementById("donation-qr-canvas") as HTMLCanvasElement | null;
-    if (!canvas) return;
-    const a = document.createElement("a");
-    a.href = canvas.toDataURL("image/png");
-    a.download = `${session.donationId}-UPI-QR.png`;
-    a.click();
-  }
-
   function localizeProgramName(name: string | undefined | null, isHi: boolean): string {
     if (!name) return isHi ? "सेवा हेतु दान" : "Support Our Mission";
     if (!isHi) return name;
@@ -944,43 +921,23 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
                   </div>
                 </div>
 
-                {/* Hidden high-resolution copy of the QR, for "Save QR". */}
-                <QRCodeCanvas id="donation-qr-canvas" value={session.qrData} size={640} marginSize={4} level="M" className="hidden" />
 
                 <div className="space-y-2">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#2B201A]/60">
-                    {hi ? "फ़ोन पर भुगतान करें" : "Paying on this phone?"}
+                    {hi ? "UPI ऐप से भुगतान करें" : "Pay directly with"}
                   </p>
-                  <ol className="text-xs text-[#2B201A]/80 list-decimal pl-4 space-y-0.5">
-                    <li>{hi ? "नीचे अपना UPI ऐप चुनें (UPI आईडी अपने-आप कॉपी हो जाएगी)" : "Tap your UPI app below (the UPI ID is copied for you)"}</li>
-                    <li>{hi ? "ऐप में \"UPI आईडी पर भेजें\" चुनें और आईडी पेस्ट करें" : "In the app choose \"Pay to UPI ID\" and paste the ID"}</li>
-                    <li>
-                      {hi ? "ठीक यही राशि दर्ज करें: " : "Enter exactly "}
-                      <strong className="text-[#1F1A17]">₹{session.amount.toFixed(2)}</strong>
-                      {hi ? " और भुगतान करें" : " and pay"}
-                    </li>
-                  </ol>
                   <div className="grid grid-cols-2 gap-2">
-                    {UPI_APPS.map((app) => (
-                      <button
+                    {upiPayLinks(session).map((app) => (
+                      <a
                         key={app.label}
-                        type="button"
-                        onClick={() => copyAndOpen(openAppHref(app))}
+                        href={app.href}
                         className="flex items-center justify-between rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3.5 py-2.5 text-sm font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF9F2] transition-colors"
                       >
-                        <span>{app.label}</span>
+                        <span>{app.label === "Other UPI app" && hi ? "अन्य UPI ऐप" : app.label}</span>
                         <span className="text-[#2B201A]/40 text-base leading-none" aria-hidden="true">›</span>
-                      </button>
+                      </a>
                     ))}
                   </div>
-                  <button
-                    type="button"
-                    onClick={saveQr}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#14532D]/30 px-3.5 py-2.5 text-sm font-bold text-[#14532D] hover:bg-[#14532D]/5 transition-colors"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>{hi ? "QR सेव करें और गैलरी से स्कैन करें" : "Save QR, then scan it from your gallery"}</span>
-                  </button>
                 </div>
 
                 <div className="order-3 md:order-3 space-y-3">
