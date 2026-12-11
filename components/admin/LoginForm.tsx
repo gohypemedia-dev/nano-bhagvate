@@ -42,13 +42,13 @@ export default function LoginForm() {
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         setError(body.error ?? "Login failed. Please try again.");
+        setBusy(false);
         return;
       }
       router.replace("/admin");
       router.refresh();
     } catch {
       setError("Couldn't reach the server. Check your connection.");
-    } finally {
       setBusy(false);
     }
   }
