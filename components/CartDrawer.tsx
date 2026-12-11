@@ -54,6 +54,9 @@ export default function CartDrawer() {
   const upiId = "9910762692@ybl";
   const upiName = "AANIKET";
   const upiUri = `upi://pay?mc=8211&pa=${upiId}&pn=${encodeURIComponent(upiName)}&am=${cartTotal.toFixed(2)}&cu=INR&tn=BOOK-ORDER&tr=${encodeURIComponent(`ORD-${Date.now()}`)}&url=${encodeURIComponent("https://namobhagwatevasudevaya.com")}`;
+  // Tapped links carry only what a donor would type by hand; merchant fields (mc, tr, url)
+  // make UPI apps reject a tapped link at the PIN step. The QR keeps them.
+  const upiTapUri = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(upiName)}&am=${cartTotal.toFixed(2)}&cu=INR&tn=BOOK-ORDER`;
 
   // Shipping Form State
   const [shippingName, setShippingName] = useState("");
@@ -395,7 +398,7 @@ export default function CartDrawer() {
                 {/* Direct UPI App link on mobile devices */}
                 <div className="sm:hidden">
                   <a
-                    href={upiUri}
+                    href={upiTapUri}
                     className="w-full py-2.5 bg-[#FFFDF8] border-2 border-[#14532D] text-[#14532D] font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-[#14532D]/5 shadow-xs"
                   >
                     <span>Pay using UPI App (GPay / PhonePe / Paytm)</span>
@@ -426,7 +429,7 @@ export default function CartDrawer() {
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {(() => {
-                      const query = upiUri.replace(/^upi:\/\/pay\?/i, "");
+                      const query = upiTapUri.replace(/^upi:\/\/pay\?/i, "");
                       const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
                       const isAndroid = /android/i.test(ua);
                       const android = (pkg: string) => `intent://pay?${query}#Intent;scheme=upi;package=${pkg};end`;
@@ -448,7 +451,7 @@ export default function CartDrawer() {
                         },
                         {
                           label: "BHIM",
-                          href: isAndroid ? android("in.org.npci.upiapp") : upiUri,
+                          href: isAndroid ? android("in.org.npci.upiapp") : upiTapUri,
                           iconUrl: null,
                         },
                       ];

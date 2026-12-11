@@ -20,6 +20,15 @@ import {
 import { cachedFetch } from "@/lib/client-cache";
 import { useSmoothScroll } from "@/components/animation/SmoothScrollProvider";
 
+// The "Pay with any UPI app" link carries only what a donor would type by hand
+// (UPI ID, name, amount, note). The merchant fields in the QR (mc, tr, url) make UPI apps
+// treat a tapped link as a verified-merchant payment, which the bank rejects at the PIN step;
+// scanning the QR is unaffected, so the QR keeps them.
+function simpleUpiLink(s: { upiId: string; upiName: string; amount: number; donationId: string }) {
+  const enc = (v: string) => encodeURIComponent(v).replace(/%40/g, "@");
+  return `upi://pay?pa=${enc(s.upiId)}&pn=${enc(s.upiName)}&am=${s.amount.toFixed(2)}&cu=INR&tn=${enc(s.donationId)}`;
+}
+
 // SELECT → PAY (QR shown) → SUBMITTED (donor tapped "I have paid"; QR hidden, the Trust
 // is emailed a link to approve) → DONE (approved by the Trust, or matched to a bank alert).
 // The page polls the server while on PAY/SUBMITTED; no UTR or screenshot is needed.
@@ -907,7 +916,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
                 {/* One plain upi://pay link: on a phone the system shows its list of UPI apps
                     (GPay, PhonePe, Paytm, BHIM, bank apps) and the donor picks one. */}
                 <a
-                  href={session.qrData}
+                  href={simpleUpiLink(session)}
                   className="flex items-center justify-between rounded-xl border border-[#E7D8C8] bg-[#FBF2E7] px-3.5 py-3 text-sm font-bold text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF9F2] transition-colors"
                 >
                   <span className="flex items-center gap-3">
