@@ -53,7 +53,7 @@ export default function CartDrawer() {
   // Trust UPI payment config (matching donation system)
   const upiId = "9910762692@ybl";
   const upiName = "AANIKET";
-  const upiUri = `upi://pay?mc=0000&pa=${upiId}&pn=${encodeURIComponent(upiName)}&am=${cartTotal.toFixed(2)}&cu=INR&tn=BOOK-ORDER`;
+  const upiUri = `upi://pay?mc=8211&pa=${upiId}&pn=${encodeURIComponent(upiName)}&am=${cartTotal.toFixed(2)}&cu=INR&tn=BOOK-ORDER&tr=${encodeURIComponent(`ORD-${Date.now()}`)}&url=${encodeURIComponent("https://namobhagwatevasudevaya.com")}`;
 
   // Shipping Form State
   const [shippingName, setShippingName] = useState("");

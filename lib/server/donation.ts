@@ -71,9 +71,9 @@ export function buildUpiUri(upiId: string, donationId: string, amountPaise: numb
     ["am", (amountPaise / 100).toFixed(2)],
     ["cu", "INR"],
     ["tn", donationId],
+    ["tr", donationId],
+    ["url", config.NEXT_PUBLIC_APP_URL || "https://namobhagwatevasudevaya.com"],
   ];
-  // `tr` is only reliable on merchant UPI IDs; on personal IDs some apps decline the payment.
-  if (config.UPI_IS_MERCHANT) params.push(["tr", donationId]);
   // Keep "@" literal in the UPI ID: a few UPI apps don't decode %40.
   const query = params.map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%40/g, "@")}`).join("&");
   return `upi://pay?${query}`;
