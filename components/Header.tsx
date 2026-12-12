@@ -9,6 +9,133 @@ import { ShoppingBag, Globe, Menu, X, Heart, User } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { useSmoothScroll } from "@/components/animation/SmoothScrollProvider";
 
+function LogoSubTagline({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="w-[58%] mx-auto flex flex-col items-center -mt-[8px] select-none bg-transparent relative z-10">
+      <svg
+        viewBox="0 0 240 32"
+        className={`w-full h-auto ${compact ? "max-h-[9px] sm:max-h-[10px]" : "max-h-[10px] xl:max-h-[12px]"}`}
+        fill="none"
+      >
+        {/* Top Dotted Ornamental Line */}
+        <g className="text-[#3B2618]">
+          <circle cx="4" cy="6" r="2" fill="currentColor" />
+          <line x1="4" y1="6" x2="96" y2="6" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="236" cy="6" r="2" fill="currentColor" />
+          <line x1="144" y1="6" x2="236" y2="6" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M120 1 L122 4.5 L120 8 L118 4.5 Z" fill="currentColor" />
+          <path d="M120 8 L121.3 10.5 L120 12.2 L118.7 10.5 Z" fill="currentColor" />
+          <path
+            d="M115 6 C111 2 103 3 103 6.5 C103 9 107 9.5 108.5 7.5 C109.5 6 107.5 5 106 5.8"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M125 6 C129 2 137 3 137 6.5 C137 9 133 9.5 131.5 7.5 C130.5 6 132.5 5 134 5.8"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+          />
+        </g>
+
+        {/* Tagline Text (scales proportionally, never clips) */}
+        <text
+          x="120"
+          y="22.5"
+          textAnchor="middle"
+          fill="#E86F1D"
+          fontSize="11.5"
+          fontWeight="700"
+          fontFamily="sans-serif"
+        >
+          घर-घर संस्कार, घर-घर गीता, घर-घर सेवा
+        </text>
+
+        {/* Bottom Dotted Line */}
+        <g className="text-[#3B2618]">
+          <circle cx="4" cy="29" r="1.8" fill="currentColor" />
+          <line x1="4" y1="29" x2="236" y2="29" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="236" cy="29" r="1.8" fill="currentColor" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function BrandTagline({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="w-full flex flex-col items-center mt-0.5 select-none bg-transparent">
+      {/* Top Golden Ornamental Line */}
+      <svg
+        viewBox="0 0 240 10"
+        className={`w-full text-[#C59034] ${compact ? "h-[3.5px] sm:h-[4.5px]" : "h-[4.5px] xl:h-[5px]"}`}
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <path d="M4 7.5 L104 7.5 L107 6.5 L104 5.5 Z" fill="currentColor" />
+        <path d="M236 7.5 L136 7.5 L133 6.5 L136 5.5 Z" fill="currentColor" />
+        <path d="M120 1 L123 5 L120 8.5 L117 5 Z" fill="currentColor" />
+        <path
+          d="M116.5 6.5 C113 4.5 110 6 111.5 8 C112.5 9.2 114.5 8 114.5 6.8"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
+        <path
+          d="M123.5 6.5 C127 4.5 130 6 128.5 8 C127.5 9.2 125.5 8 125.5 6.8"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      {/* Tagline Text */}
+      <div
+        className={`w-full flex items-center justify-between font-bold text-[#1A4D2E] leading-[1.45] whitespace-nowrap overflow-x-hidden px-0.5 py-[1px] ${
+          compact
+            ? "text-[4.2px] min-[360px]:text-[4.8px] min-[400px]:text-[5.5px] sm:text-[6.8px]"
+            : "text-[6px] lg:text-[6.2px] xl:text-[7.2px] 2xl:text-[8px]"
+        }`}
+      >
+        <span>भक्ति</span>
+        <span className="text-[#C59034] font-normal">|</span>
+        <span>सेवा</span>
+        <span className="text-[#C59034] font-normal">|</span>
+        <span>संस्कार</span>
+        <span className="text-[#C59034] font-normal">|</span>
+        <span>समर्पण</span>
+        <span className="text-[#C59034] font-normal">|</span>
+        <span>मानव कल्याण</span>
+      </div>
+
+      {/* Bottom Golden Ornamental Line */}
+      <svg
+        viewBox="0 0 240 10"
+        className={`w-full text-[#C59034] ${compact ? "h-[3.5px] sm:h-[4.5px]" : "h-[4.5px] xl:h-[5px]"}`}
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <path d="M16 2.5 L104 2.5 L107 3.5 L104 4.5 Z" fill="currentColor" />
+        <path d="M224 2.5 L136 2.5 L133 3.5 L136 4.5 Z" fill="currentColor" />
+        <path d="M120 9 L122.5 5 L120 1.5 L117.5 5 Z" fill="currentColor" />
+        <path
+          d="M116.5 3.5 C113 5.5 110 4 111.5 2 C112.5 0.8 114.5 2 114.5 3.2"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
+        <path
+          d="M123.5 3.5 C127 5.5 130 4 128.5 2 C127.5 0.8 125.5 2 125.5 3.2"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   const { lang, setLang, cartCount, setIsCartOpen, openDonateModal, user, isLoadingUser, openAuthModal } = useApp();
@@ -74,14 +201,17 @@ export default function Header() {
           
           {/* 1. LEFT: Trust Logo + Brand Name */}
           <Link href="/" className="flex items-center gap-1.5 lg:gap-2 xl:gap-3 shrink-0 group whitespace-nowrap">
-            <div className="relative w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] xl:w-[60px] xl:h-[60px] 2xl:w-[66px] 2xl:h-[66px] rounded-full overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
-              <Image
-                src="/images/logo.jpg"
-                alt="Namo Bhagwate Vasudevaya Trust Logo"
-                fill
-                className="object-contain p-0.5"
-                priority
-              />
+            <div className="flex flex-col items-center shrink-0 w-[48px] lg:w-[54px] xl:w-[64px] 2xl:w-[70px]">
+              <div className="relative w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] xl:w-[60px] xl:h-[60px] 2xl:w-[66px] 2xl:h-[66px] rounded-full overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="Namo Bhagwate Vasudevaya Trust Logo"
+                  fill
+                  className="object-contain p-0.5"
+                  priority
+                />
+              </div>
+              <LogoSubTagline />
             </div>
             <div className="flex flex-col shrink-0 justify-center">
               <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.11em] xl:tracking-[0.15em] 2xl:tracking-[0.17em] text-[#E86F1D] leading-tight transition-colors whitespace-nowrap">
@@ -90,6 +220,7 @@ export default function Header() {
               <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.01em] xl:tracking-[0.04em] 2xl:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
                 {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
               </span>
+              <BrandTagline />
             </div>
           </Link>
 
@@ -177,14 +308,17 @@ export default function Header() {
         <div className="flex lg:hidden items-center justify-between h-[68px] sm:h-[74px] gap-2">
           {/* Mobile Logo + Brand (Enlarged for readability per PM Audit) */}
           <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 group shrink">
-            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#B8893E] shadow-sm shrink-0 bg-white">
-              <Image
-                src="/images/logo.jpg"
-                alt="Namo Bhagwate Vasudevaya Trust Logo"
-                fill
-                className="object-contain p-0.5"
-                priority
-              />
+            <div className="flex flex-col items-center shrink-0 w-11 sm:w-12">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="Namo Bhagwate Vasudevaya Trust Logo"
+                  fill
+                  className="object-contain p-0.5"
+                  priority
+                />
+              </div>
+              <LogoSubTagline compact />
             </div>
             <div className="flex flex-col min-w-0 shrink">
               <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] lg:tracking-[0.17em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
@@ -193,6 +327,7 @@ export default function Header() {
               <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] lg:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
                 {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
               </span>
+              <BrandTagline compact />
             </div>
           </Link>
 
@@ -250,7 +385,7 @@ export default function Header() {
               {/* Drawer Top Header: Logo + Close */}
               <div className="flex items-center justify-between pb-4 border-b border-[#E7D8C8]/70 mb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#B8893E] bg-white shadow-xs shrink-0">
+                  <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 mix-blend-multiply">
                     <Image
                       src="/images/logo.jpg"
                       alt="Trust Logo"
@@ -265,6 +400,7 @@ export default function Header() {
                     <p className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#2B201A] uppercase leading-tight whitespace-nowrap">
                       VASUDEVAYA TRUST
                     </p>
+                    <BrandTagline />
                   </div>
                 </div>
 
