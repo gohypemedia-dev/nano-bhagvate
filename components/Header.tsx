@@ -11,7 +11,7 @@ import { useSmoothScroll } from "@/components/animation/SmoothScrollProvider";
 
 function LogoSubTagline({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="w-[58%] mx-auto flex flex-col items-center -mt-[8px] select-none bg-transparent relative z-10">
+    <div className="w-[64%] mx-auto flex flex-col items-center -mt-[8px] select-none bg-transparent relative z-10 transition-transform group-hover:scale-105">
       <svg
         viewBox="0 0 240 32"
         className={`w-full h-auto ${compact ? "max-h-[9px] sm:max-h-[10px]" : "max-h-[10px] xl:max-h-[12px]"}`}
@@ -45,7 +45,7 @@ function LogoSubTagline({ compact = false }: { compact?: boolean }) {
           y="22.5"
           textAnchor="middle"
           fill="#E86F1D"
-          fontSize="11.5"
+          fontSize="12.1"
           fontWeight="700"
           fontFamily="sans-serif"
         >
