@@ -8,7 +8,7 @@ const memberSchema = z.object({
   email: z.string().trim().email("Invalid email").optional().nullable().or(z.literal("")),
   phone: z.string().trim().max(30).optional().nullable().or(z.literal("")),
   tier: z.enum(["FREE", "BASIC", "SILVER", "GOLD", "PLATINUM"]).default("BASIC"),
-  status: z.enum(["ACTIVE", "INACTIVE", "EXPIRED"]).default("ACTIVE"),
+  status: z.enum(["ACTIVE", "PENDING", "INACTIVE", "EXPIRED"]).default("ACTIVE"),
   role: z.string().trim().max(100).optional().nullable(),
   address: z.string().trim().max(300).optional().nullable(),
   city: z.string().trim().max(100).optional().nullable(),

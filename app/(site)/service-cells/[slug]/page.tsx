@@ -122,7 +122,7 @@ export default function ServiceCellDetailPage() {
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              href={`/membership?cell=${cell.slug}`}
+              href={`/membership?cell=${cell.slug}#join-service-cell`}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#14532D] hover:bg-[#0F3F22] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-warm-sm transition-colors"
             >
               <Users className="w-4 h-4" />

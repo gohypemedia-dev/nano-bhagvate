@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Image from "next/image";
 import { Shield, Heart, Users, BookOpen, Check, ShieldCheck, ArrowRight, HandHeart, Award, CheckCircle2, Scroll, Copy, CheckCheck, QrCode } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import MemberCarousel from "@/components/MemberCarousel";
+import ServiceCellJoinForm from "@/components/ServiceCellJoinForm";
 import { MEMBERSHIP_PLANS, findPlan, formatINR } from "@/lib/donation-config";
 import {
   TextReveal,
@@ -520,6 +521,11 @@ export default function MembershipPage() {
           <MemberCarousel />
         </div>
       </SectionReveal>
+
+      {/* NATIONAL SERVICE CELL JOIN FORM */}
+      <Suspense fallback={null}>
+        <ServiceCellJoinForm />
+      </Suspense>
 
       {/* MEMBERSHIP REGISTRATION FORM */}
       <section id="membership-registration" className="section-py bg-[#FBF2E7]/60 border-t border-[#E7D8C8]">

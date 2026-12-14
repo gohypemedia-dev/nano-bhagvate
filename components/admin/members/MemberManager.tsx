@@ -43,7 +43,7 @@ export interface AdminMemberItem {
   email?: string | null;
   phone?: string | null;
   tier: MembershipTier;
-  status: "ACTIVE" | "INACTIVE" | "EXPIRED";
+  status: "ACTIVE" | "PENDING" | "INACTIVE" | "EXPIRED";
   role?: string | null;
   address?: string | null;
   city?: string | null;
@@ -251,7 +251,7 @@ export default function MemberManager({ initialMembers }: MemberManagerProps) {
     email: "",
     phone: "",
     tier: "BASIC" as MembershipTier,
-    status: "ACTIVE" as "ACTIVE" | "INACTIVE" | "EXPIRED",
+    status: "ACTIVE" as "ACTIVE" | "PENDING" | "INACTIVE" | "EXPIRED",
     role: "Devotee Member",
     city: "",
     state: "",
@@ -973,12 +973,13 @@ export default function MemberManager({ initialMembers }: MemberManagerProps) {
                     onChange={(e) =>
                       setFormData({
                         ...formData,
-                        status: e.target.value as "ACTIVE" | "INACTIVE" | "EXPIRED",
+                        status: e.target.value as "ACTIVE" | "PENDING" | "INACTIVE" | "EXPIRED",
                       })
                     }
                     className="w-full px-3 py-2 text-sm rounded-lg bg-[#FAF6F0] border border-[#E7D8C8] focus:outline-none focus:border-[#E86F1D]"
                   >
                     <option value="ACTIVE">Active</option>
+                    <option value="PENDING">Pending Approval</option>
                     <option value="INACTIVE">Inactive</option>
                     <option value="EXPIRED">Expired</option>
                   </select>
@@ -1052,7 +1053,15 @@ export default function MemberManager({ initialMembers }: MemberManagerProps) {
                     >
                       {TIER_CONFIG[viewingMember.tier].label}
                     </span>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${
+                        viewingMember.status === "PENDING"
+                          ? "bg-amber-50 text-amber-700 border-amber-200"
+                          : viewingMember.status === "ACTIVE"
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            : "bg-gray-50 text-gray-700 border-gray-200"
+                      }`}
+                    >
                       {viewingMember.status}
                     </span>
                   </div>

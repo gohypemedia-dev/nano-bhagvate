@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
-import { X, Heart, ShieldCheck, Copy, Check, Loader2, CheckCircle2, Award, IndianRupee } from "lucide-react";
+import { X, Heart, ShieldCheck, Copy, Check, Loader2, CheckCircle2, Award, IndianRupee, Clock } from "lucide-react";
 import { useApp } from "@/context/AppContext";
-import { MEMBERSHIP_PLANS, PRESET_AMOUNTS, formatINR } from "@/lib/donation-config";
+import { MEMBERSHIP_PLANS, formatINR } from "@/lib/donation-config";
 import {
   createDonationSchema,
   sanitizeEmail,
@@ -100,9 +100,9 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
   const [resumed, setResumed] = useState(false);
   const [eventAmounts, setEventAmounts] = useState<number[] | null>(null);
 
-  const [selectedAmount, setSelectedAmountRaw] = useState<number>(PRESET_AMOUNTS[0] ?? 1);
-  // What the donor sees in the editable amount box; kept in step with the presets.
-  const [amountText, setAmountText] = useState<string>(String(PRESET_AMOUNTS[0] ?? 1));
+  const [selectedAmount, setSelectedAmountRaw] = useState<number>(0);
+  // What the donor sees in the editable amount box.
+  const [amountText, setAmountText] = useState<string>("");
   const setSelectedAmount = (amt: number) => {
     setSelectedAmountRaw(amt);
     setAmountText(amt > 0 ? String(amt) : "");
@@ -164,7 +164,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
       ? donateModal.customAmounts
       : eventAmounts && eventAmounts.length === 6
         ? eventAmounts
-        : PRESET_AMOUNTS;
+        : [];
 
   const currentAmount = isMembership ? plan.price : selectedAmount;
 
@@ -208,11 +208,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
         if (requestedPlan) {
           setPlanId(requestedPlan.id);
         } else {
-          const effectiveAmounts =
-            donateModal.customAmounts && donateModal.customAmounts.length === 6
-              ? donateModal.customAmounts
-              : PRESET_AMOUNTS;
-          setSelectedAmount(donateModal.amount || effectiveAmounts[0] || effectiveAmounts[1] || 1);
+          setSelectedAmount(donateModal.amount || 0);
         }
       }
     }
@@ -653,58 +649,66 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
                   </div>
                 </div>
               ) : (
-                <div>
-                  <label className="block text-xs font-bold uppercase text-[#2B201A]/80 tracking-wider mb-2">
-                    {hi ? "योगदान की राशि चुनें" : "Select Contribution Amount"}
-                  </label>
-                  <div className="grid grid-cols-3 gap-3">
-                    {activePresetAmounts.map((amt) => {
-                      const selected = selectedAmount === amt;
-                      return (
-                        <button
-                          key={amt}
-                          type="button"
-                          aria-pressed={selected}
-                          onClick={() => {
-                            setSelectedAmount(amt);
-                            if (error?.field === "amount") setError(null);
-                          }}
-                          className={`py-3.5 px-3 rounded-xl border text-base font-bold transition-all duration-150 cursor-pointer ${selected
-                            ? "bg-[#E86F1D] text-white border-[#E86F1D] shadow-warm-sm ring-2 ring-[#E86F1D]/25 scale-[1.02]"
-                            : "bg-[#FBF2E7]/80 border-[#E7D8C8] text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF5EA]"
-                            }`}
-                        >
-                          {formatINR(amt)}
-                        </button>
-                      );
-                    })}
+                <div className="space-y-2.5">
+                  <div className="rounded-xl bg-[#FBF2E7] border border-[#E7D8C8] px-3.5 py-2.5 text-xs sm:text-[13px] text-[#2B201A]/85 leading-relaxed font-medium">
+                    {hi
+                      ? "आपकी स्वेच्छा से दिया गया हर सहयोग मानव सेवा, शिक्षा और जनकल्याण का पावन माध्यम है।"
+                      : "Every contribution from your heart is a sacred step toward serving humanity."}
                   </div>
-                  <label htmlFor="donate-custom-amount" className="block text-xs font-semibold text-[#2B201A]/80 mt-3 mb-1">
-                    {hi ? "या अपनी राशि दर्ज करें (₹)" : "Or enter your own amount (₹)"}
-                  </label>
-                  <div className="relative">
-                    <IndianRupee className="w-4 h-4 text-[#2B201A]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
-                    <input
-                      id="donate-custom-amount"
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      maxLength={7}
-                      placeholder={hi ? "राशि" : "Amount"}
-                      value={amountText}
-                      onChange={(e) => {
-                        const text = e.target.value.replace(/\D/g, "").slice(0, 7);
-                        const amt = parseRupees(text) ?? 0;
-                        setAmountText(text);
-                        setSelectedAmountRaw(amt);
-                        if (error?.field === "amount" && validateAmount(amt, minAmount) === null) setError(null);
-                      }}
-                      onBlur={() => handleBlurField("amount")}
-                      aria-invalid={error?.field === "amount"}
-                      className="input-warm pl-9! tabular-nums"
-                    />
+
+                  {activePresetAmounts.length > 0 && (
+                    <div className="grid grid-cols-3 gap-2.5 pt-0.5">
+                      {activePresetAmounts.map((amt) => {
+                        const selected = selectedAmount === amt;
+                        return (
+                          <button
+                            key={amt}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => {
+                              setSelectedAmount(amt);
+                              if (error?.field === "amount") setError(null);
+                            }}
+                            className={`py-2.5 px-3 rounded-xl border text-sm font-bold transition-all duration-150 cursor-pointer ${selected
+                              ? "bg-[#E86F1D] text-white border-[#E86F1D] shadow-warm-sm ring-2 ring-[#E86F1D]/25"
+                              : "bg-[#FBF2E7]/80 border-[#E7D8C8] text-[#2B201A] hover:border-[#E86F1D] hover:bg-[#FFF5EA]"
+                              }`}
+                          >
+                            {formatINR(amt)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div>
+                    <label htmlFor="donate-custom-amount" className="block text-xs font-bold uppercase text-[#2B201A]/80 tracking-wider mb-1.5">
+                      {hi ? "अपनी स्वेच्छा से सहयोग राशि दर्ज करें (₹) *" : "Enter Your Contribution Amount (₹) *"}
+                    </label>
+                    <div className="relative">
+                      <IndianRupee className="w-4 h-4 text-[#2B201A]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <input
+                        id="donate-custom-amount"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        maxLength={7}
+                        placeholder={hi ? "जैसे 500" : "e.g. 500"}
+                        value={amountText}
+                        onChange={(e) => {
+                          const text = e.target.value.replace(/\D/g, "").slice(0, 7);
+                          const amt = parseRupees(text) ?? 0;
+                          setAmountText(text);
+                          setSelectedAmountRaw(amt);
+                          if (error?.field === "amount" && validateAmount(amt, minAmount) === null) setError(null);
+                        }}
+                        onBlur={() => handleBlurField("amount")}
+                        aria-invalid={error?.field === "amount"}
+                        className="input-warm pl-9! tabular-nums"
+                      />
+                    </div>
+                    {fieldError("amount")}
                   </div>
-                  {fieldError("amount")}
                 </div>
               )}
 
@@ -963,9 +967,9 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
           {/* STEP 3: SUBMITTED, WAITING FOR THE TRUST TO APPROVE */}
           {step === "SUBMITTED" && session && (
             <div className="text-center py-2 space-y-4">
-              <CheckCircle2 className="w-14 h-14 text-[#2F5A43] mx-auto" aria-hidden="true" />
+              <Clock className="w-14 h-14 text-[#B8893E] mx-auto" aria-hidden="true" />
               <h4 className="font-editorial text-2xl font-bold text-[#2B201A]">
-                {hi ? "भुगतान सफलतापूर्वक सबमिट हुआ" : "Payment submitted successfully"}
+                {hi ? "भुगतान अनुमोदन की प्रतीक्षा में" : "Payment awaiting approval"}
               </h4>
               <p className="text-sm text-[#2B201A]/80 leading-relaxed max-w-sm mx-auto" role="status">
                 {hi ? (
