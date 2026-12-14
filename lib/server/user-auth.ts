@@ -111,4 +111,42 @@ export async function getCurrentUser() {
   return session.user;
 }
 
+export async function findOrCreateMemberUser(details: {
+  name: string;
+  email: string;
+  phone?: string | null;
+  state?: string | null;
+  city?: string | null;
+  password?: string | null;
+}): Promise<{ userId: string; isNewUser: boolean }> {
+  const email = details.email.trim().toLowerCase();
+  const existing = await prisma.user.findUnique({
+    where: { email },
+    select: { id: true },
+  });
+  if (existing) {
+    return { userId: existing.id, isNewUser: false };
+  }
+
+  const rawPassword =
+    details.password && details.password.trim().length >= 6
+      ? details.password.trim()
+      : randomBytes(32).toString("hex");
+  const passwordHash = await hashPassword(rawPassword);
+  const created = await prisma.user.create({
+    data: {
+      name: details.name.trim(),
+      email,
+      phone: details.phone?.trim() || null,
+      state: details.state?.trim() || null,
+      city: details.city?.trim() || null,
+      passwordHash,
+    },
+    select: { id: true },
+  });
+
+  await createUserSession(created.id, { provider: "PASSWORD", registered: true });
+  return { userId: created.id, isNewUser: true };
+}
+
 export type CurrentUser = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;

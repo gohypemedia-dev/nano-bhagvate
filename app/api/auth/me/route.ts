@@ -14,8 +14,8 @@ export async function GET() {
     return Response.json({ user: null });
   }
 
-  // Find membership from Member table or Donation table
-  const [memberRecord, membershipDonation] = await Promise.all([
+  // Find membership from Member table or Donation table (verified or pending)
+  const [memberRecord, membershipDonation, pendingMembershipDonation] = await Promise.all([
     prisma.member.findFirst({
       where: {
         OR: [
@@ -39,27 +39,42 @@ export async function GET() {
       },
       orderBy: { createdAt: "desc" },
     }),
+    prisma.donation.findFirst({
+      where: {
+        OR: [
+          { donorEmail: user.email },
+          { donorEmail: user.email.toLowerCase() },
+          ...(user.phone ? [{ donorMobile: user.phone }] : []),
+        ],
+        type: "MEMBERSHIP",
+        status: { in: ["PENDING_PAYMENT", "PENDING_VERIFICATION"] },
+      },
+      orderBy: { createdAt: "desc" },
+    }),
   ]);
 
   let membership = null;
   const userTier = (user as unknown as { membershipTier?: string }).membershipTier;
-  const inferredTier =
-    (memberRecord && memberRecord.tier !== "FREE" ? memberRecord.tier : null) ||
+  const activeInferredTier =
+    (memberRecord && memberRecord.status === "ACTIVE" && memberRecord.tier !== "FREE" ? memberRecord.tier : null) ||
     (userTier && userTier !== "FREE" ? userTier : null) ||
     (membershipDonation
       ? determineTier(membershipDonation.program, membershipDonation.amountPaise)
       : null);
 
-  const hasActiveMembership = Boolean(inferredTier || membershipDonation);
+  const hasActiveMembership = Boolean(activeInferredTier || membershipDonation);
+  const hasPendingMembership = !hasActiveMembership && Boolean(pendingMembershipDonation || memberRecord?.status === "PENDING");
 
   if (hasActiveMembership) {
-    const tier = (inferredTier || "BASIC").toUpperCase();
+    const tier = (activeInferredTier || "BASIC").toUpperCase();
     const planKey = tier.toLowerCase();
     const plan = MEMBERSHIP_PLANS.find((p) => p.id === planKey) || MEMBERSHIP_PLANS[0];
 
     membership = {
       tier,
-      tierName: plan.name,
+      tierName: membershipDonation?.program?.startsWith("National Service Cell")
+        ? membershipDonation.program
+        : plan.name,
       tierNameHi:
         tier === "PLATINUM"
           ? "प्लैटिनम संरक्षक"
@@ -68,12 +83,44 @@ export async function GET() {
           : tier === "SILVER"
           ? "रजत (सिल्वर) सदस्यता"
           : "बेसिक सदस्यता",
-      status: memberRecord?.status || "ACTIVE",
-      program: plan.name,
+      status: memberRecord?.status === "INACTIVE" || memberRecord?.status === "EXPIRED" ? memberRecord.status : "ACTIVE",
+      program: membershipDonation?.program || plan.name,
       donationId: membershipDonation?.donationId || null,
       certificateKey: membershipDonation ? certificateKey(membershipDonation) : null,
       amountPaise: membershipDonation?.amountPaise || plan.price * 100,
       verifiedAt: membershipDonation?.verifiedAt?.toISOString() || null,
+      benefits: plan.benefits,
+      price: plan.price,
+    };
+  } else if (hasPendingMembership) {
+    const inferredPendingTier = pendingMembershipDonation
+      ? determineTier(pendingMembershipDonation.program, pendingMembershipDonation.amountPaise)
+      : "BASIC";
+    const tier = (inferredPendingTier || "BASIC").toUpperCase();
+    const plan = MEMBERSHIP_PLANS.find((p) => p.id === tier.toLowerCase()) || MEMBERSHIP_PLANS[0];
+    const programLabel =
+      pendingMembershipDonation?.program ||
+      memberRecord?.role ||
+      plan.name;
+
+    membership = {
+      tier,
+      tierName: programLabel,
+      tierNameHi: programLabel.startsWith("National Service Cell")
+        ? programLabel
+        : tier === "PLATINUM"
+        ? "प्लैटिनम संरक्षक"
+        : tier === "GOLD"
+        ? "स्वर्ण (गोल्ड) सदस्यता"
+        : tier === "SILVER"
+        ? "रजत (सिल्वर) सदस्यता"
+        : "बेसिक सदस्यता",
+      status: "PENDING",
+      program: programLabel,
+      donationId: pendingMembershipDonation?.donationId || memberRecord?.id || null,
+      certificateKey: null,
+      amountPaise: pendingMembershipDonation?.amountPaise || plan.price * 100,
+      verifiedAt: null,
       benefits: plan.benefits,
       price: plan.price,
     };

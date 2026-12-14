@@ -8,6 +8,7 @@ export interface DonorPrefill {
   name?: string;
   email?: string;
   mobile?: string;
+  password?: string;
 }
 
 interface DonateModalState {
@@ -150,7 +151,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const refreshUser = useCallback(async () => {
     try {
-      const res = await fetch("/api/auth/me");
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.user) {

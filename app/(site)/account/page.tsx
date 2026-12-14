@@ -1161,13 +1161,31 @@ export default function AccountPage() {
                           </h2>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-emerald-800 text-xs font-bold shrink-0 shadow-2xs">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>{hi ? "सक्रिय" : "Active"}</span>
-                      </span>
+                      {user.membership.status === "PENDING" ? (
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold shrink-0 shadow-2xs">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{hi ? "सत्यापन लंबित" : "Pending Verification"}</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-emerald-800 text-xs font-bold shrink-0 shadow-2xs">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>{hi ? "सक्रिय" : "Active"}</span>
+                        </span>
+                      )}
                     </div>
 
                     <div className="p-6 sm:p-8 space-y-6">
+                      {user.membership.status === "PENDING" && (
+                        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-900">
+                          <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                          <p className="leading-relaxed">
+                            {hi
+                              ? "आपकी सदस्यता का भुगतान अभी ट्रस्ट द्वारा सत्यापित किया जा रहा है। पुष्टि होते ही आपकी सदस्यता सक्रिय हो जाएगी और प्रमाणपत्र व डिजिटल पास यहाँ उपलब्ध हो जाएंगे।"
+                              : "Your membership payment is currently awaiting verification by the Trust. Once verified, your membership will become Active and your Certificate & Digital Pass will appear here."}
+                          </p>
+                        </div>
+                      )}
+
                       {/* Details strip */}
                       <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm bg-[#FAF6F0] p-4 rounded-2xl border border-[#E7D8C8]">
                         <div>
@@ -1196,8 +1214,8 @@ export default function AccountPage() {
                         </div>
                       </dl>
 
-                      {/* Certificate & Pass Action Buttons */}
-                      {user.membership.donationId && (
+                      {/* Certificate & Pass Action Buttons (only once verified/active) */}
+                      {user.membership.status !== "PENDING" && user.membership.donationId && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                           <Link
                             href={`/certificate/${user.membership.donationId}${

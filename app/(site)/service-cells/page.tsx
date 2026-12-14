@@ -182,7 +182,7 @@ export default function ServiceCellsPage() {
                   : "Service to humanity is service to the Divine. All activities operate strictly within the Trust's registered objectives, applicable laws, and available resources."}
               </p>
               <p className="font-hindi text-base sm:text-lg font-bold text-[#E86F1D]">
-                ॥ ॐ नमो भगवते वासुदेवाय ॥
+                ॥ नमो भगवते वासुदेवाय ॥
               </p>
             </div>
           </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
+import GoogleTranslateBridge from "@/components/GoogleTranslateBridge";
 
 const poppins = Poppins({
   subsets: ["latin", "devanagari"],
@@ -65,7 +66,10 @@ export default function RootLayout({
       className={`${poppins.variable} font-sans h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#FFF9F2] text-[#2B201A]">
-        <AppProvider>{children}</AppProvider>
+        <AppProvider>
+          <GoogleTranslateBridge />
+          {children}
+        </AppProvider>
       </body>
     </html>
   );

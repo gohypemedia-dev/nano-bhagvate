@@ -49,7 +49,7 @@ const INDIAN_STATES = [
 ];
 
 export default function ServiceCellJoinForm() {
-  const { lang, openDonateModal } = useApp();
+  const { lang, openDonateModal, refreshUser, user } = useApp();
   const hi = lang === "hi";
   const searchParams = useSearchParams();
   const cellParam = searchParams.get("cell") ?? "";
@@ -67,6 +67,7 @@ export default function ServiceCellJoinForm() {
   const [specialSkill, setSpecialSkill] = useState("");
   const [availability, setAvailability] = useState("");
   const [experience, setExperience] = useState("");
+  const [password, setPassword] = useState("");
   const [declaration, setDeclaration] = useState(false);
 
   const [upiId, setUpiId] = useState("yespay.smessi49188@yesbankltd");
@@ -147,6 +148,7 @@ export default function ServiceCellJoinForm() {
           cellSlug,
           specialSkill,
           availability,
+          password: password.trim() || undefined,
           declaration,
         }),
       });
@@ -161,6 +163,7 @@ export default function ServiceCellJoinForm() {
         cellTitle: json.cellTitle,
         cellTitleHi: json.cellTitleHi,
       });
+      void refreshUser();
 
       openDonateModal(
         `National Service Cell — ${json.cellTitle}`,
@@ -170,6 +173,7 @@ export default function ServiceCellJoinForm() {
           name: fullName.trim(),
           email: email.trim(),
           mobile: phone.trim(),
+          password: password.trim().length >= 6 ? password.trim() : undefined,
         }
       );
     } catch {
@@ -467,26 +471,55 @@ export default function ServiceCellJoinForm() {
                 </div>
               </div>
 
-              {/* Prior Service Experience */}
-              <div>
-                <label
-                  htmlFor="sc-experience"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#2B201A] mb-1.5"
-                >
-                  {hi ? "सेवा अनुभव" : "Prior Social Service Experience"}
-                </label>
-                <textarea
-                  id="sc-experience"
-                  rows={3}
-                  value={experience}
-                  onChange={(e) => setExperience(e.target.value)}
-                  placeholder={
-                    hi
-                      ? "पहले किए गए सामाजिक या सेवा कार्यों का संक्षिप्त विवरण"
-                      : "Briefly describe any previous social or community service experience"
-                  }
-                  className="input-warm resize-none"
-                />
+              {/* Prior Service Experience & Password */}
+              <div className={`grid grid-cols-1 ${!user ? "sm:grid-cols-2" : ""} gap-4`}>
+                <div>
+                  <label
+                    htmlFor="sc-experience"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#2B201A] mb-1.5"
+                  >
+                    {hi ? "सेवा अनुभव" : "Prior Social Service Experience"}
+                  </label>
+                  <textarea
+                    id="sc-experience"
+                    rows={3}
+                    value={experience}
+                    onChange={(e) => setExperience(e.target.value)}
+                    placeholder={
+                      hi
+                        ? "पहले किए गए सामाजिक या सेवा कार्यों का संक्षिप्त विवरण"
+                        : "Briefly describe any previous social or community service experience"
+                    }
+                    className="input-warm resize-none"
+                  />
+                </div>
+
+                {!user && (
+                  <div>
+                    <label
+                      htmlFor="sc-password"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#2B201A] mb-1.5"
+                    >
+                      {hi ? "अकाउंट पासवर्ड बनाएं *" : "Create Account Password *"}
+                    </label>
+                    <input
+                      id="sc-password"
+                      type="password"
+                      required
+                      minLength={6}
+                      autoComplete="new-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={hi ? "लॉगिन के लिए कम से कम 6 अक्षर" : "At least 6 characters for future login"}
+                      className="input-warm"
+                    />
+                    <p className="text-[11px] text-[#2B201A]/65 mt-1.5">
+                      {hi
+                        ? "भविष्य में इसी ईमेल और पासवर्ड से लॉगिन करके अपनी सदस्यता देख सकेंगे।"
+                        : "Use this email & password anytime to sign in and view your membership."}
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Declaration */}

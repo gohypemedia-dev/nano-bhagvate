@@ -13,7 +13,7 @@
   --color-gold: var(--gold);
   --color-green: var(--green);
   --color-border: var(--border);
-  
+
   --font-serif: var(--font-poppins), sans-serif;
   --font-sans: var(--font-poppins), sans-serif;
   --font-devanagari: var(--font-poppins), sans-serif;
@@ -22,7 +22,7 @@
   --font-cormorant: var(--font-poppins), sans-serif;
   --font-manrope: var(--font-poppins), sans-serif;
   --font-cursive: var(--font-poppins), sans-serif;
-  
+
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
@@ -64,16 +64,21 @@
   --accent-foreground: #FFFFFF;
   --destructive: #D32F2F;
   --ring: #E86F1D;
-  --radius: 1.125rem; /* 18px */
+  --radius: 1.125rem;
+  /* 18px */
 }
 
 @layer base {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     border-color: var(--border);
     box-sizing: border-box;
   }
-  
-  html, body {
+
+  html,
+  body {
     width: 100%;
     max-width: 100vw;
     overflow-x: clip;
@@ -84,13 +89,19 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-  
-  h1, h2, h3, h4, h5, h6, .font-editorial {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-editorial {
     font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
     letter-spacing: -0.01em;
     line-height: 1.35;
   }
-  
+
   /* Global Hindi Typography & Uniform Poppins Styling */
   html.lang-hi,
   .lang-hi,
@@ -203,45 +214,55 @@ html.lenis body {
   width: 100%;
   max-width: 1560px;
   margin-inline: auto;
-  padding-inline: 16px; /* mobile 360px-430px */
+  padding-inline: 16px;
+  /* mobile 360px-430px */
 }
 
 @media (min-width: 640px) {
   .page-container {
-    padding-inline: 20px; /* tablet */
+    padding-inline: 20px;
+    /* tablet */
   }
 }
 
 @media (min-width: 1024px) {
   .page-container {
-    padding-inline: 24px; /* desktop lg */
+    padding-inline: 24px;
+    /* desktop lg */
   }
 }
 
 @media (min-width: 1280px) {
   .page-container {
-    padding-inline: 32px; /* desktop xl */
+    padding-inline: 32px;
+    /* desktop xl */
   }
 }
 
 @media (min-width: 1536px) {
   .page-container {
-    padding-inline: 40px; /* widescreen 2xl */
+    padding-inline: 40px;
+    /* widescreen 2xl */
   }
 }
 
 /* Section Vertical Padding Scale - Standardized to reference site avsharyana.com */
 .section-py {
-  padding-block: 64px; /* Mobile: 64px / py-16 */
+  padding-block: 64px;
+  /* Mobile: 64px / py-16 */
 }
+
 @media (min-width: 768px) {
   .section-py {
-    padding-block: 80px; /* Tablet: 80px / py-20 */
+    padding-block: 80px;
+    /* Tablet: 80px / py-20 */
   }
 }
+
 @media (min-width: 1024px) {
   .section-py {
-    padding-block: 96px; /* Desktop: 96px / py-24 */
+    padding-block: 96px;
+    /* Desktop: 96px / py-24 */
   }
 }
 
@@ -249,6 +270,7 @@ html.lenis body {
 .section-header {
   margin-bottom: 28px;
 }
+
 @media (min-width: 768px) {
   .section-header {
     margin-bottom: 36px;
@@ -266,20 +288,23 @@ html.lenis body {
   background-color: #FBF2E7;
   border: 1px solid rgba(122, 82, 45, 0.14);
   border-radius: 18px;
-  padding: 22px; /* mobile padding */
+  padding: 22px;
+  /* mobile padding */
   box-shadow: 0 10px 32px -8px rgba(43, 32, 26, 0.05), 0 4px 12px -2px rgba(232, 111, 29, 0.03);
   transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1), border-color 250ms ease;
 }
 
 @media (min-width: 768px) {
   .card-warm {
-    padding: 26px; /* tablet padding */
+    padding: 26px;
+    /* tablet padding */
   }
 }
 
 @media (min-width: 1024px) {
   .card-warm {
-    padding: 30px; /* desktop padding */
+    padding: 30px;
+    /* desktop padding */
   }
 }
 
@@ -432,7 +457,8 @@ textarea.input-warm {
   resize: vertical;
 }
 
-img, video {
+img,
+video {
   max-width: 100%;
   height: auto;
 }
@@ -467,7 +493,7 @@ img, video {
   font-weight: 600;
   margin: 0;
   padding: 0;
-  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
 /* Smooth Scroll behavior */
@@ -480,6 +506,7 @@ html {
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -519,7 +546,27 @@ html {
   transform-style: preserve-3d;
 }
 
+/* Hide Google Translate default banner, iframes & tooltips */
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+body > .skiptranslate,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.goog-te-gadget,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+html,
+body {
+  top: 0px !important;
+  margin-top: 0px !important;
+}
+
 .group:hover .group-hover-flip,
 .flip-card-inner.is-flipped {
   transform: rotateY(180deg);
-}
+}

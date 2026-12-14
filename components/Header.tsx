@@ -1,13 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ShoppingBag, Globe, Menu, X, Heart, User, ChevronDown } from "lucide-react";
+import { ShoppingBag, Globe, Menu, X, Heart, User, ChevronDown, Check } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { useSmoothScroll } from "@/components/animation/SmoothScrollProvider";
+import {
+  SITE_LANGUAGES,
+  SiteLanguageCode,
+  getActiveTranslateCode,
+  triggerGoogleTranslate,
+} from "@/components/GoogleTranslateBridge";
 
 function LogoSubTagline({ compact = false }: { compact?: boolean }) {
   return (
@@ -92,11 +98,10 @@ function BrandTagline({ compact = false }: { compact?: boolean }) {
 
       {/* Tagline Text */}
       <div
-        className={`w-full flex items-center justify-between font-bold text-[#1A4D2E] leading-[1.45] whitespace-nowrap overflow-x-hidden px-0.5 py-[1px] ${
-          compact
-            ? "text-[4.2px] min-[360px]:text-[4.8px] min-[400px]:text-[5.5px] sm:text-[6.8px]"
-            : "text-[6px] lg:text-[6.2px] xl:text-[7.2px] 2xl:text-[8px]"
-        }`}
+        className={`w-full flex items-center justify-between font-bold text-[#1A4D2E] leading-[1.45] whitespace-nowrap overflow-x-hidden px-0.5 py-[1px] ${compact
+          ? "text-[4.2px] min-[360px]:text-[4.8px] min-[400px]:text-[5.5px] sm:text-[6.8px]"
+          : "text-[6px] lg:text-[6.2px] xl:text-[7.2px] 2xl:text-[8px]"
+          }`}
       >
         <span>भक्ति</span>
         <span className="text-[#C59034] font-normal">|</span>
@@ -145,10 +150,51 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   const [initiativesOpen, setInitiativesOpen] = useState(false);
   const [mobileInitiativesOpen, setMobileInitiativesOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [mobileLangMenuOpen, setMobileLangMenuOpen] = useState(false);
+  const [activeSiteLang, setActiveSiteLang] = useState<SiteLanguageCode>("en");
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const mobileLangMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
+    const activeGt = getActiveTranslateCode();
+    if (activeGt) {
+      setActiveSiteLang(activeGt);
+      if (lang !== "en") setLang("en");
+    } else {
+      setActiveSiteLang(lang);
+    }
+  }, [lang, setLang]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+        setLangMenuOpen(false);
+      }
+      if (mobileLangMenuRef.current && !mobileLangMenuRef.current.contains(event.target as Node)) {
+        setMobileLangMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  const handleSelectLanguage = (code: SiteLanguageCode) => {
+    setActiveSiteLang(code);
+    setLangMenuOpen(false);
+    setMobileLangMenuOpen(false);
+    if (code === "en" || code === "hi") {
+      setLang(code);
+      triggerGoogleTranslate("en");
+    } else {
+      setLang("en");
+      triggerGoogleTranslate(code);
+    }
+  };
+
+  const currentLangOption =
+    SITE_LANGUAGES.find((item) => item.code === activeSiteLang) ?? SITE_LANGUAGES[0];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -205,181 +251,213 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-[#FFF9F2]/95 backdrop-blur-md shadow-warm-sm border-b border-[#E7D8C8]"
-            : "bg-[#FFF9F2] border-b border-[#E7D8C8]/60"
-        }`}
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled
+          ? "bg-[#FFF9F2]/95 backdrop-blur-md shadow-warm-sm border-b border-[#E7D8C8]"
+          : "bg-[#FFF9F2] border-b border-[#E7D8C8]/60"
+          }`}
       >
-      {/* DESKTOP 3-ZONE GRID LAYOUT (visible >= 1024px / lg) */}
-      <div className="max-w-[1560px] w-full mx-auto px-3 sm:px-4 lg:px-3 xl:px-6 2xl:px-8 box-border">
-        {/* DESKTOP HEADER (visible >= 1024px) */}
-        <div className="hidden lg:flex items-center justify-between h-[72px] xl:h-[80px] 2xl:h-[84px] gap-1.5 lg:gap-2 xl:gap-4 2xl:gap-6">
-          
-          {/* 1. LEFT: Trust Logo + Brand Name */}
-          <Link href="/" className="flex items-center gap-2 lg:gap-2.5 xl:gap-3 shrink-0 group whitespace-nowrap">
-            <div className="flex flex-col items-center justify-center shrink-0 w-[56px] lg:w-[60px] xl:w-[68px] 2xl:w-[76px]">
-              <div className="relative w-[54px] h-[54px] lg:w-[58px] lg:h-[58px] xl:w-[66px] xl:h-[66px] 2xl:w-[74px] 2xl:h-[74px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
-                <Image
-                  src="/images/logo.jpg"
-                  alt="Namo Bhagwate Vasudevaya Trust Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <LogoSubTagline />
-            </div>
-            <div className="flex flex-col shrink-0 justify-center">
-              <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.11em] xl:tracking-[0.15em] 2xl:tracking-[0.17em] text-[#E86F1D] leading-tight transition-colors whitespace-nowrap">
-                {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
-              </span>
-              <span className="font-editorial text-[13px] lg:text-[13px] xl:text-[16px] 2xl:text-[18px] font-bold tracking-[0.01em] xl:tracking-[0.04em] 2xl:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
-                {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
-              </span>
-              <BrandTagline />
-            </div>
-          </Link>
+        {/* DESKTOP & LAPTOP 3-ZONE LAYOUT (visible >= 1024px / lg) */}
+        <div className="max-w-[1560px] w-full mx-auto px-3 sm:px-4 lg:px-2.5 xl:px-5 2xl:px-8 box-border">
+          {/* DESKTOP / LAPTOP HEADER (visible >= 1024px) */}
+          <div className="hidden lg:flex items-center justify-between h-[70px] xl:h-[80px] 2xl:h-[84px] gap-1.5 xl:gap-3 2xl:gap-5">
 
-          {/* 2. CENTER: Navigation Menu */}
-          <nav className="flex items-center justify-center gap-0.5 xl:gap-1 2xl:gap-2 shrink-0 whitespace-nowrap">
-            {navLinks.map((link) => {
-              if (link.children) {
-                const isGroupActive =
-                  pathname === "/initiatives" || pathname.startsWith("/service-cells");
-                return (
-                  <div
-                    key={link.href}
-                    className="relative"
-                    onMouseEnter={() => setInitiativesOpen(true)}
-                    onMouseLeave={() => setInitiativesOpen(false)}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setInitiativesOpen((prev) => !prev)}
-                      aria-expanded={initiativesOpen}
-                      className={`inline-flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1 xl:py-1.5 rounded-lg text-[12.5px] xl:text-[13.5px] 2xl:text-[15.5px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                        isGroupActive
+            {/* 1. LEFT: Trust Logo + Brand Name */}
+            <Link href="/" className="flex items-center gap-1.5 xl:gap-2.5 2xl:gap-3 shrink-0 group whitespace-nowrap">
+              <div className="flex flex-col items-center justify-center shrink-0 w-[44px] xl:w-[60px] 2xl:w-[74px]">
+                <div className="relative w-[42px] h-[42px] xl:w-[58px] xl:h-[58px] 2xl:w-[72px] 2xl:h-[72px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
+                  <Image
+                    src="/images/logo.jpg"
+                    alt="Namo Bhagwate Vasudevaya Trust Logo"
+                    fill
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+                <LogoSubTagline />
+              </div>
+              <div className="flex flex-col shrink-0 justify-center">
+                <span className="font-editorial text-[11px] xl:text-[14.5px] 2xl:text-[18px] font-bold tracking-[0.06em] xl:tracking-[0.12em] 2xl:tracking-[0.17em] text-[#E86F1D] leading-tight transition-colors whitespace-nowrap">
+                  {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
+                </span>
+                <span className="font-editorial text-[11px] xl:text-[14.5px] 2xl:text-[18px] font-bold tracking-[0.01em] xl:tracking-[0.03em] 2xl:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
+                  {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
+                </span>
+                <BrandTagline />
+              </div>
+            </Link>
+
+            {/* 2. CENTER: Navigation Menu */}
+            <nav className="flex items-center justify-center gap-0 xl:gap-0.5 2xl:gap-1.5 shrink-0 whitespace-nowrap">
+              {navLinks.map((link) => {
+                if (link.children) {
+                  const isGroupActive =
+                    pathname === "/initiatives" || pathname.startsWith("/service-cells");
+                  return (
+                    <div
+                      key={link.href}
+                      className="relative"
+                      onMouseEnter={() => setInitiativesOpen(true)}
+                      onMouseLeave={() => setInitiativesOpen(false)}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setInitiativesOpen((prev) => !prev)}
+                        aria-expanded={initiativesOpen}
+                        className={`inline-flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 2xl:px-2.5 py-1 xl:py-1.5 rounded-lg text-[11px] xl:text-[13px] 2xl:text-[15px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${isGroupActive
                           ? "text-[#E86F1D] bg-[#FBF2E7] font-bold shadow-xs"
                           : "text-[#2B201A]/85 hover:text-[#E86F1D] hover:bg-[#FBF2E7]/70"
-                      }`}
-                    >
-                      <span>{link.label}</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          initiativesOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
+                          }`}
+                      >
+                        <span>{link.label}</span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${initiativesOpen ? "rotate-180" : ""
+                            }`}
+                        />
+                      </button>
 
-                    {initiativesOpen && (
-                      <div className="absolute left-0 top-full pt-2 z-50 w-56">
-                        <div className="rounded-2xl bg-[#FFF9F2] border border-[#E7D8C8] shadow-xl p-1.5 space-y-1">
-                          {link.children.map((child) => {
-                            const childActive =
-                              child.href === "/service-cells"
-                                ? pathname.startsWith("/service-cells")
-                                : pathname === child.href;
-                            return (
-                              <Link
-                                key={child.href}
-                                href={child.href}
-                                onClick={() => setInitiativesOpen(false)}
-                                className={`block rounded-xl px-3.5 py-2.5 transition-colors whitespace-normal ${
-                                  childActive
+                      {initiativesOpen && (
+                        <div className="absolute left-0 top-full pt-2 z-50 w-56">
+                          <div className="rounded-2xl bg-[#FFF9F2] border border-[#E7D8C8] shadow-xl p-1.5 space-y-1">
+                            {link.children.map((child) => {
+                              const childActive =
+                                child.href === "/service-cells"
+                                  ? pathname.startsWith("/service-cells")
+                                  : pathname === child.href;
+                              return (
+                                <Link
+                                  key={child.href}
+                                  href={child.href}
+                                  onClick={() => setInitiativesOpen(false)}
+                                  className={`block rounded-xl px-3.5 py-2.5 transition-colors whitespace-normal ${childActive
                                     ? "bg-[#FBF2E7] text-[#E86F1D]"
                                     : "text-[#2B201A] hover:bg-[#FBF2E7]/80"
-                                }`}
-                              >
-                                <p className="text-xs sm:text-sm font-bold leading-snug">
-                                  {child.label}
-                                </p>
-                              </Link>
-                            );
-                          })}
+                                    }`}
+                                >
+                                  <p className="text-xs sm:text-sm font-bold leading-snug">
+                                    {child.label}
+                                  </p>
+                                </Link>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              }
+                      )}
+                    </div>
+                  );
+                }
 
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-1.5 xl:px-2 2xl:px-3 py-1 xl:py-1.5 rounded-lg text-[12.5px] xl:text-[13.5px] 2xl:text-[15.5px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
-                    isActive
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`px-1.5 xl:px-2 2xl:px-2.5 py-1 xl:py-1.5 rounded-lg text-[11px] xl:text-[13px] 2xl:text-[15px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${isActive
                       ? "text-[#E86F1D] bg-[#FBF2E7] font-bold shadow-xs"
                       : "text-[#2B201A]/85 hover:text-[#E86F1D] hover:bg-[#FBF2E7]/70"
-                  }`}
+                      }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* 3. RIGHT: Language Selector + Cart + Account + Orange Donate Button */}
+            <div className="flex items-center justify-end gap-1 xl:gap-2 2xl:gap-3 shrink-0 whitespace-nowrap">
+              {/* Language Selector Dropdown (6 Languages) */}
+              <div className="relative notranslate" ref={langMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setLangMenuOpen((prev) => !prev)}
+                  aria-expanded={langMenuOpen}
+                  className="flex items-center gap-1 px-1.5 xl:px-2.5 py-1 xl:py-1.5 rounded-lg xl:rounded-xl border border-[#E7D8C8] text-[10.5px] xl:text-xs font-bold text-[#2B201A] hover:bg-[#FBF2E7] transition-colors min-h-[32px] xl:min-h-[40px] shrink-0 cursor-pointer"
+                  title="Change Language"
                 >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+                  <Globe className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#B8893E]" />
+                  <span>{currentLangOption.nativeLabel}</span>
+                  <ChevronDown
+                    className={`w-3 h-3 text-[#2B201A]/70 transition-transform duration-200 ${langMenuOpen ? "rotate-180" : ""
+                      }`}
+                  />
+                </button>
 
-          {/* 3. RIGHT: Language Selector + Cart + Account + Orange Donate Button */}
-          <div className="flex items-center justify-end gap-1 lg:gap-1.5 xl:gap-2.5 2xl:gap-3.5 shrink-0 whitespace-nowrap">
-            {/* Language Selector */}
-            <button
-              onClick={() => setLang(lang === "en" ? "hi" : "en")}
-              className="flex items-center gap-1 xl:gap-1.5 px-2 xl:px-2.5 py-1 xl:py-1.5 rounded-lg xl:rounded-xl border border-[#E7D8C8] text-[11px] xl:text-xs font-bold text-[#2B201A] hover:bg-[#FBF2E7] transition-colors min-h-[36px] xl:min-h-[42px] shrink-0"
-              title="Change Language"
-            >
-              <Globe className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#B8893E]" />
-              <span>{lang === "en" ? "हिन्दी" : "English"}</span>
-            </button>
+                {langMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2 z-50 w-48 rounded-2xl bg-[#FFF9F2] border border-[#E7D8C8] shadow-xl p-1.5 space-y-0.5">
+                    {SITE_LANGUAGES.map((item) => {
+                      const isSelected = activeSiteLang === item.code;
+                      return (
+                        <button
+                          key={item.code}
+                          type="button"
+                          onClick={() => handleSelectLanguage(item.code)}
+                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${isSelected
+                            ? "bg-[#FBF2E7] text-[#E86F1D] font-bold"
+                            : "text-[#2B201A] hover:bg-[#FBF2E7]/80 font-semibold"
+                            }`}
+                        >
+                          <div>
+                            <span className="block leading-tight">{item.nativeLabel}</span>
+                            {item.nativeLabel !== item.englishLabel && (
+                              <span className="block text-[10px] text-[#2B201A]/60 font-medium">
+                                {item.englishLabel}
+                              </span>
+                            )}
+                          </div>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-[#E86F1D] shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
 
-            {/* Cart Icon */}
-            <button
-              onClick={() => setIsCartOpen(true)}
-              className="relative p-1.5 xl:p-2 text-[#2B201A] hover:text-[#E86F1D] rounded-lg xl:rounded-xl hover:bg-[#FBF2E7] transition-colors min-h-[36px] min-w-[36px] xl:min-h-[42px] xl:min-w-[42px] flex items-center justify-center border border-transparent hover:border-[#E7D8C8] shrink-0"
-              aria-label="View Cart"
-            >
-              <ShoppingBag className="w-4 h-4 xl:w-5 xl:h-5" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#E86F1D] text-white text-[10px] font-bold w-4 h-4 xl:w-5 xl:h-5 rounded-full flex items-center justify-center animate-pulse">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-
-            {/* Account Icon (Instant 0ms render, no layout shift or delayed pop-in) */}
-            {user ? (
-              <Link
-                href="/account"
-                className="relative p-1.5 xl:p-2 text-[#E86F1D] hover:text-[#D25E12] rounded-lg xl:rounded-xl border border-[#B8893E] bg-[#FBF2E7] hover:bg-[#E7D8C8]/60 transition-colors min-h-[36px] min-w-[36px] xl:min-h-[42px] xl:min-w-[42px] flex items-center justify-center shrink-0 cursor-pointer"
-                aria-label="My Account & Orders"
-                title={`Signed in as ${user.name}`}
-              >
-                <User className="w-4 h-4 xl:w-5 xl:h-5" />
-              </Link>
-            ) : (
+              {/* Cart Icon */}
               <button
-                type="button"
-                onClick={() => openAuthModal()}
-                className="flex p-1.5 xl:p-2 text-[#2B201A] hover:text-[#E86F1D] rounded-lg xl:rounded-xl border border-[#E7D8C8] hover:bg-[#FBF2E7] transition-colors min-h-[36px] min-w-[36px] xl:min-h-[42px] xl:min-w-[42px] items-center justify-center shrink-0 cursor-pointer"
-                aria-label={lang === "hi" ? "साइन इन करें" : "Sign in"}
-                title={lang === "hi" ? "साइन इन करें" : "Sign in"}
+                onClick={() => setIsCartOpen(true)}
+                className="relative p-1 xl:p-2 text-[#2B201A] hover:text-[#E86F1D] rounded-lg xl:rounded-xl hover:bg-[#FBF2E7] transition-colors min-h-[32px] min-w-[32px] xl:min-h-[40px] xl:min-w-[40px] flex items-center justify-center border border-transparent hover:border-[#E7D8C8] shrink-0"
+                aria-label="View Cart"
               >
-                <User className="w-4 h-4 xl:w-5 xl:h-5" />
+                <ShoppingBag className="w-4 h-4 xl:w-5 xl:h-5" />
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-[#E86F1D] text-white text-[10px] font-bold w-4 h-4 xl:w-5 xl:h-5 rounded-full flex items-center justify-center animate-pulse">
+                    {cartCount}
+                  </span>
+                )}
               </button>
-            )}
 
-            {/* Orange Donate CTA Button */}
-            <button
-              onClick={() => openDonateModal("General Donation")}
-              className="flex items-center gap-1 xl:gap-1.5 h-[36px] xl:h-[42px] 2xl:h-[46px] px-2.5 xl:px-4 2xl:px-5 bg-[#E86F1D] hover:bg-[#D25E12] text-white text-[10.5px] xl:text-xs font-bold uppercase tracking-wider rounded-xl xl:rounded-[14px] shadow-warm-sm hover:shadow-warm-md transition-all shrink-0 cursor-pointer"
-            >
-              <Heart className="w-3.5 h-3.5 xl:w-4 xl:h-4 fill-current text-white" />
-              <span>{lang === "hi" ? "दान करें" : "Donate"}</span>
-            </button>
+              {/* Account Icon (Instant 0ms render, no layout shift or delayed pop-in) */}
+              {user ? (
+                <Link
+                  href="/account"
+                  className="relative p-1 xl:p-2 text-[#E86F1D] hover:text-[#D25E12] rounded-lg xl:rounded-xl border border-[#B8893E] bg-[#FBF2E7] hover:bg-[#E7D8C8]/60 transition-colors min-h-[32px] min-w-[32px] xl:min-h-[40px] xl:min-w-[40px] flex items-center justify-center shrink-0 cursor-pointer"
+                  aria-label="My Account & Orders"
+                  title={`Signed in as ${user.name}`}
+                >
+                  <User className="w-4 h-4 xl:w-5 xl:h-5" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openAuthModal()}
+                  className="flex p-1 xl:p-2 text-[#2B201A] hover:text-[#E86F1D] rounded-lg xl:rounded-xl border border-[#E7D8C8] hover:bg-[#FBF2E7] transition-colors min-h-[32px] min-w-[32px] xl:min-h-[40px] xl:min-w-[40px] items-center justify-center shrink-0 cursor-pointer"
+                  aria-label={lang === "hi" ? "साइन इन करें" : "Sign in"}
+                  title={lang === "hi" ? "साइन इन करें" : "Sign in"}
+                >
+                  <User className="w-4 h-4 xl:w-5 xl:h-5" />
+                </button>
+              )}
+
+              {/* Orange Donate CTA Button */}
+              <button
+                onClick={() => openDonateModal("General Donation")}
+                className="flex items-center gap-1 xl:gap-1.5 h-[32px] xl:h-[40px] 2xl:h-[46px] px-2 xl:px-3.5 2xl:px-5 bg-[#E86F1D] hover:bg-[#D25E12] text-white text-[10px] xl:text-xs font-bold uppercase tracking-wider rounded-lg xl:rounded-[14px] shadow-warm-sm hover:shadow-warm-md transition-all shrink-0 cursor-pointer"
+              >
+                <Heart className="w-3.5 h-3.5 xl:w-4 xl:h-4 fill-current text-white" />
+                <span>{lang === "hi" ? "दान करें" : "Donate"}</span>
+              </button>
+            </div>
+
           </div>
-
-        </div>
 
         {/* MOBILE / TABLET HEADER BAR (< 1024px) */}
         <div className="flex lg:hidden items-center justify-between h-[68px] sm:h-[74px] gap-2">
@@ -398,27 +476,62 @@ export default function Header() {
               <LogoSubTagline compact />
             </div>
             <div className="flex flex-col min-w-0 shrink">
-              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] lg:tracking-[0.17em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
+              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
                 {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
               </span>
-              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] lg:text-[18px] font-bold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] lg:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
+              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] font-bold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
                 {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
               </span>
               <BrandTagline compact />
             </div>
           </Link>
 
-          {/* Mobile Controls: Language + Cart + Hamburger (Donate & Account are inside the menu drawer) */}
+          {/* Mobile Controls: Language + Cart + Hamburger */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            {/* Language Toggle */}
-            <button
-              onClick={() => setLang(lang === "en" ? "hi" : "en")}
-              className="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-lg border border-[#E7D8C8] text-[11px] font-bold text-[#2B201A] hover:bg-[#FBF2E7] transition-colors min-h-[36px]"
-              title="Change Language"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#B8893E]" />
-              <span>{lang === "en" ? "हिन्दी" : "EN"}</span>
-            </button>
+            {/* Language Dropdown (Mobile) */}
+            <div className="relative notranslate" ref={mobileLangMenuRef}>
+              <button
+                type="button"
+                onClick={() => setMobileLangMenuOpen((prev) => !prev)}
+                aria-expanded={mobileLangMenuOpen}
+                className="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1.5 rounded-lg border border-[#E7D8C8] text-[11px] font-bold text-[#2B201A] hover:bg-[#FBF2E7] transition-colors min-h-[36px] cursor-pointer"
+                title="Change Language"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#B8893E]" />
+                <span>{currentLangOption.nativeLabel}</span>
+                <ChevronDown
+                  className={`w-3 h-3 text-[#2B201A]/70 transition-transform duration-200 ${
+                    mobileLangMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {mobileLangMenuOpen && (
+                <div className="absolute right-0 top-full mt-2 z-50 w-44 rounded-2xl bg-[#FFF9F2] border border-[#E7D8C8] shadow-xl p-1.5 space-y-0.5">
+                  {SITE_LANGUAGES.map((item) => {
+                    const isSelected = activeSiteLang === item.code;
+                    return (
+                      <button
+                        key={item.code}
+                        type="button"
+                        onClick={() => handleSelectLanguage(item.code)}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                          isSelected
+                            ? "bg-[#FBF2E7] text-[#E86F1D] font-bold"
+                            : "text-[#2B201A] hover:bg-[#FBF2E7]/80 font-semibold"
+                        }`}
+                      >
+                        <span>
+                          {item.nativeLabel}
+                          {item.nativeLabel !== item.englishLabel ? ` (${item.englishLabel})` : ""}
+                        </span>
+                        {isSelected && <Check className="w-3.5 h-3.5 text-[#E86F1D] shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             {/* Cart Icon */}
             <button
@@ -446,175 +559,170 @@ export default function Header() {
         </div>
       </div>
 
-      {/* MOBILE / TABLET MENU DRAWER (< 1000px) - PORTAL SLIDE-OVER DRAWER (Fixes PM Finding 8) */}
-      {mounted && mobileMenuOpen && createPortal(
-        <div className="lg:hidden fixed inset-0 z-[9999]">
-          {/* Dimmed Backdrop */}
-          <div
-            onClick={() => setMobileMenuOpen(false)}
-            className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
-            aria-hidden="true"
-          />
+          {/* MOBILE / TABLET MENU DRAWER (< 1024px) - PORTAL SLIDE-OVER DRAWER */}
+          {mounted && mobileMenuOpen && createPortal(
+            <div className="lg:hidden fixed inset-0 z-[9999]">
+              {/* Dimmed Backdrop */}
+              <div
+                onClick={() => setMobileMenuOpen(false)}
+                className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+                aria-hidden="true"
+              />
 
-          {/* Narrow Slide-Over Drawer on Right Edge (Max 340px) */}
-          <div className="absolute top-0 right-0 bottom-0 w-[85%] max-w-[340px] bg-[#FFF9F2] shadow-2xl flex flex-col justify-between p-5 border-l border-[#E7D8C8] animate-in slide-in-from-right duration-250 z-10 overflow-y-auto">
-            <div>
-              {/* Drawer Top Header: Logo + Close */}
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E7D8C8]/70 mb-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="flex flex-col items-center justify-center shrink-0 w-[52px]">
-                    <div className="relative w-[52px] h-[52px] overflow-hidden shrink-0 mix-blend-multiply">
-                      <Image
-                        src="/images/logo.jpg"
-                        alt="Trust Logo"
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
-                    <LogoSubTagline compact />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <h3 className="font-editorial text-[13px] min-[380px]:text-[14.5px] font-bold tracking-[0.12em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
-                      {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
-                    </h3>
-                    <p className="font-editorial text-[13px] min-[380px]:text-[14.5px] font-bold tracking-[0.03em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
-                      {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
-                    </p>
-                    <BrandTagline compact />
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 rounded-lg border border-[#E7D8C8] text-[#2B201A] hover:bg-[#FBF2E7] transition-colors cursor-pointer shrink-0"
-                  aria-label="Close menu"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Navigation Links */}
-              <nav className="grid gap-1 py-1" aria-label="Mobile Navigation">
-                {navLinks.map((link) => {
-                  if (link.children) {
-                    const isGroupActive =
-                      pathname === "/initiatives" || pathname.startsWith("/service-cells");
-                    return (
-                      <div key={link.href} className="space-y-1">
-                        <button
-                          type="button"
-                          onClick={() => setMobileInitiativesOpen((prev) => !prev)}
-                          className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between min-h-[42px] cursor-pointer ${
-                            isGroupActive
-                              ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
-                              : "text-[#2B201A] hover:bg-[#FBF2E7]"
-                          }`}
-                        >
-                          <span>{link.label}</span>
-                          <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-200 ${
-                              mobileInitiativesOpen ? "rotate-180" : ""
-                            }`}
+              {/* Narrow Slide-Over Drawer on Right Edge (Max 340px) */}
+              <div className="absolute top-0 right-0 bottom-0 w-[85%] max-w-[340px] bg-[#FFF9F2] shadow-2xl flex flex-col justify-between p-5 border-l border-[#E7D8C8] animate-in slide-in-from-right duration-250 z-10 overflow-y-auto">
+                <div>
+                  {/* Drawer Top Header: Logo + Close */}
+                  <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E7D8C8]/70 mb-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex flex-col items-center justify-center shrink-0 w-[52px]">
+                        <div className="relative w-[52px] h-[52px] overflow-hidden shrink-0 mix-blend-multiply">
+                          <Image
+                            src="/images/logo.jpg"
+                            alt="Trust Logo"
+                            fill
+                            className="object-contain"
                           />
-                        </button>
-                        {mobileInitiativesOpen && (
-                          <div className="pl-3 space-y-1">
-                            {link.children.map((child) => {
-                              const childActive =
-                                child.href === "/service-cells"
-                                  ? pathname.startsWith("/service-cells")
-                                  : pathname === child.href;
-                              return (
-                                <Link
-                                  key={child.href}
-                                  href={child.href}
-                                  onClick={() => {
-                                    setMobileMenuOpen(false);
-                                    setMobileInitiativesOpen(false);
-                                  }}
-                                  className={`block px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                                    childActive
-                                      ? "bg-[#FBF2E7] text-[#E86F1D] font-bold"
-                                      : "text-[#2B201A]/85 hover:bg-[#FBF2E7]"
-                                  }`}
-                                >
-                                  {child.label}
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        )}
+                        </div>
+                        <LogoSubTagline compact />
                       </div>
-                    );
-                  }
+                      <div className="flex flex-col min-w-0">
+                        <h3 className="font-editorial text-[13px] min-[380px]:text-[14.5px] font-bold tracking-[0.12em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
+                          {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
+                        </h3>
+                        <p className="font-editorial text-[13px] min-[380px]:text-[14.5px] font-bold tracking-[0.03em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
+                          {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
+                        </p>
+                        <BrandTagline compact />
+                      </div>
+                    </div>
 
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
+                    <button
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center min-h-[42px] ${
-                        pathname === link.href
+                      className="p-1.5 rounded-lg border border-[#E7D8C8] text-[#2B201A] hover:bg-[#FBF2E7] transition-colors cursor-pointer shrink-0"
+                      aria-label="Close menu"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  {/* Navigation Links */}
+                  <nav className="grid gap-1 py-1" aria-label="Mobile Navigation">
+                    {navLinks.map((link) => {
+                      if (link.children) {
+                        const isGroupActive =
+                          pathname === "/initiatives" || pathname.startsWith("/service-cells");
+                        return (
+                          <div key={link.href} className="space-y-1">
+                            <button
+                              type="button"
+                              onClick={() => setMobileInitiativesOpen((prev) => !prev)}
+                              className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between min-h-[42px] cursor-pointer ${isGroupActive
+                                ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
+                                : "text-[#2B201A] hover:bg-[#FBF2E7]"
+                                }`}
+                            >
+                              <span>{link.label}</span>
+                              <ChevronDown
+                                className={`w-4 h-4 transition-transform duration-200 ${mobileInitiativesOpen ? "rotate-180" : ""
+                                  }`}
+                              />
+                            </button>
+                            {mobileInitiativesOpen && (
+                              <div className="pl-3 space-y-1">
+                                {link.children.map((child) => {
+                                  const childActive =
+                                    child.href === "/service-cells"
+                                      ? pathname.startsWith("/service-cells")
+                                      : pathname === child.href;
+                                  return (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      onClick={() => {
+                                        setMobileMenuOpen(false);
+                                        setMobileInitiativesOpen(false);
+                                      }}
+                                      className={`block px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${childActive
+                                        ? "bg-[#FBF2E7] text-[#E86F1D] font-bold"
+                                        : "text-[#2B201A]/85 hover:bg-[#FBF2E7]"
+                                        }`}
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center min-h-[42px] ${pathname === link.href
+                            ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
+                            : "text-[#2B201A] hover:bg-[#FBF2E7]"
+                            }`}
+                        >
+                          {link.label}
+                        </Link>
+                      );
+                    })}
+
+                    {!user && !isLoadingUser && (
+                      <button
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          openAuthModal();
+                        }}
+                        className="px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 min-h-[42px] text-[#2B201A] hover:bg-[#FBF2E7] text-left cursor-pointer"
+                      >
+                        <User className="w-4 h-4 text-[#E86F1D]" />
+                        <span>{lang === "hi" ? "साइन इन करें" : "Sign in"}</span>
+                      </button>
+                    )}
+                    {user && (
+                      <Link
+                        href="/account"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 min-h-[42px] ${pathname === "/account"
                           ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
                           : "text-[#2B201A] hover:bg-[#FBF2E7]"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
+                          }`}
+                      >
+                        <User className="w-4 h-4 text-[#E86F1D]" />
+                        <span>{lang === "hi" ? "मेरा खाता एवं आर्डर्स" : "My Account & Orders"}</span>
+                      </Link>
+                    )}
+                  </nav>
+                </div>
 
-                {!user && !isLoadingUser && (
+                {/* Drawer Bottom Actions: Donate CTA */}
+                <div className="pt-4 border-t border-[#E7D8C8]/70 space-y-2.5">
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      openAuthModal();
+                      openDonateModal("General Donation");
                     }}
-                    className="px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 min-h-[42px] text-[#2B201A] hover:bg-[#FBF2E7] text-left cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-3 bg-[#E86F1D] hover:bg-[#D25E12] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-warm-sm active:scale-95 transition-all min-h-[44px] cursor-pointer"
                   >
-                    <User className="w-4 h-4 text-[#E86F1D]" />
-                    <span>{lang === "hi" ? "साइन इन करें" : "Sign in"}</span>
+                    <Heart className="w-4 h-4 fill-current" />
+                    <span>{lang === "hi" ? "दान करें" : "Donate Now"}</span>
                   </button>
-                )}
-                {user && (
-                  <Link
-                    href="/account"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 min-h-[42px] ${
-                      pathname === "/account"
-                        ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
-                        : "text-[#2B201A] hover:bg-[#FBF2E7]"
-                    }`}
-                  >
-                    <User className="w-4 h-4 text-[#E86F1D]" />
-                    <span>{lang === "hi" ? "मेरा खाता एवं आर्डर्स" : "My Account & Orders"}</span>
-                  </Link>
-                )}
-              </nav>
-            </div>
-
-            {/* Drawer Bottom Actions: Donate CTA */}
-            <div className="pt-4 border-t border-[#E7D8C8]/70 space-y-2.5">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openDonateModal("General Donation");
-                }}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-[#E86F1D] hover:bg-[#D25E12] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-warm-sm active:scale-95 transition-all min-h-[44px] cursor-pointer"
-              >
-                <Heart className="w-4 h-4 fill-current" />
-                <span>{lang === "hi" ? "दान करें" : "Donate Now"}</span>
-              </button>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
+                </div>
+              </div>
+            </div>,
+            document.body
+          )}
 
       </header>
       {/* Invisible spacer so fixed header does not collapse the flow of following content */}
       <div
-        className="h-[68px] sm:h-[74px] lg:h-[72px] xl:h-[80px] 2xl:h-[84px] w-full shrink-0 pointer-events-none"
+        className="h-[68px] sm:h-[74px] lg:h-[70px] xl:h-[80px] 2xl:h-[84px] w-full shrink-0 pointer-events-none"
         aria-hidden="true"
       />
     </>

@@ -92,7 +92,7 @@ async function readError(res: Response) {
 }
 
 export default function DonateModal({ minAmount }: { minAmount: number }) {
-  const { donateModal, closeDonateModal, lang } = useApp();
+  const { donateModal, closeDonateModal, lang, refreshUser } = useApp();
   const hi = lang === "hi";
 
   const [step, setStep] = useState<Step>("SELECT");
@@ -298,6 +298,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
         }
         if (!res.ok) return;
         const data = await res.json();
+      void refreshUser();
         if (stopped) return;
         if (data.status === "PENDING_VERIFICATION" && step === "PAY") {
           // Marked as paid from another tab: hide the QR here too.
@@ -447,6 +448,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
           ...payload,
           ...(isMembership && aadhaarNumber.trim() ? { aadhaarNumber: aadhaarNumber.trim() } : {}),
           ...(isMembership && photoUrl ? { photoUrl } : {}),
+          ...(donateModal.prefill?.password ? { password: donateModal.prefill.password } : {}),
         }),
       });
       if (!res.ok) {
@@ -466,6 +468,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
         return;
       }
       const data = await res.json();
+      void refreshUser();
       const s: PaymentSession = {
         donationId: data.donationId,
         submitToken: data.submitToken,
@@ -505,6 +508,7 @@ export default function DonateModal({ minAmount }: { minAmount: number }) {
         return;
       }
       const data = await res.json();
+      void refreshUser();
       if (data.status === "VERIFIED") {
         clearSaved();
         setStep("DONE");

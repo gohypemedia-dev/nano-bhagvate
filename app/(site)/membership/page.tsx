@@ -27,8 +27,9 @@ import {
 } from "@/lib/validation/donation";
 
 export default function MembershipPage() {
-  const { lang, openDonateModal } = useApp();
+  const { lang, openDonateModal, user } = useApp();
   const [aadhaarNumber, setAadhaarNumber] = useState("");
+  const [accountPassword, setAccountPassword] = useState("");
   const [planId, setPlanId] = useState<string>(MEMBERSHIP_PLANS[0].id);
   const [formData, setFormData] = useState({
     fullName: "",
@@ -178,15 +179,24 @@ export default function MembershipPage() {
     const emailErr = formData.email ? validateEmail(formData.email) : null;
     const phoneErr = validateMobile(formData.phone, true);
 
-    if (nameErr || emailErr || phoneErr) {
+    const passwordErr =
+      !user && accountPassword.trim().length < 6
+        ? lang === "hi"
+          ? "कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।"
+          : "Password must be at least 6 characters."
+        : null;
+
+    if (nameErr || emailErr || phoneErr || passwordErr) {
       setErrors({
         fullName: nameErr || undefined,
         email: emailErr || undefined,
         phone: phoneErr || undefined,
+        password: passwordErr || undefined,
       });
       if (nameErr) document.getElementById("mem-fullname")?.focus();
       else if (emailErr) document.getElementById("mem-email")?.focus();
       else if (phoneErr) document.getElementById("mem-phone")?.focus();
+      else if (passwordErr) document.getElementById("mem-password")?.focus();
       return;
     }
 
@@ -202,6 +212,7 @@ export default function MembershipPage() {
       name: sanitizeName(formData.fullName),
       email: formData.email ? sanitizeEmail(formData.email) : undefined,
       mobile: sanitizeMobile(formData.phone),
+      password: accountPassword.trim().length >= 6 ? accountPassword.trim() : undefined,
     });
   };
 
@@ -888,25 +899,36 @@ export default function MembershipPage() {
                     />
                   </div>
 
-                  <div>
-                    <label htmlFor="mem-aadhaar" className="block text-xs font-bold text-[#1F1712] mb-1.5">
-                      {lang === "hi" ? "आधार नंबर (वैकल्पिक)" : "Aadhaar Number (optional)"}
-                    </label>
-                    <input
-                      id="mem-aadhaar"
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={12}
-                      placeholder={lang === "hi" ? "12 अंकों का आधार नंबर" : "12-digit Aadhaar Number"}
-                      value={aadhaarNumber}
-                      onChange={(e) => setAadhaarNumber(e.target.value.replace(/\D/g, "").slice(0, 12))}
-                      className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] focus:border-[#E86F1D] focus:ring-1 focus:ring-[#E86F1D] rounded-lg text-sm text-[#1F1712] placeholder:text-[#9CA3AF] outline-none transition-all tabular-nums"
-                    />
-                  </div>
+                  {!user && (
+                    <div>
+                      <label htmlFor="mem-password" className="block text-xs font-bold text-[#1F1712] mb-1.5">
+                        {lang === "hi" ? "अकाउंट पासवर्ड बनाएं" : "Create Account Password"} <span className="text-[#E86F1D]">*</span>
+                      </label>
+                      <input
+                        id="mem-password"
+                        type="password"
+                        required
+                        minLength={6}
+                        autoComplete="new-password"
+                        placeholder={lang === "hi" ? "कम से कम 6 अक्षर" : "At least 6 characters"}
+                        value={accountPassword}
+                        onChange={(e) => {
+                          setAccountPassword(e.target.value);
+                          if (errors.password && e.target.value.trim().length >= 6) {
+                            setErrors((prev) => ({ ...prev, password: undefined }));
+                          }
+                        }}
+                        className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] focus:border-[#E86F1D] focus:ring-1 focus:ring-[#E86F1D] rounded-lg text-sm text-[#1F1712] placeholder:text-[#9CA3AF] outline-none transition-all"
+                      />
+                      {errors.password && (
+                        <p className="text-[11px] font-medium text-red-600 mt-1">{errors.password}</p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                {/* Row 3: Occupation, Occupation Details, Empty Col (3 Equal Columns) */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                {/* Row 3: Occupation, Occupation Details */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label htmlFor="mem-occupation" className="block text-xs font-bold text-[#1F1712] mb-1.5">
                       {lang === "hi" ? "व्यवसाय" : "Occupation"}
@@ -941,22 +963,6 @@ export default function MembershipPage() {
                       value={formData.occupationDetails}
                       onChange={(e) => setFormData({ ...formData, occupationDetails: e.target.value })}
                       className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] focus:border-[#E86F1D] focus:ring-1 focus:ring-[#E86F1D] rounded-lg text-sm text-[#1F1712] placeholder:text-[#9CA3AF] outline-none transition-all"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="mem-aadhaar" className="block text-xs font-bold text-[#1F1712] mb-1.5">
-                      {lang === "hi" ? "आधार नंबर (वैकल्पिक)" : "Aadhaar Number (optional)"}
-                    </label>
-                    <input
-                      id="mem-aadhaar"
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={12}
-                      placeholder={lang === "hi" ? "12 अंकों का आधार नंबर" : "12-digit Aadhaar Number"}
-                      value={aadhaarNumber}
-                      onChange={(e) => setAadhaarNumber(e.target.value.replace(/\D/g, "").slice(0, 12))}
-                      className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] focus:border-[#E86F1D] focus:ring-1 focus:ring-[#E86F1D] rounded-lg text-sm text-[#1F1712] placeholder:text-[#9CA3AF] outline-none transition-all tabular-nums"
                     />
                   </div>
                 </div>

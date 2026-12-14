@@ -6,6 +6,7 @@ import { sendApprovalRequestEmail } from "@/lib/server/email";
 import { jsonError } from "@/lib/server/http";
 import { prisma } from "@/lib/server/prisma";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/server/rate-limit";
+import { findOrCreateMemberUser, getCurrentUser } from "@/lib/server/user-auth";
 
 const schema = z.object({ submitToken: z.string().min(20).max(100) });
 
@@ -25,10 +26,37 @@ export async function POST(request: Request, { params }: { params: Promise<{ don
   const body = schema.safeParse(await request.json().catch(() => null));
   const donation = await prisma.donation.findUnique({
     where: { donationId },
-    select: { status: true, submitTokenHash: true, approvalTokenHash: true },
+    select: {
+      status: true,
+      submitTokenHash: true,
+      approvalTokenHash: true,
+      type: true,
+      program: true,
+      userId: true,
+      donorName: true,
+      donorEmail: true,
+      donorMobile: true,
+    },
   });
   if (!donation || !body.success || !tokenMatchesHash(body.data.submitToken, donation.submitTokenHash)) {
     return jsonError("Donation not found.", 404);
+  }
+
+  let linkedUserId = donation.userId;
+  const isMembershipDonation =
+    donation.type === "MEMBERSHIP" || donation.program?.startsWith("National Service Cell");
+  if (isMembershipDonation && !linkedUserId && donation.donorEmail) {
+    const currentUser = await getCurrentUser();
+    if (currentUser) {
+      linkedUserId = currentUser.id;
+    } else {
+      const { userId } = await findOrCreateMemberUser({
+        name: donation.donorName,
+        email: donation.donorEmail,
+        phone: donation.donorMobile,
+      });
+      linkedUserId = userId;
+    }
   }
 
   // Donations created before approval tokens were derived get the derived token now
@@ -41,6 +69,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ don
     data: {
       status: "PENDING_VERIFICATION",
       proofSubmittedAt: new Date(),
+      ...(linkedUserId && !donation.userId ? { userId: linkedUserId } : {}),
       ...(donation.approvalTokenHash !== tokenHash ? { approvalTokenHash: tokenHash } : {}),
     },
   });
