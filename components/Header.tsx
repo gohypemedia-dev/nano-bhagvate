@@ -460,30 +460,33 @@ export default function Header() {
           <div className="absolute top-0 right-0 bottom-0 w-[85%] max-w-[340px] bg-[#FFF9F2] shadow-2xl flex flex-col justify-between p-5 border-l border-[#E7D8C8] animate-in slide-in-from-right duration-250 z-10 overflow-y-auto">
             <div>
               {/* Drawer Top Header: Logo + Close */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#E7D8C8]/70 mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="relative w-12 h-12 overflow-hidden shrink-0 mix-blend-multiply">
-                    <Image
-                      src="/images/logo.jpg"
-                      alt="Trust Logo"
-                      fill
-                      className="object-contain"
-                    />
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E7D8C8]/70 mb-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex flex-col items-center justify-center shrink-0 w-[52px]">
+                    <div className="relative w-[52px] h-[52px] overflow-hidden shrink-0 mix-blend-multiply">
+                      <Image
+                        src="/images/logo.jpg"
+                        alt="Trust Logo"
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                    <LogoSubTagline compact />
                   </div>
-                  <div>
-                    <h3 className="font-editorial text-[18px] font-bold tracking-[0.17em] text-[#2B201A] leading-tight whitespace-nowrap">
-                      NAMO BHAGWATE
+                  <div className="flex flex-col min-w-0">
+                    <h3 className="font-editorial text-[13px] min-[380px]:text-[14.5px] font-bold tracking-[0.12em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
+                      {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
                     </h3>
-                    <p className="font-editorial text-[18px] font-bold tracking-[0.05em] text-[#2B201A] uppercase leading-tight whitespace-nowrap">
-                      VASUDEVAYA TRUST
+                    <p className="font-editorial text-[13px] min-[380px]:text-[14.5px] font-bold tracking-[0.03em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
+                      {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
                     </p>
-                    <BrandTagline />
+                    <BrandTagline compact />
                   </div>
                 </div>
 
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 rounded-lg border border-[#E7D8C8] text-[#2B201A] hover:bg-[#FBF2E7] transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg border border-[#E7D8C8] text-[#2B201A] hover:bg-[#FBF2E7] transition-colors cursor-pointer shrink-0"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />

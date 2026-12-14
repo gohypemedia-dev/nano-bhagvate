@@ -522,11 +522,6 @@ export default function MembershipPage() {
         </div>
       </SectionReveal>
 
-      {/* NATIONAL SERVICE CELL JOIN FORM */}
-      <Suspense fallback={null}>
-        <ServiceCellJoinForm />
-      </Suspense>
-
       {/* MEMBERSHIP REGISTRATION FORM */}
       <section id="membership-registration" className="section-py bg-[#FBF2E7]/60 border-t border-[#E7D8C8]">
         <div className="page-container max-w-4xl space-y-8">
@@ -1084,6 +1079,11 @@ export default function MembershipPage() {
           </div>
         </div>
       </section>
+
+      {/* NATIONAL SERVICE CELL JOIN FORM */}
+      <Suspense fallback={null}>
+        <ServiceCellJoinForm />
+      </Suspense>
     </div>
   );
 }
