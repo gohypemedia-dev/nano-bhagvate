@@ -364,11 +364,13 @@ export default function FounderPage() {
               </p>
             </ParagraphReveal>
 
-            {/* Sacred Om Divider */}
-            <div className="flex items-center justify-center gap-4 my-2 select-none" aria-hidden="true">
-              <span className="h-px w-20 sm:w-32 bg-[#E86F1D]/40" />
-              <span className="font-editorial text-2xl sm:text-3xl text-[#E86F1D] font-bold leading-none">ॐ</span>
-              <span className="h-px w-20 sm:w-32 bg-[#E86F1D]/40" />
+            {/* Sacred Mantra Divider */}
+            <div className="flex items-center justify-center gap-3 sm:gap-4 my-2 select-none">
+              <span className="h-px w-10 sm:w-24 bg-[#E86F1D]/40" />
+              <span className="font-hindi text-lg sm:text-2xl text-[#E86F1D] font-bold leading-none whitespace-nowrap">
+                नमो भगवते वासुदेवाय
+              </span>
+              <span className="h-px w-10 sm:w-24 bg-[#E86F1D]/40" />
             </div>
 
             <ParagraphReveal yOffset={15}>

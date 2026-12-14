@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ShoppingBag, Globe, Menu, X, Heart, User } from "lucide-react";
+import { ShoppingBag, Globe, Menu, X, Heart, User, ChevronDown } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { useSmoothScroll } from "@/components/animation/SmoothScrollProvider";
 
@@ -143,6 +143,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [initiativesOpen, setInitiativesOpen] = useState(false);
+  const [mobileInitiativesOpen, setMobileInitiativesOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -177,7 +179,22 @@ export default function Header() {
   const navLinks = [
     { href: "/", label: lang === "hi" ? "मुख्य पृष्ठ" : "Home" },
     { href: "/about", label: lang === "hi" ? "हमारे बारे में" : "About Us" },
-    { href: "/initiatives", label: lang === "hi" ? "हमारी पहल" : "Our Initiatives" },
+    {
+      href: "/initiatives",
+      label: lang === "hi" ? "हमारी पहल" : "Our Initiatives",
+      children: [
+        {
+          href: "/initiatives",
+          label: lang === "hi" ? "हमारी पहल" : "Our Initiatives",
+          sub: lang === "hi" ? "मुख्य सेवा परियोजनाएँ" : "Core Seva Programs",
+        },
+        {
+          href: "/service-cells",
+          label: lang === "hi" ? "राष्ट्रीय सेवा प्रकोष्ठ" : "National Service Cells",
+          sub: lang === "hi" ? "01 से 09 सेवा प्रकोष्ठ" : "9 Welfare & Seva Cells (01–09)",
+        },
+      ],
+    },
     { href: "/gallery", label: lang === "hi" ? "झलकियाँ" : "Gallery" },
     { href: "/founder", label: lang === "hi" ? "संस्थापक का दृष्टिकोण" : "Founder’s Vision" },
     { href: "/membership", label: lang === "hi" ? "सदस्यता" : "Membership" },
@@ -200,14 +217,14 @@ export default function Header() {
         <div className="hidden lg:flex items-center justify-between h-[72px] xl:h-[80px] 2xl:h-[84px] gap-1.5 lg:gap-2 xl:gap-4 2xl:gap-6">
           
           {/* 1. LEFT: Trust Logo + Brand Name */}
-          <Link href="/" className="flex items-center gap-1.5 lg:gap-2 xl:gap-3 shrink-0 group whitespace-nowrap">
-            <div className="flex flex-col items-center shrink-0 w-[48px] lg:w-[54px] xl:w-[64px] 2xl:w-[70px]">
-              <div className="relative w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] xl:w-[60px] xl:h-[60px] 2xl:w-[66px] 2xl:h-[66px] rounded-full overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
+          <Link href="/" className="flex items-center gap-2 lg:gap-2.5 xl:gap-3 shrink-0 group whitespace-nowrap">
+            <div className="flex flex-col items-center justify-center shrink-0 w-[56px] lg:w-[60px] xl:w-[68px] 2xl:w-[76px]">
+              <div className="relative w-[54px] h-[54px] lg:w-[58px] lg:h-[58px] xl:w-[66px] xl:h-[66px] 2xl:w-[74px] 2xl:h-[74px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
                 <Image
                   src="/images/logo.jpg"
                   alt="Namo Bhagwate Vasudevaya Trust Logo"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -227,6 +244,66 @@ export default function Header() {
           {/* 2. CENTER: Navigation Menu */}
           <nav className="flex items-center justify-center gap-0.5 xl:gap-1 2xl:gap-2 shrink-0 whitespace-nowrap">
             {navLinks.map((link) => {
+              if (link.children) {
+                const isGroupActive =
+                  pathname === "/initiatives" || pathname.startsWith("/service-cells");
+                return (
+                  <div
+                    key={link.href}
+                    className="relative"
+                    onMouseEnter={() => setInitiativesOpen(true)}
+                    onMouseLeave={() => setInitiativesOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setInitiativesOpen((prev) => !prev)}
+                      aria-expanded={initiativesOpen}
+                      className={`inline-flex items-center gap-1 px-1.5 xl:px-2 2xl:px-3 py-1 xl:py-1.5 rounded-lg text-[12.5px] xl:text-[13.5px] 2xl:text-[15.5px] font-semibold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        isGroupActive
+                          ? "text-[#E86F1D] bg-[#FBF2E7] font-bold shadow-xs"
+                          : "text-[#2B201A]/85 hover:text-[#E86F1D] hover:bg-[#FBF2E7]/70"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          initiativesOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {initiativesOpen && (
+                      <div className="absolute left-0 top-full pt-2 z-50 w-56">
+                        <div className="rounded-2xl bg-[#FFF9F2] border border-[#E7D8C8] shadow-xl p-1.5 space-y-1">
+                          {link.children.map((child) => {
+                            const childActive =
+                              child.href === "/service-cells"
+                                ? pathname.startsWith("/service-cells")
+                                : pathname === child.href;
+                            return (
+                              <Link
+                                key={child.href}
+                                href={child.href}
+                                onClick={() => setInitiativesOpen(false)}
+                                className={`block rounded-xl px-3.5 py-2.5 transition-colors whitespace-normal ${
+                                  childActive
+                                    ? "bg-[#FBF2E7] text-[#E86F1D]"
+                                    : "text-[#2B201A] hover:bg-[#FBF2E7]/80"
+                                }`}
+                              >
+                                <p className="text-xs sm:text-sm font-bold leading-snug">
+                                  {child.label}
+                                </p>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               const isActive = pathname === link.href;
               return (
                 <Link
@@ -306,15 +383,15 @@ export default function Header() {
 
         {/* MOBILE / TABLET HEADER BAR (< 1024px) */}
         <div className="flex lg:hidden items-center justify-between h-[68px] sm:h-[74px] gap-2">
-          {/* Mobile Logo + Brand (Enlarged for readability per PM Audit) */}
+          {/* Mobile Logo + Brand (Enlarged & aligned with desktop) */}
           <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 group shrink">
-            <div className="flex flex-col items-center shrink-0 w-11 sm:w-12">
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
+            <div className="flex flex-col items-center justify-center shrink-0 w-[52px] sm:w-[58px]">
+              <div className="relative w-[52px] h-[52px] sm:w-[58px] sm:h-[58px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
                 <Image
                   src="/images/logo.jpg"
                   alt="Namo Bhagwate Vasudevaya Trust Logo"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -385,12 +462,12 @@ export default function Header() {
               {/* Drawer Top Header: Logo + Close */}
               <div className="flex items-center justify-between pb-4 border-b border-[#E7D8C8]/70 mb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 mix-blend-multiply">
+                  <div className="relative w-12 h-12 overflow-hidden shrink-0 mix-blend-multiply">
                     <Image
                       src="/images/logo.jpg"
                       alt="Trust Logo"
                       fill
-                      className="object-contain p-0.5"
+                      className="object-contain"
                     />
                   </div>
                   <div>
@@ -415,20 +492,74 @@ export default function Header() {
 
               {/* Navigation Links */}
               <nav className="grid gap-1 py-1" aria-label="Mobile Navigation">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center min-h-[42px] ${
-                      pathname === link.href
-                        ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
-                        : "text-[#2B201A] hover:bg-[#FBF2E7]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {navLinks.map((link) => {
+                  if (link.children) {
+                    const isGroupActive =
+                      pathname === "/initiatives" || pathname.startsWith("/service-cells");
+                    return (
+                      <div key={link.href} className="space-y-1">
+                        <button
+                          type="button"
+                          onClick={() => setMobileInitiativesOpen((prev) => !prev)}
+                          className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between min-h-[42px] cursor-pointer ${
+                            isGroupActive
+                              ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
+                              : "text-[#2B201A] hover:bg-[#FBF2E7]"
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              mobileInitiativesOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {mobileInitiativesOpen && (
+                          <div className="pl-3 space-y-1">
+                            {link.children.map((child) => {
+                              const childActive =
+                                child.href === "/service-cells"
+                                  ? pathname.startsWith("/service-cells")
+                                  : pathname === child.href;
+                              return (
+                                <Link
+                                  key={child.href}
+                                  href={child.href}
+                                  onClick={() => {
+                                    setMobileMenuOpen(false);
+                                    setMobileInitiativesOpen(false);
+                                  }}
+                                  className={`block px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                                    childActive
+                                      ? "bg-[#FBF2E7] text-[#E86F1D] font-bold"
+                                      : "text-[#2B201A]/85 hover:bg-[#FBF2E7]"
+                                  }`}
+                                >
+                                  {child.label}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center min-h-[42px] ${
+                        pathname === link.href
+                          ? "bg-[#FBF2E7] text-[#E86F1D] font-bold border border-[#E86F1D]/20 shadow-xs"
+                          : "text-[#2B201A] hover:bg-[#FBF2E7]"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
 
                 {!user && !isLoadingUser && (
                   <button
