@@ -192,7 +192,11 @@ export default function ServiceCellJoinForm() {
     >
       <div className="page-container max-w-4xl">
         <div className="text-center space-y-2 mb-8 sm:mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E86F1D]">
+          <p
+            className={`text-sm sm:text-base font-bold text-[#E86F1D] ${
+              hi ? "tracking-normal" : "uppercase tracking-[0.2em]"
+            }`}
+          >
             {hi ? "हमारे मिशन से जुड़ें" : "JOIN OUR MISSION"}
           </p>
           <h2 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2B201A]">
