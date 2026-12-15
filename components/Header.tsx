@@ -17,14 +17,14 @@ import {
 
 function LogoSubTagline({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="w-[64%] mx-auto flex flex-col items-center -mt-[8px] select-none bg-transparent relative z-10 transition-transform group-hover:scale-105">
+    <div className={`w-[118%] -mx-[9%] flex flex-col items-center select-none bg-transparent relative z-10 transition-transform group-hover:scale-105 ${compact ? "-mt-[5px]" : "-mt-[6px] xl:-mt-[9px]"}`}>
       <svg
         viewBox="0 0 240 32"
-        className={`w-full h-auto ${compact ? "max-h-[9px] sm:max-h-[10px]" : "max-h-[10px] xl:max-h-[12px]"}`}
+        className={`w-full h-auto ${compact ? "max-h-[13px] sm:max-h-[15px]" : "max-h-[15px] xl:max-h-[18px]"}`}
         fill="none"
       >
         {/* Top Dotted Ornamental Line */}
-        <g className="text-[#3B2618]">
+        <g className="text-[#6B1111]">
           <circle cx="4" cy="6" r="2" fill="currentColor" />
           <line x1="4" y1="6" x2="96" y2="6" stroke="currentColor" strokeWidth="1.2" />
           <circle cx="236" cy="6" r="2" fill="currentColor" />
@@ -50,8 +50,8 @@ function LogoSubTagline({ compact = false }: { compact?: boolean }) {
           x="120"
           y="22.5"
           textAnchor="middle"
-          fill="#E86F1D"
-          fontSize="12.1"
+          fill="#6B1111"
+          fontSize="13.2"
           fontWeight="700"
           fontFamily="sans-serif"
         >
@@ -59,7 +59,7 @@ function LogoSubTagline({ compact = false }: { compact?: boolean }) {
         </text>
 
         {/* Bottom Dotted Line */}
-        <g className="text-[#3B2618]">
+        <g className="text-[#6B1111]">
           <circle cx="4" cy="29" r="1.8" fill="currentColor" />
           <line x1="4" y1="29" x2="236" y2="29" stroke="currentColor" strokeWidth="1.2" />
           <circle cx="236" cy="29" r="1.8" fill="currentColor" />
