@@ -44,9 +44,15 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
       wheelMultiplier: 1.0,
       touchMultiplier: 1.5,
       infinite: false,
+      autoResize: true,
     });
 
     lenisRef.current = lenis;
+
+    const resizeObserver = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    resizeObserver.observe(document.body);
 
     // Attach RAF loop
     let rafId: number;
@@ -73,19 +79,23 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
 
     return () => {
       cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
       document.removeEventListener("click", handleAnchorClick, { capture: true });
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
 
-  // Handle route changes: scroll to top smoothly or immediately
+  // Handle route changes: scroll to top smoothly or immediately, and refresh scroll limit
   useEffect(() => {
     if (lenisRef.current) {
+      const lenis = lenisRef.current;
       // If there is an anchor hash in URL, let browser/anchor handle it, else reset to top
       if (!window.location.hash) {
-        lenisRef.current.scrollTo(0, { immediate: true });
+        lenis.scrollTo(0, { immediate: true });
       }
+      const timer = setTimeout(() => lenis.resize(), 150);
+      return () => clearTimeout(timer);
     }
   }, [pathname]);
 

@@ -558,7 +558,7 @@ export default function FounderPage() {
                     : "May my hands always rise in service, my words carry love and harmony, my mind stay anchored in Your remembrance, and every breath serve humanity. Whatever good happens through me belongs solely at Your lotus feet."}
                 </p>
               </div>
-              <p className="font-hindi text-sm font-bold text-[#14532D] pt-1">
+              <p className="font-hindi text-sm font-bold text-[#E86F1D] pt-1">
                 <span className="notranslate">ॐ</span>{" "}
                 {hi ? "नमो भगवते वासुदेवाय।" : "Namo Bhagwate Vasudevaya."}
               </p>
