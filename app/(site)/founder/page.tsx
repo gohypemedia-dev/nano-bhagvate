@@ -3,8 +3,9 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Users } from "lucide-react";
+import { Heart, ShieldCheck, Users } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { AUDIENCE_MESSAGES } from "@/lib/founder-messages";
 import {
   TextReveal,
   ParagraphReveal,
@@ -19,96 +20,6 @@ import HeadingDivider from "@/components/HeadingDivider";
 export default function FounderPage() {
   const { lang, openDonateModal } = useApp();
   const hi = lang === "hi";
-
-  const societyPillars = [
-    {
-      title: "For Our Farmers (Annadata)",
-      titleHi: "अन्नदाता किसान के प्रति भावना",
-      desc: "Farmers are not merely food producers—they are the foundation of life. Dedicated to honouring farmers, natural & organic farming awareness, modern agricultural guidance, and dignified, educated farming families.",
-      descHi: "वे किसान को केवल अन्न उत्पादक नहीं, बल्कि जीवन का आधार मानती हैं। किसानों को सम्मान, प्राकृतिक एवं जैविक खेती, आधुनिक कृषि जागरूकता और सम्मानजनक जीवन से जोड़ने का संकल्प है।",
-    },
-    {
-      title: "Honour for Soldiers & Armed Forces",
-      titleHi: "देश के सैनिकों और सुरक्षा बलों के प्रति सम्मान",
-      desc: "Deep gratitude for soldiers, paramilitary forces, veterans, and their families—mobilizing organized social support, dignity, and welfare for those who guard our borders.",
-      descHi: "देश की सीमाओं की रक्षा करने वाले सैनिकों, अर्धसैनिक बलों, पूर्व सैनिकों और उनके परिवारों के सम्मान, सहयोग और कल्याण के लिए समाज को संगठित रूप से आगे लाना।",
-    },
-    {
-      title: "Respect for Police & Administration",
-      titleHi: "पुलिस और प्रशासन के प्रति सम्मान",
-      desc: "Honouring police personnel and administrative officers who uphold peace and order, while nurturing civic duty, respect for law, and positive citizen cooperation.",
-      descHi: "समाज में शांति, सुरक्षा और व्यवस्था बनाए रखने वाले पुलिसकर्मियों व अधिकारियों का सम्मान तथा नागरिकों में कर्तव्यबोध व सकारात्मक सहयोग की भावना विकसित करना।",
-    },
-    {
-      title: "Judiciary & Legal Awareness",
-      titleHi: "न्यायपालिका और विधिक समुदाय के प्रति सम्मान",
-      desc: "Respecting judges and advocates while bringing legal awareness and proper guidance to ordinary citizens, women, senior citizens, and underserved families.",
-      descHi: "न्यायाधीशों व अधिवक्ताओं के प्रति सम्मान के साथ आम नागरिकों, महिलाओं, वरिष्ठ नागरिकों और वंचित वर्गों तक विधिक जागरूकता एवं उचित सहायता पहुँचाना।",
-    },
-    {
-      title: "Gratitude for Doctors & Health Workers",
-      titleHi: "डॉक्टरों और स्वास्थ्यकर्मियों के प्रति कृतज्ञता",
-      desc: "Honouring doctors and healthcare workers who protect human life day and night, while contributing through health camps, yoga, meditation, and wellness awareness.",
-      descHi: "दिन-रात मानव जीवन की रक्षा करने वाले चिकित्सकों व स्वास्थ्यकर्मियों का आदर तथा स्वास्थ्य शिविरों, योग, ध्यान और स्वस्थ जीवनशैली से समाज कल्याण।",
-    },
-    {
-      title: "Compassion for Workers & Labourers",
-      titleHi: "श्रमिकों और कामगारों के प्रति संवेदना",
-      desc: "Every nation’s progress rests on the sweat of its workers—striving for dignified living, education, skill development, healthcare, and awareness of their rights.",
-      descHi: "राष्ट्र की प्रगति के पीछे श्रमिकों का परिश्रम होता है—मजदूरों व कामगारों को सम्मानजनक जीवन, शिक्षा, कौशल विकास, स्वास्थ्य और अधिकारों की जागरूकता दिलाना।",
-    },
-    {
-      title: "Women’s Dignity & Empowerment",
-      titleHi: "महिलाओं के सम्मान और सशक्तिकरण के लिए",
-      desc: "Building a society where every woman has dignity, safety, education, self-reliance, and leadership—recognizing her talent and participating actively in decisions.",
-      descHi: "ऐसा समाज जहाँ प्रत्येक महिला को सम्मान, सुरक्षा, शिक्षा, आत्मनिर्भरता और नेतृत्व के अवसर मिलें तथा वे आर्थिक व सामाजिक रूप से सक्षम बनें।",
-    },
-    {
-      title: "Children, Youth & Gurukul Values",
-      titleHi: "बच्चों, युवाओं व गुरुकुल संस्कारों के लिए",
-      desc: "Integrating modern science and education with Indian values and the Bhagavad Gita—nurturing sensitivity, discipline, character, and nation-building leadership in youth.",
-      descHi: "बच्चों में संवेदना, अनुशासन और नैतिकता तथा युवाओं को राष्ट्र निर्माण, गुरुकुल संस्कार, श्रीमद्भगवद्गीता और आधुनिक शिक्षा के समन्वय से जोड़ना।",
-    },
-  ];
-
-  const invitations = [
-    {
-      who: "If you are a Teacher",
-      whoHi: "यदि आप शिक्षक हैं",
-      action: "share knowledge and values.",
-      actionHi: "तो ज्ञान बाँटिए।",
-    },
-    {
-      who: "If you are a Doctor",
-      whoHi: "यदि आप डॉक्टर हैं",
-      action: "join healthcare service.",
-      actionHi: "तो स्वास्थ्य सेवा से जुड़िए।",
-    },
-    {
-      who: "If you are an Advocate",
-      whoHi: "यदि आप अधिवक्ता हैं",
-      action: "support legal awareness.",
-      actionHi: "तो विधिक जागरूकता में सहयोग कीजिए।",
-    },
-    {
-      who: "If you are a Farmer",
-      whoHi: "यदि आप किसान हैं",
-      action: "lead agricultural & rural upliftment.",
-      actionHi: "तो कृषि और ग्रामीण विकास में भूमिका निभाइए।",
-    },
-    {
-      who: "If you are a Youth",
-      whoHi: "यदि आप युवा हैं",
-      action: "step forward in leadership & nation-building.",
-      actionHi: "तो नेतृत्व और राष्ट्र सेवा में आगे आइए।",
-    },
-    {
-      who: "If you are a Woman",
-      whoHi: "यदि आप महिला हैं",
-      action: "partner in empowerment & social renewal.",
-      actionHi: "तो महिला सशक्तिकरण और समाज निर्माण में भागीदार बनिए।",
-    },
-  ];
 
   return (
     <div className="w-full space-y-0 text-[#2B201A] font-sans">
@@ -152,7 +63,7 @@ export default function FounderPage() {
 
           <div className="absolute bottom-0 inset-x-0 z-20 w-full px-4 pt-16 pb-6 bg-gradient-to-t from-black/95 via-black/70 to-transparent flex flex-col items-center gap-2 text-center pointer-events-auto">
             <p className={`text-[11px] font-bold text-[#FBBF24] ${hi ? "tracking-normal" : "uppercase tracking-widest"}`}>
-              {hi ? "संस्थापक एवं राष्ट्रीय अध्यक्षा" : "Founder & National President"}
+              {hi ? "संस्थापक एवं राष्ट्रीय अध्यक्ष" : "Founder & National President"}
             </p>
             <TextReveal as="h2" className="font-editorial text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight drop-shadow-md">
               {hi ? "पूजनीय साध्वी विजेशानंद सरस्वती जी" : "Pujaniya Sadhvi Vijeshanand Saraswati Ji"}
@@ -164,13 +75,12 @@ export default function FounderPage() {
               >
                 {hi ? "जीवन यात्रा" : "Biography"}
               </a>
-              <button
-                onClick={() => openDonateModal("Founder's Vision Seva")}
-                className="flex-1 py-2 px-3 rounded-lg bg-white text-[#2B201A] font-bold text-xs uppercase tracking-wider text-center shadow-md flex items-center justify-center gap-1 cursor-pointer active:scale-95 transition-transform"
+              <Link
+                href="/membership#join-service-cell"
+                className="flex-1 py-2 px-3 rounded-lg bg-white text-[#2B201A] font-bold text-xs uppercase tracking-wider text-center shadow-md flex items-center justify-center gap-1 active:scale-95 transition-transform"
               >
-                <Heart className="w-3 h-3 text-[#E86F1D] fill-current" />
-                <span>{hi ? "सहयोग करें" : "Support"}</span>
-              </button>
+                <span>{hi ? "संकल्प से जुड़ें" : "Join"}</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -185,7 +95,7 @@ export default function FounderPage() {
             >
               {hi ? (
                 <>
-                  <span className="lg:whitespace-nowrap">संस्थापक एवं राष्ट्रीय अध्यक्षा</span> <br />
+                  <span className="lg:whitespace-nowrap">संस्थापक एवं राष्ट्रीय अध्यक्ष</span> <br />
                   <span className="text-[#E86F1D]">
                     पूजनीय साध्वी <br />
                     विजेशानंद सरस्वती जी
@@ -204,17 +114,24 @@ export default function FounderPage() {
 
             <p className={`text-xs sm:text-sm font-bold text-[#14532D] ${hi ? "tracking-normal" : "tracking-wide"}`}>
               {hi
-                ? "एक जीवन — एक मंत्र — एक संकल्प — सम्पूर्ण मानवता की सेवा"
-                : "One Life — One Mantra — One Resolve — Service to All Humanity"}
+                ? "एक जीवन — एक मंत्र — एक संकल्प — सम्पूर्ण सृष्टि के कल्याण के लिए समर्पित एक आध्यात्मिक यात्रा"
+                : "One Life — One Mantra — One Resolve — A Spiritual Journey Dedicated to All Creation"}
             </p>
 
-            <ParagraphReveal className="text-sm sm:text-base md:text-[17px] text-[#3E3129] leading-relaxed font-sans font-medium">
-              {hi
-                ? "“मेरा जीवन मेरा नहीं, मेरे प्रभु श्रीकृष्ण का है। मेरी प्रत्येक साँस में उनका नाम हो, मेरे प्रत्येक कर्म में उनकी सेवा हो और मेरे जीवन का प्रत्येक क्षण मानवता के कल्याण के लिए समर्पित हो।”"
-                : "“My life is not mine—it belongs to my Lord Shri Krishna. May His Name dwell in every breath, His service in every deed, and every moment of my life be dedicated to the welfare of humanity.”"}
+            <ParagraphReveal className="text-sm sm:text-base text-[#3E3129] leading-relaxed font-sans font-medium space-y-2">
+              <p>
+                {hi
+                  ? "“मेरा जीवन मेरा नहीं, मेरे आराध्य प्रभु श्रीकृष्ण की अमानत है। मेरी प्रत्येक साँस में उनका नाम हो, मेरे प्रत्येक विचार में उनकी चेतना हो, मेरे प्रत्येक कर्म में उनकी सेवा हो और मेरे अस्तित्व का प्रत्येक क्षण उनकी बनाई हुई सम्पूर्ण सृष्टि के कल्याण के लिए समर्पित हो।”"
+                  : "“My life is not mine—it is a sacred trust of my beloved Lord Shri Krishna. May His Name dwell in every breath, His consciousness in every thought, His service in every action, and every moment of my existence be dedicated to the welfare of all creation.”"}
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-[#E86F1D]">
+                {hi
+                  ? "“मैं इस संसार से अपने लिए क्या लेकर जाऊँगी, यह महत्वपूर्ण नहीं है। महत्वपूर्ण यह है कि मेरे जाने के बाद इस संसार के लिए क्या छोड़कर जाऊँगी।”"
+                  : "“What I take from this world for myself is not what matters—what matters is what I leave behind for this world after I am gone.”"}
+              </p>
             </ParagraphReveal>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 sm:pt-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <a
                 href="#founder-story"
                 className="inline-flex items-center justify-center px-6 sm:px-7 py-3.5 rounded-xl bg-[#E86F1D] hover:bg-[#D25E12] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
@@ -232,75 +149,78 @@ export default function FounderPage() {
         </div>
       </section>
 
-      {/* 2. SPIRITUAL JOURNEY & ESTABLISHMENT OF NBVT */}
+      {/* 2. IDENTITY, SPIRITUAL JOURNEY, NBVT & VASUDHAIVA KUTUMBAKAM */}
       <SectionReveal className="py-16 sm:py-20 lg:py-24 bg-[#FBF6EE]" id="founder-story">
         <div className="page-container max-w-5xl lg:max-w-6xl space-y-10">
           <div className="text-center space-y-2">
             <TextReveal as="h2" className="font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#E86F1D]">
               {hi
-                ? "मेरी आध्यात्मिक यात्रा — मेरे जीवन का आधार"
-                : "My Spiritual Journey — The Foundation of My Life"}
+                ? "मेरी पहचान मेरा पद नहीं, मेरा संकल्प है"
+                : "My Identity Is Not My Position, It Is My Resolve"}
             </TextReveal>
             <HeadingDivider className="my-1.5" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Card 1: Childhood & Mahamantra */}
+            {/* Card 1: Identity & Spiritual Journey */}
             <ParagraphReveal className="bg-white rounded-3xl border border-[#E7D8C8] p-6 sm:p-8 shadow-sm space-y-4 text-sm sm:text-base text-[#3E3129] leading-relaxed">
               <p>
                 {hi
-                  ? "कुछ जीवन केवल अपने लिए नहीं होते। कुछ जीवन एक ऐसी भावना, विश्वास और संकल्प के साथ आगे बढ़ते हैं, जिनका उद्देश्य स्वयं से आगे बढ़कर असंख्य लोगों के जीवन में प्रकाश फैलाना होता है। पूजनीय साध्वी विजेशानंद सरस्वती जी का जीवन भी इसी प्रेम, भक्ति और समर्पण की यात्रा है।"
-                  : "Some lives are not meant for oneself alone—they move forward with a faith and resolve to illuminate countless other lives. Pujaniya Sadhvi Vijeshanand Saraswati Ji’s life is one such journey of love, devotion, and surrender."}
+                  ? "मैं पूजनीय साध्वी विजेशानंद सरस्वती जी, अपने जीवन को भगवान श्रीकृष्ण के चरणों में समर्पित एक आध्यात्मिक साधना और मानवता की सेवा की यात्रा मानती हूँ। मेरे लिए जीवन का वास्तविक अर्थ अपने अस्तित्व को ऐसे उद्देश्य से जोड़ देना है, जिससे दूसरों के जीवन में प्रकाश उत्पन्न हो—निराश को आशा, असहाय को सहारा, भूखे को भोजन, बच्चे को शिक्षा, महिला को आत्मसम्मान, किसान को समृद्धि और युवा को उद्देश्य मिले।"
+                  : "I, Pujaniya Sadhvi Vijeshanand Saraswati Ji, see my life as a journey of devotion at Lord Shri Krishna’s lotus feet and service to humanity. Life’s true meaning is uniting our existence with a purpose that brings light to others—hope to the despairing, support to the helpless, food to the hungry, education to every child, dignity to women, prosperity to farmers, and purpose to youth."}
               </p>
+
+              <h3 className="font-editorial text-xl font-bold text-[#E86F1D] pt-1">
+                {hi
+                  ? "मेरी आध्यात्मिक यात्रा — बचपन से जीवन की अंतिम साँस तक"
+                  : "My Spiritual Journey — From Childhood to My Last Breath"}
+              </h3>
 
               <p>
                 {hi ? (
                   <>
-                    बचपन से ही उनके मन में ईश्वर के प्रति गहरी श्रद्धा रही। विद्यालय में पाँचवीं कक्षा से ही उनके जीवन में मंत्र साधना और प्रभु स्मरण का भाव विकसित हुआ, जो धीरे-धीरे जीवन की चेतना बन गया। उनके जीवन का केंद्र एक ही महामंत्र बन गया—<strong className="font-bold text-[#E86F1D]">“ॐ नमो भगवते वासुदेवाय”</strong>।
+                    विद्यालय में पाँचवीं कक्षा से ही मंत्र साधना और प्रभु स्मरण के प्रति मेरी रुचि जागृत हुई। समय के साथ यह भावना केवल पूजा-पाठ तक सीमित नहीं रही—मेरे हृदय में एक महामंत्र निरंतर गूँजता रहा—<strong className="font-bold text-[#E86F1D]">“ॐ नमो भगवते वासुदेवाय”</strong>। यह मेरी आत्मा की पुकार और प्रत्येक कर्म को प्रभु के चरणों में अर्पित करने का माध्यम है।
                   </>
                 ) : (
                   <>
-                    From childhood, she held deep reverence for the Divine. Beginning in fifth grade, mantra meditation and remembrance of God took root—growing into the very consciousness of her life, centered on one sacred Mahamantra: <strong className="font-bold text-[#E86F1D]">“<span className="notranslate">ॐ</span> Namo Bhagwate Vasudevaya”</strong>.
+                    From fifth grade in school, mantra meditation and remembrance of the Divine awakened within me. Over time, one Mahamantra echoed ceaselessly in my heart—<strong className="font-bold text-[#E86F1D]">“<span className="notranslate">ॐ</span> Namo Bhagwate Vasudevaya”</strong>—the voice of my soul and the medium to offer every deed at the Lord’s feet.
                   </>
                 )}
               </p>
 
               <p>
                 {hi
-                  ? "उनकी भावना है कि जैसे साँसों का चलना जीवन का स्वाभाविक क्रम है, वैसे ही हर मनुष्य के हृदय में भगवान का स्मरण भी स्वाभाविक हिस्सा बन जाए—कोई मंदिर में हो या कार्यस्थल पर, खेत में हो या कार्यालय में, घर में हो या कठिन परिस्थिति में।"
-                  : "She believes that just as breathing is natural to life, remembering God should become natural to every heart—whether in a temple or workplace, field or office, home or adversity."}
+                  ? "मेरी इच्छा है कि जैसे साँसों का चलना स्वाभाविक है, वैसे ही प्रभु का स्मरण भी हर मनुष्य के जीवन का हिस्सा बने—चाहे वह मंदिर में हो या कार्यालय में, खेत में हो या प्रयोगशाला में, अस्पताल में हो या न्यायालय में, सीमा पर हो या संसद में।"
+                  : "I wish that just as breathing is natural, remembering God becomes natural to every life—whether in a temple or office, field or laboratory, hospital or courtroom, at the border or in parliament."}
               </p>
             </ParagraphReveal>
 
-            {/* Card 2: Establishment of NBVT in 2019 */}
+            {/* Card 2: NBVT 2019 & Vasudhaiva Kutumbakam */}
             <ParagraphReveal className="bg-white rounded-3xl border border-[#E7D8C8] p-6 sm:p-8 shadow-sm space-y-4 text-sm sm:text-base text-[#3E3129] leading-relaxed">
               <h3 className="font-editorial text-xl font-bold text-[#E86F1D]">
                 {hi
-                  ? "नमो भगवते वासुदेवाय ट्रस्ट की स्थापना — एक संकल्प का जन्म"
-                  : "Founding of Namo Bhagwate Vasudevaya Trust — Birth of a Resolve"}
+                  ? "नमो भगवते वासुदेवाय ट्रस्ट — एक संस्था नहीं, युगों तक चलने वाला संकल्प"
+                  : "Namo Bhagwate Vasudevaya Trust — Not Just an Institution, An Eternal Resolve"}
               </h3>
               <p>
                 {hi ? (
                   <>
-                    इसी आध्यात्मिक दृष्टि और व्यापक सामाजिक सेवा भावना को संगठित स्वरूप देने के लिए <strong>वर्ष 2019 में नमो भगवते वासुदेवाय ट्रस्ट (NBVT)</strong> की स्थापना की गई। यह केवल एक संस्था बनाने का प्रयास नहीं, बल्कि आध्यात्मिक चेतना और सामाजिक उत्तरदायित्व को एक साथ धरातल पर उतारने की शुरुआत थी।
+                    <strong>वर्ष 2019 में नमो भगवते वासुदेवाय ट्रस्ट (NBVT)</strong> की स्थापना एक ऐसे विचार को धरातल पर उतारने के लिए की गई जहाँ श्रीकृष्ण भक्ति और मानव सेवा अलग न हों; जहाँ गीता का ज्ञान जीवन में उतरे; जहाँ शिक्षा के साथ संस्कार, विज्ञान के साथ विवेक, शक्ति के साथ करुणा, संपन्नता के साथ दानशीलता और नेतृत्व के साथ उत्तरदायित्व हो।
                   </>
                 ) : (
                   <>
-                    To give organized form to this spiritual vision and social commitment, <strong>Namo Bhagwate Vasudevaya Trust (NBVT) was founded in 2019</strong>—not merely as an institution, but to unite spiritual awakening with social responsibility on the ground.
+                    <strong>Founded in 2019, Namo Bhagwate Vasudevaya Trust (NBVT)</strong> began as a resolve where Shri Krishna devotion and human service are inseparable—where Gita wisdom is lived, education carries values, science carries wisdom, power carries compassion, and leadership carries accountability.
                   </>
                 )}
               </p>
 
+              <h3 className="font-editorial text-xl font-bold text-[#14532D] pt-1">
+                {hi ? "मेरा विश्व दृष्टिकोण — वसुधैव कुटुम्बकम्" : "My Worldview — Vasudhaiva Kutumbakam"}
+              </h3>
               <p>
                 {hi
-                  ? "उनकी कल्पना एक ऐसे परिवार की है जहाँ भक्ति और सेवा अलग-अलग न हों; जहाँ श्रीमद्भगवद्गीता का ज्ञान व्यवहार में दिखे; जहाँ शिक्षा के साथ संस्कार हों; जहाँ महिलाओं और युवाओं को आगे बढ़ने के अवसर मिलें; जहाँ जरूरतमंद को सहयोग मिले और समाज के प्रत्येक कर्मयोगी को सम्मान प्राप्त हो।"
-                  : "She envisions a family where devotion and service are inseparable; where Bhagavad Gita wisdom lives in daily conduct; where education carries values; where women and youth find opportunity; and where every selfless worker in society receives dignity."}
-              </p>
-
-              <p>
-                {hi
-                  ? "उनके लिए यह ट्रस्ट केवल एक नाम नहीं, बल्कि जीवन भर निभाया जाने वाला आध्यात्मिक उत्तरदायित्व है—जहाँ हर जुड़ने वाला व्यक्ति सेवा, सद्भाव और परिवर्तन की भावना लेकर आगे बढ़े।"
-                  : "For her, this Trust is a lifelong spiritual responsibility—where every person who joins carries forward the spirit of service, harmony, and meaningful change."}
+                  ? "सम्पूर्ण पृथ्वी एक परिवार है। मैं ऐसा विश्व देखना चाहती हूँ जहाँ युद्ध के स्थान पर संवाद हो, हिंसा के स्थान पर शांति हो, शोषण के स्थान पर न्याय हो और मनुष्य की पहचान जाति, भाषा, देश या पद से नहीं, बल्कि उसके चरित्र, कर्म और मानवीय संवेदना से हो।"
+                  : "The whole earth is one family. I envision a world where dialogue replaces war, peace replaces violence, justice replaces exploitation, and humanity is recognized not by caste, language, nation, or status, but by character and compassion."}
               </p>
             </ParagraphReveal>
           </div>
@@ -323,105 +243,122 @@ export default function FounderPage() {
           <div className="max-w-2xl space-y-5 text-left">
             <p className={`font-sans text-xs sm:text-sm font-bold text-[#E86F1D] ${hi ? "tracking-normal" : "tracking-wider uppercase"}`}>
               {hi
-                ? "मेरा जीवन दर्शन — भक्ति केवल भावना नहीं, जीवन जीने का मार्ग है"
-                : "My Life Philosophy — Devotion is Not Merely Emotion, It is a Way of Life"}
+                ? "मेरा जीवन दर्शन — भक्ति केवल भावना नहीं, जीवन का सर्वोच्च कर्तव्य है"
+                : "My Life Philosophy — Devotion Is Life’s Highest Duty"}
             </p>
 
             <ParagraphReveal yOffset={20}>
-              <div className="font-editorial text-base sm:text-lg md:text-xl font-semibold leading-relaxed text-[#1F1712] space-y-2.5">
+              <div className="font-editorial text-base sm:text-lg md:text-xl font-semibold leading-relaxed text-[#1F1712] space-y-2">
                 <p>
                   {hi
-                    ? "यदि मंदिर में दीपक जलता है, तो किसी के जीवन में भी आशा का दीपक जलना चाहिए।"
-                    : "If a lamp burns in a temple, a lamp of hope must also be lit in someone’s life."}
+                    ? "यदि मंदिर में दीपक जलता है, तो किसी जरूरतमंद के जीवन में भी आशा का दीपक जलना चाहिए।"
+                    : "If a lamp burns in a temple, a lamp of hope must also be lit in a needy person’s life."}
                 </p>
                 <p>
                   {hi
-                    ? "यदि हाथ प्रभु की पूजा के लिए जुड़ते हैं, तो वही हाथ जरूरतमंद की सहायता के लिए भी आगे बढ़ने चाहिए।"
-                    : "If hands fold in prayer to the Divine, those same hands must reach out to help those in need."}
+                    ? "यदि हाथ प्रभु की पूजा के लिए जुड़ते हैं, तो वही हाथ किसी पीड़ित को उठाने के लिए भी आगे बढ़ने चाहिए।"
+                    : "If hands fold in worship, those same hands must extend to lift someone in pain."}
                 </p>
                 <p>
                   {hi
-                    ? "यदि मुख से मंत्र का उच्चारण होता है, तो वाणी से किसी का हृदय दुखना नहीं चाहिए।"
-                    : "If our lips chant sacred mantras, our words must never wound another’s heart."}
+                    ? "यदि मुख से भगवान का नाम निकलता है, तो वाणी से किसी का हृदय नहीं दुखना चाहिए।"
+                    : "If our lips speak God’s Name, our words must never wound another’s heart."}
                 </p>
                 <p>
                   {hi
-                    ? "यदि हम भगवान में विश्वास रखते हैं, तो हमें उनकी बनाई प्रत्येक जीवात्मा का सम्मान करना भी सीखना चाहिए।"
-                    : "If we believe in God, we must also honour every living being created by Him."}
+                    ? "यदि हम भगवान की आराधना करते हैं, तो उनकी बनाई प्रत्येक जीवात्मा के प्रति सम्मान और करुणा भी रखनी चाहिए।"
+                    : "If we worship the Creator, we must honour every living being He has created."}
                 </p>
               </div>
             </ParagraphReveal>
 
-            <p className="text-xs sm:text-sm text-[#3E3129] font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#3E3129] font-semibold leading-relaxed">
               {hi
-                ? "वे ऐसा समाज देखना चाहती हैं जहाँ मनुष्य की पहचान जाति, भाषा, क्षेत्र या पद से नहीं, बल्कि उसके चरित्र, कर्म और मानवीय संवेदनाओं से हो।"
-                : "She envisions a society where a person is known not by caste, language, region, or status, but by character, action, and human compassion."}
+                ? "भक्ति से हृदय पवित्र हो, ज्ञान से बुद्धि प्रकाशित हो और कर्म से संसार का कल्याण हो—यही मेरे जीवन का दर्शन है।"
+                : "May devotion purify the heart, wisdom illuminate the intellect, and righteous action bless the world—this is my life’s philosophy."}
             </p>
           </div>
         </div>
       </section>
 
-      {/* 4. MY HEART FOR EVERY SECTION OF SOCIETY + GLOBAL FAMILY */}
+      {/* 4. MESSAGE FOR EVERY SECTION OF SOCIETY (18 GROUPS) + KALKI & LEGACY DEFINITION */}
       <SectionReveal className="py-16 sm:py-20 lg:py-24 bg-[#FBF6EE] border-b border-[#E7D8C8]">
         <div className="page-container space-y-12">
           <div className="text-center space-y-2.5 max-w-3xl mx-auto">
             <TextReveal as="h2" className="font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#E86F1D]">
-              {hi ? "समाज के प्रत्येक वर्ग के प्रति मेरी भावना" : "My Heart for Every Section of Society"}
+              {hi
+                ? "प्रत्येक व्यक्ति के लिए मेरा संदेश — आपका कर्तव्य ही आपकी सबसे बड़ी पूजा है"
+                : "My Message to Everyone — Your Duty Is Your Highest Worship"}
             </TextReveal>
             <HeadingDivider className="my-1.5" />
             <p className="text-xs sm:text-sm text-[#3E3129]/85 leading-relaxed">
               {hi
-                ? "प्रत्येक व्यक्ति अपने कर्म, परिश्रम, ज्ञान और जिम्मेदारी से समाज की नींव को मजबूत करता है—इसलिए उनकी सेवा-दृष्टि किसी एक क्षेत्र तक सीमित नहीं है।"
-                : "Every individual strengthens society through their work, dedication, and responsibility—therefore her vision of service reaches every walk of life."}
+                ? "कोई भी व्यक्ति छोटा नहीं है। कोई भी कर्तव्य छोटा नहीं है। कोई भी सच्ची सेवा व्यर्थ नहीं जाती।"
+                : "No person is small. No duty is small. No sincere service ever goes in vain."}
             </p>
           </div>
 
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {societyPillars.map((item, idx) => (
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {AUDIENCE_MESSAGES.map((item, idx) => (
               <StaggerItem key={idx}>
-                <div className="h-full bg-white hover:bg-[#FFFDF9] p-5 rounded-2xl border border-[#E7D8C8] hover:border-[#E86F1D] shadow-xs hover:shadow-warm-md transition-all duration-200 space-y-2">
-                  <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#FBF2E7] border border-[#E7D8C8] text-xs font-extrabold text-[#E86F1D]">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="font-editorial text-base sm:text-lg font-bold text-[#1F1712] leading-snug">
-                    {hi ? item.titleHi : item.title}
+                <div className="h-full bg-white hover:bg-[#FFFDF9] p-5 sm:p-6 rounded-2xl border border-[#E7D8C8] hover:border-[#E86F1D] shadow-xs hover:shadow-warm-md transition-all duration-200 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#FBF2E7] border border-[#E7D8C8] text-xs font-extrabold text-[#E86F1D]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[14px] sm:text-[15px] font-bold text-[#E86F1D] text-right leading-snug">
+                      {hi ? item.subtitleHi : item.subtitleEn}
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-base sm:text-lg font-bold text-[#1F1712] leading-snug pt-0.5">
+                    {hi ? item.titleHi : item.titleEn}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#3E3129]/85 leading-relaxed">
-                    {hi ? item.descHi : item.desc}
+                    {hi ? item.bodyHi : item.bodyEn}
                   </p>
                 </div>
               </StaggerItem>
             ))}
           </StaggerContainer>
 
-          {/* Expansion of Seva & Global Family */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Kalki Vision + Definition of Success */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
             <ParagraphReveal className="bg-[#FFFDF9] rounded-3xl border border-[#E7D8C8] p-6 sm:p-8 space-y-3 text-sm sm:text-base text-[#3E3129] leading-relaxed shadow-xs">
               <h3 className="font-editorial text-xl font-bold text-[#E86F1D]">
-                {hi ? "सेवा का विस्तार — मानवता के प्रत्येक क्षेत्र तक" : "Expanding Service to Every Field of Humanity"}
+                {hi
+                  ? "मेरी सबसे बड़ी आध्यात्मिक परिकल्पना — पीढ़ियों तक जीवित रहने वाला संकल्प"
+                  : "My Highest Spiritual Vision — A Resolve Alive Across Generations"}
               </h3>
               <p>
-                {hi
-                  ? "उनकी दृष्टि में हर व्यक्ति के पास कोई न कोई प्रतिभा है और हर प्रतिभा समाज के काम आ सकती है। कोई अपना ज्ञान दे सकता है, कोई अपना समय, कोई अपना अनुभव और कोई अपनी आर्थिक सामर्थ्य के अनुसार सहयोग कर सकता है। सेवा का मूल्य केवल धन से नहीं, बल्कि निष्ठा, भावना और समर्पण से तय होता है।"
-                  : "In her view, everyone possesses a talent that can serve society—whether by sharing knowledge, time, experience, or financial support. The true value of service is measured not by wealth alone, but by sincerity, compassion, and dedication."}
+                {hi ? (
+                  <>
+                    सनातन परंपरा में भगवान विष्णु के कल्कि अवतार का वर्णन धर्म की पुनर्स्थापना के रूप में किया गया है। मेरी प्रार्थना है कि जब भी धर्म की पुनर्स्थापना का वह दिव्य समय आए, तब नमो भगवते वासुदेवाय ट्रस्ट सत्य, प्रेम, करुणा और मानव कल्याण के साथ एक सुव्यवस्थित आध्यात्मिक-सामाजिक परिवार के रूप में खड़ा हो—जिसकी प्रत्येक पीढ़ी के हृदय में मंत्र हो <strong className="font-bold text-[#E86F1D]">“ॐ नमो भगवते वासुदेवाय”</strong> और कर्म में भावना हो <strong>“मानव सेवा ही माधव सेवा”</strong>।
+                  </>
+                ) : (
+                  <>
+                    In Sanatan tradition, Lord Vishnu’s Kalki Avatar signifies the restoration of Dharma. My prayer is that whenever that divine hour arrives, NBVT stands firm in truth, love, and service—with every generation carrying <strong className="font-bold text-[#E86F1D]">“<span className="notranslate">ॐ</span> Namo Bhagwate Vasudevaya”</strong> in their hearts and <strong>“Service to Humanity is Service to Madhav”</strong> in their deeds.
+                  </>
+                )}
               </p>
             </ParagraphReveal>
 
             <ParagraphReveal className="bg-[#FFFDF9] rounded-3xl border border-[#E7D8C8] p-6 sm:p-8 space-y-3 text-sm sm:text-base text-[#3E3129] leading-relaxed shadow-xs">
-              <h3 className="font-editorial text-xl font-bold text-[#14532D]">
-                {hi ? "मेरा सपना — एक वैश्विक आध्यात्मिक एवं सामाजिक परिवार" : "My Dream — A Global Spiritual & Social Family"}
+              <h3 className="font-editorial text-xl font-bold text-[#E86F1D]">
+                {hi
+                  ? "मेरी सफलता की परिभाषा — मेरे बाद भी सेवा की ज्योति जलती रहे"
+                  : "My Definition of Success — May the Lamp of Service Burn After Me"}
               </h3>
               <p>
                 {hi
-                  ? "वे ऐसा संगठन बनाना चाहती हैं जो भारत की सीमाओं से आगे बढ़कर विश्व के विभिन्न देशों तक पहुँचे—जो पारदर्शिता, अनुशासन, सामूहिक नेतृत्व, सेवा भावना और जवाबदेही के आधार पर आगे बढ़े, जहाँ प्रत्येक सदस्य को अपनी योग्यता के अनुसार कार्य करने का अवसर मिले।"
-                  : "She envisions an international family extending beyond India’s borders—growing on transparency, discipline, collective leadership, service, and accountability, where every member can contribute according to their abilities."}
+                  ? "मेरी सफलता पद, प्रतिष्ठा या आकार से नहीं—तब होगी जब किसी गरीब बच्चे को शिक्षा मिले, किसी महिला को आत्मनिर्भरता मिले, किसी किसान का परिवार सशक्त हो, किसी बीमार को इलाज मिले, किसी सैनिक के परिवार को सम्मान मिले और मेरे बाद आने वाली पीढ़ियाँ भी इस संकल्प को निभाती रहें। मेरा नाम याद रहे या न रहे, मेरे जीवन का उद्देश्य जीवित रहे।"
+                  : "Success for me is not position or size—it is when a poor child gets education, a woman stands on her own feet, a farmer’s family thrives, a patient receives care, a soldier’s family is honoured, and future generations carry this resolve forward. Whether my name is remembered or not, may my life’s purpose live on."}
               </p>
             </ParagraphReveal>
           </div>
         </div>
       </SectionReveal>
 
-      {/* 5. WHAT LIFE SHE ENVISIONS & UNTIL THE LAST BREATH */}
+      {/* 5. GREATEST LEGACY & UNTIL THE LAST BREATH */}
       <section className="relative overflow-hidden py-16 sm:py-24 md:py-28 border-y border-[#E7D8C8] flex items-center justify-center">
         <ParallaxImage offset={30} className="absolute inset-0 z-0">
           <Image
@@ -438,14 +375,16 @@ export default function FounderPage() {
         <div className="relative z-10 page-container max-w-4xl px-4 sm:px-6 w-full">
           <div className="bg-white/85 sm:bg-[#FFFDF9]/85 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-white/80 sm:border-[#E86F1D]/35 shadow-[0_20px_50px_rgba(0,0,0,0.22)] p-6 sm:p-10 md:p-12 text-center space-y-5">
             <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#E86F1D]">
-              {hi ? "मेरा जीवन संकल्प — अंतिम साँस तक" : "My Life Resolve — Until My Last Breath"}
+              {hi
+                ? "मेरी सबसे बड़ी विरासत — मेरे जाने के बाद भी मानवता के लिए जीवित एक संकल्प"
+                : "My Greatest Legacy — A Resolve That Lives On for Humanity"}
             </h2>
 
             <ParagraphReveal yOffset={15}>
               <p className="font-sans text-sm sm:text-base text-[#1F1712] font-medium leading-relaxed">
                 {hi
-                  ? "वे ऐसा जीवन चाहती हैं जिसमें पद से अधिक सेवा का महत्व हो, प्रसिद्धि से अधिक पवित्रता हो, धन से अधिक मानवीय संवेदना हो और अधिकार से अधिक उत्तरदायित्व हो—जहाँ कोई बच्चा शिक्षा से वंचित न रहे, कोई महिला असहाय न महसूस करे, कोई बुजुर्ग उपेक्षित न हो और कोई जरूरतमंद निराश न हो।"
-                  : "She envisions a world where service matters more than position, purity more than fame, compassion more than wealth, and responsibility more than authority—where no child lacks education, no woman feels helpless, no elder is neglected, and no person in need is left without hope."}
+                  ? "“इतिहास में लोग अपने लिए स्मारक बनवाते हैं, मैं ऐसा संगठन बनाना चाहती हूँ जो मेरे बाद भी मानवता के लिए कर्म करता रहे।”"
+                  : "“In history, people build monuments for themselves; I wish to build an organization that continues working for humanity long after I am gone.”"}
               </p>
             </ParagraphReveal>
 
@@ -461,50 +400,56 @@ export default function FounderPage() {
             <ParagraphReveal yOffset={15}>
               <p className="font-sans text-xs sm:text-sm md:text-[15px] text-[#3D2C24] font-medium leading-relaxed max-w-3xl mx-auto">
                 {hi
-                  ? "जब उद्देश्य पवित्र हो, नीयत सेवा की हो और प्रेरणा प्रभु श्रीकृष्ण हों, तब निरंतर प्रयास से असंभव दिखने वाले लक्ष्य की ओर भी आगे बढ़ा जा सकता है।"
-                  : "When the purpose is pure, the intention is service, and the inspiration is Lord Shri Krishna, sustained effort can turn even seemingly impossible goals into reality."}
+                  ? "मैं रहूँ या न रहूँ, मेरा शरीर रहे या न रहे, लेकिन श्रीकृष्ण के नाम पर शुरू हुई सेवा की यह परंपरा जीवित रहे। जब तक साँस, तब तक सेवा।"
+                  : "Whether I remain or not, may this tradition of service begun in Shri Krishna’s Name endure forever. Until my last breath, service shall continue."}
               </p>
             </ParagraphReveal>
           </div>
         </div>
       </section>
 
-      {/* 6. COLLECTIVE INVITATION, LIFE MANTRA, PRAYER & DIRECT MEMBERSHIP CTA */}
+      {/* 6. OPEN INVITATION, FINAL PRAYER, LIFE MANTRA & MEMBERSHIP CTAs */}
       <SectionReveal className="py-16 sm:py-24 bg-[#FAF3EA] border-t border-[#E7D8C8]">
-        <div className="page-container max-w-5xl space-y-12">
-          {/* Collective Invitation */}
-          <div className="space-y-6 text-center">
+        <div className="page-container max-w-5xl space-y-10">
+          {/* Open Invitation Box */}
+          <div className="text-center space-y-3 max-w-3xl mx-auto">
             <h2 className="font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#E86F1D]">
               {hi
-                ? "यह केवल मेरा संकल्प नहीं — आइए, इसे हम सबका संकल्प बनाएँ"
-                : "Not Mine Alone — Let Us Make This Our Shared Resolve"}
+                ? "सम्पूर्ण विश्व के सेवाभावी नागरिकों के नाम खुला आमंत्रण"
+                : "An Open Invitation to Every Compassionate Soul Worldwide"}
             </h2>
             <HeadingDivider className="my-1" />
-            <p className="text-sm sm:text-base text-[#3E3129] max-w-3xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3E3129] leading-relaxed">
               {hi
-                ? "आपका एक घंटा, आपका एक विचार, आपका एक प्रयास और आपका एक सच्चा संकल्प किसी के जीवन में परिवर्तन ला सकता है। आइए, केवल दर्शक बनकर नहीं, इस परिवर्तनकारी यात्रा के सहभागी बनकर जुड़ें।"
-                : "Your one hour, one idea, one effort, and one sincere resolve can transform a life. Join us not merely as an observer, but as an active participant in this journey."}
+                ? "आपके पास धन है तो संसाधनों से सहयोग कीजिए। ज्ञान है तो मार्गदर्शन दीजिए। समय है तो सेवा कीजिए। अनुभव है तो आने वाली पीढ़ियों को सिखाइए। और यदि आपके पास केवल एक सच्चा हृदय है, तो वही इस यात्रा की सबसे सुंदर शुरुआत है।"
+                : "If you have resources, support the mission; if you have knowledge, guide; if you have time, serve; if you have experience, mentor; and if you have only a sincere heart, that itself is the most beautiful beginning."}
             </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-left">
-              {invitations.map((inv) => (
-                <div
-                  key={inv.who}
-                  className="rounded-2xl bg-white border border-[#E7D8C8] p-4 shadow-warm-xs"
-                >
-                  <p className="text-xs font-extrabold text-[#E86F1D]">
-                    {hi ? inv.whoHi : inv.who}
-                  </p>
-                  <p className="text-sm font-semibold text-[#2B201A] mt-0.5">
-                    {hi ? inv.actionHi : inv.action}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* Collective Life Mantra + Prayer */}
+          {/* Prayer + Collective Mantra */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Final Prayer */}
+            <div className="rounded-3xl bg-white border border-[#E7D8C8] p-6 sm:p-8 shadow-warm-sm space-y-3 text-left">
+              <h3 className="font-editorial text-xl font-bold text-[#E86F1D]">
+                {hi ? "प्रभु श्रीकृष्ण के चरणों में मेरी अंतिम प्रार्थना" : "My Final Prayer at the Feet of Lord Shri Krishna"}
+              </h3>
+              <div className="text-xs sm:text-sm text-[#3E3129] space-y-2.5 leading-relaxed">
+                <p>
+                  {hi
+                    ? "हे मेरे आराध्य प्रभु श्रीकृष्ण! आप ही मेरे जीवन के आधार, मेरी चेतना, मेरी शक्ति और मार्गदर्शक हैं। मुझे अपने लिए कोई पद, प्रतिष्ठा या वैभव नहीं चाहिए—केवल इतना सामर्थ्य देना कि मेरा जीवन आपकी सृष्टि की सेवा में सार्थक हो सके।"
+                    : "O my beloved Lord Shri Krishna! You are my foundation, consciousness, strength, and guide. I ask for no position or worldly splendour—only the grace that my life may serve Your creation."}
+                </p>
+                <p>
+                  {hi
+                    ? "मेरे भीतर कभी अहंकार या घृणा न आए, मेरी वाणी से किसी का हृदय न दुखे और मेरे हाथों से किसी का अहित न हो। जब तक मेरी साँसें चलें, हृदय में आपका नाम रहे—और जब साँसें थम जाएँ, तब भी यह सेवा संकल्प आने वाली पीढ़ियों के कर्मों में जीवित रहे। हे वासुदेव! मुझे सदैव अपना माध्यम बनाए रखना।"
+                    : "Keep me free from ego and hatred; let my words never hurt and my hands never harm. As long as I breathe, let Your Name dwell in my heart—and even after my breath ceases, may this resolve live on in future generations. O Vasudeva, keep me always as Your instrument."}
+                </p>
+              </div>
+              <p className="font-hindi text-sm font-bold text-[#E86F1D] pt-1 space-x-2">
+                <span><span className="notranslate">ॐ</span> {hi ? "नमो भगवते वासुदेवाय।" : "Namo Bhagwate Vasudevaya."}</span>
+              </p>
+            </div>
+
             {/* Collective Mantra */}
             <div className="rounded-3xl bg-white border border-[#E7D8C8] p-6 sm:p-8 shadow-warm-sm flex flex-col justify-center text-center space-y-4">
               <h3 className={`font-editorial text-xl sm:text-2xl font-bold text-[#E86F1D] ${hi ? "tracking-normal" : "tracking-tight"}`}>
@@ -536,64 +481,43 @@ export default function FounderPage() {
               </p>
               <p className={`text-xs sm:text-sm font-semibold text-[#2B201A]/85 leading-relaxed ${hi ? "tracking-normal" : "tracking-wide"}`}>
                 {hi
-                  ? "भक्ति से चेतना • संस्कार से निर्माण • सेवा से समाज उत्थान • मानवता से विश्व कल्याण"
-                  : "Awakening through Devotion • Building through Values • Upliftment through Service • Global Welfare through Humanity"}
-              </p>
-            </div>
-
-            {/* Prayer at the Feet of Lord Shri Krishna */}
-            <div className="rounded-3xl bg-white border border-[#E7D8C8] p-6 sm:p-8 shadow-warm-sm space-y-3 text-left">
-              <h3 className="font-editorial text-xl font-bold text-[#E86F1D]">
-                {hi ? "प्रभु श्रीकृष्ण के चरणों में प्रार्थना" : "A Prayer at the Feet of Lord Shri Krishna"}
-              </h3>
-              <div className="text-xs sm:text-sm text-[#3E3129] space-y-2 leading-relaxed">
-                <p>
-                  {hi
-                    ? "हे प्रभु श्रीकृष्ण! मुझे इतना सामर्थ्य देना कि मेरा अहंकार कभी मेरी सेवा के मार्ग में न आए। मेरे भीतर इतना प्रेम बनाए रखना कि मैं प्रत्येक जीव में आपकी झलक देख सकूँ।"
-                    : "O Lord Shri Krishna! Grant me the grace that ego never stands in the way of service, and keep my heart filled with love so I may see Your presence in every living being."}
-                </p>
-                <p>
-                  {hi
-                    ? "मेरे हाथ सदैव सेवा के लिए उठें, मेरी वाणी से प्रेम और सद्भाव निकले, मेरा मन आपके स्मरण में रहे और मेरी प्रत्येक साँस मानवता के कल्याण के लिए समर्पित हो। मेरे माध्यम से कोई अच्छा कार्य हो सके, तो उसका श्रेय केवल आपके चरणों में अर्पित हो।"
-                    : "May my hands always rise in service, my words carry love and harmony, my mind stay anchored in Your remembrance, and every breath serve humanity. Whatever good happens through me belongs solely at Your lotus feet."}
-                </p>
-              </div>
-              <p className="font-hindi text-sm font-bold text-[#E86F1D] pt-1">
-                <span className="notranslate">ॐ</span>{" "}
-                {hi ? "नमो भगवते वासुदेवाय।" : "Namo Bhagwate Vasudevaya."}
+                  ? "भक्ति से चेतना • ज्ञान से विवेक • संस्कार से श्रेष्ठ समाज • सेवा से मानव उत्थान • मानवता से विश्व शांति"
+                  : "Awakening through Devotion • Wisdom through Knowledge • Noble Society through Values • Upliftment through Service • World Peace through Humanity"}
               </p>
             </div>
           </div>
 
-          {/* Closing Signature Quote & Direct Membership CTA */}
+          {/* Signature & Direct Action CTAs */}
           <div className="text-center space-y-5 pt-2">
-            <blockquote className="font-editorial text-lg sm:text-xl md:text-2xl font-semibold text-[#1F1712] max-w-3xl mx-auto leading-relaxed">
-              {hi
-                ? "“मेरा सपना है कि जब तक इस जीवन में साँस है, तब तक हर साँस में श्रीकृष्ण का नाम हो और हर कर्म में मानवता की सेवा।”"
-                : "“My dream is that as long as there is breath in this life, every breath carries the Name of Shri Krishna and every action serves humanity.”"}
-            </blockquote>
-            <p className="text-xs sm:text-sm font-bold text-[#2B201A]/75">
+            <p className="text-xs sm:text-sm font-bold text-[#2B201A]/80">
               {hi
                 ? "पूजनीय साध्वी विजेशानंद सरस्वती जी • संस्थापक एवं राष्ट्रीय अध्यक्ष • Namo Bhagwate Vasudevaya Trust (NBVT)"
                 : "Pujaniya Sadhvi Vijeshanand Saraswati Ji • Founder & National President • Namo Bhagwate Vasudevaya Trust (NBVT)"}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
               <Link
                 href="/membership#join-service-cell"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#14532D] hover:bg-[#0F3F22] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md active:scale-95 transition-all flex items-center justify-center gap-2"
               >
                 <Users className="w-4 h-4" />
                 <span>
-                  {hi ? "मैं इस संकल्प का हिस्सा बनना चाहता/चाहती हूँ" : "I Want to Be Part of This Resolve"}
+                  {hi ? "मैं इस संकल्प का हिस्सा बनना चाहता/चाहती हूँ" : "Join This Resolve (Membership)"}
                 </span>
+              </Link>
+              <Link
+                href="/service-cells"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-neutral-50 text-[#2B201A] font-bold text-xs sm:text-sm uppercase tracking-wider border border-[#E7D8C8] shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#E86F1D]" />
+                <span>{hi ? "राष्ट्रीय सेवा प्रकोष्ठ देखें" : "Explore Service Cells"}</span>
               </Link>
               <button
                 onClick={() => openDonateModal("Founder's Vision Seva")}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#E86F1D] hover:bg-[#D25E12] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Heart className="w-4 h-4 fill-current" />
-                <span>{hi ? "सेवा मिशन में सहयोग करें" : "Support Her Mission"}</span>
+                <span>{hi ? "सेवा मिशन में सहयोग करें" : "Support Mission"}</span>
               </button>
             </div>
           </div>
