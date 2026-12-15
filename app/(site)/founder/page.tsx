@@ -24,7 +24,7 @@ export default function FounderPage() {
     {
       title: "Mantra Sadhana & Krishna Bhakti",
       titleHi: "मंत्र साधना एवं कृष्ण भक्ति",
-      desc: "Spreading the sacred 'Om Namo Bhagwate Vasudevaya' Mahamantra worldwide and encouraging collective mantra meditation.",
+      desc: "Spreading the sacred 'ॐ Namo Bhagwate Vasudevaya' Mahamantra worldwide and encouraging collective mantra meditation.",
       descHi: "ॐ नमो भगवते वासुदेवाय महामंत्र का विश्वव्यापी प्रचार-प्रसार एवं सामूहिक मंत्र साधना को प्रोत्साहन।",
     },
     {
@@ -233,7 +233,7 @@ export default function FounderPage() {
                   </>
                 ) : (
                   <>
-                    Her spiritual journey began in early childhood. While in the fifth grade, she received the sacred inspiration to chant the Mahamantra <strong className="font-bold text-[#E86F1D]">“Om Namo Bhagwate Vasudevaya”</strong> continuously. Over time, this sadhana became inseparable from her life—not merely a chant, but the consciousness behind every action and every breath.
+                    Her spiritual journey began in early childhood. While in the fifth grade, she received the sacred inspiration to chant the Mahamantra <strong className="font-bold text-[#E86F1D]">“<span className="notranslate">ॐ</span> Namo Bhagwate Vasudevaya”</strong> continuously. Over time, this sadhana became inseparable from her life—not merely a chant, but the consciousness behind every action and every breath.
                   </>
                 )}
               </p>
@@ -263,7 +263,7 @@ export default function FounderPage() {
                   </>
                 ) : (
                   <>
-                    My life now holds one singular purpose—to carry the divine Mahamantra <strong className="font-bold text-[#E86F1D]">“Om Namo Bhagwate Vasudevaya”</strong> into every human heart. I wish for this mantra not to remain confined to temples, but to become part of every home, every family, and every life—bringing love, compassion, peace, and harmony across every nation and culture.
+                    My life now holds one singular purpose—to carry the divine Mahamantra <strong className="font-bold text-[#E86F1D]">“<span className="notranslate">ॐ</span> Namo Bhagwate Vasudevaya”</strong> into every human heart. I wish for this mantra not to remain confined to temples, but to become part of every home, every family, and every life—bringing love, compassion, peace, and harmony across every nation and culture.
                   </>
                 )}
               </p>
@@ -451,7 +451,7 @@ export default function FounderPage() {
             </ParagraphReveal>
 
             <p className="font-hindi text-base sm:text-lg font-bold text-[#E86F1D]">
-              {hi ? "॥ ॐ नमो भगवते वासुदेवाय ॥ राधे राधे। जय श्री कृष्ण।" : "Om Namo Bhagwate Vasudevaya • Radhe Radhe • Jai Shri Krishna"}
+              {hi ? "॥ ॐ नमो भगवते वासुदेवाय ॥ राधे राधे। जय श्री कृष्ण।" : <><span className="notranslate">ॐ</span> Namo Bhagwate Vasudevaya • Radhe Radhe • Jai Shri Krishna</>}
             </p>
           </div>
 
