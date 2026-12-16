@@ -40,8 +40,8 @@ export default function ServiceCellsPage() {
           <ParagraphReveal>
             <p className="text-sm sm:text-base md:text-lg text-[#2B201A]/85 max-w-3xl mx-auto leading-relaxed">
               {hi
-                ? "हमारा विश्वास है कि धर्म केवल पूजा-पाठ तक सीमित नहीं है, बल्कि समाज के हर जरूरतमंद व्यक्ति के साथ सम्मान, सहयोग, सुरक्षा, न्याय और मानवीय संवेदना के साथ खड़े होने में प्रकट होता है। इसी संकल्प के साथ ट्रस्ट के 9 राष्ट्रीय सेवा प्रकोष्ठ समर्पित हैं।"
-                : "We believe true Dharma extends beyond rituals—standing with every person who needs dignity, support, safety, justice, and compassion. Through 9 structured National Service Cells, the Trust works across spiritual, social, and humanitarian pillars."}
+                ? "हमारा विश्वास है कि धर्म केवल पूजा-पाठ तक सीमित नहीं है, बल्कि समाज के हर जरूरतमंद व्यक्ति के साथ सम्मान, सहयोग, सुरक्षा, न्याय और मानवीय संवेदना के साथ खड़े होने में प्रकट होता है। इसी संकल्प के साथ ट्रस्ट के 15 राष्ट्रीय सेवा प्रकोष्ठ समर्पित हैं।"
+                : "We believe true Dharma extends beyond rituals—standing with every person who needs dignity, support, safety, justice, and compassion. Through 15 structured National Service Wings, the Trust works across spiritual, social, and humanitarian pillars."}
             </p>
           </ParagraphReveal>
 
@@ -86,7 +86,7 @@ export default function ServiceCellsPage() {
         <div className="page-container max-w-6xl space-y-10">
           <div className="text-center">
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#2B201A]">
-              {hi ? "सभी राष्ट्रीय सेवा प्रकोष्ठ" : "Explore All 9 Service Cells"}
+              {hi ? "सभी राष्ट्रीय सेवा प्रकोष्ठ" : "Explore All 15 Service Wings"}
             </h2>
           </div>
 
@@ -103,10 +103,27 @@ export default function ServiceCellsPage() {
                     className="group h-full flex flex-col justify-between rounded-2xl bg-white border border-[#E7D8C8] p-6 shadow-warm-sm hover:shadow-warm-md hover:border-[#E86F1D]/60 transition-all duration-200"
                   >
                     <div className="space-y-4">
-                      <div>
+                      <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-[#FBF2E7] border border-[#E7D8C8] text-xs font-extrabold tracking-widest text-[#E86F1D]">
                           {cell.number}
                         </span>
+                        {cell.members && cell.members.length > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <div className="flex -space-x-2">
+                              {cell.members.slice(0, 3).map((m) => (
+                                <img
+                                  key={m.name}
+                                  src={m.image}
+                                  alt={m.name}
+                                  className="w-7 h-7 rounded-full object-cover object-top border-2 border-white shadow-xs"
+                                />
+                              ))}
+                            </div>
+                            <span className="text-[11px] font-semibold text-[#14532D]">
+                              {cell.members.length} {hi ? "संयोजक" : cell.members.length === 1 ? "Convenor" : "Convenors"}
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       <div>

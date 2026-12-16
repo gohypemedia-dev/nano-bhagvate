@@ -237,7 +237,12 @@ export default function Header() {
         {
           href: "/service-cells",
           label: lang === "hi" ? "राष्ट्रीय सेवा प्रकोष्ठ" : "National Service Cells",
-          sub: lang === "hi" ? "01 से 09 सेवा प्रकोष्ठ" : "9 Welfare & Seva Cells (01–09)",
+          sub: lang === "hi" ? "01 से 15 राष्ट्रीय प्रकोष्ठ" : "15 National Wings (01–15)",
+        },
+        {
+          href: "/csr",
+          label: lang === "hi" ? "सीएसआर एवं संस्थागत सहभागिता" : "CSR & Partnerships",
+          sub: lang === "hi" ? "कॉर्पोरेट व संस्थागत सहयोग" : "Corporate & Institutional Alliances",
         },
       ],
     },
@@ -291,7 +296,9 @@ export default function Header() {
               {navLinks.map((link) => {
                 if (link.children) {
                   const isGroupActive =
-                    pathname === "/initiatives" || pathname.startsWith("/service-cells");
+                    pathname === "/initiatives" ||
+                    pathname.startsWith("/service-cells") ||
+                    pathname === "/csr";
                   return (
                     <div
                       key={link.href}
@@ -611,7 +618,9 @@ export default function Header() {
                     {navLinks.map((link) => {
                       if (link.children) {
                         const isGroupActive =
-                          pathname === "/initiatives" || pathname.startsWith("/service-cells");
+                          pathname === "/initiatives" ||
+                          pathname.startsWith("/service-cells") ||
+                          pathname === "/csr";
                         return (
                           <div key={link.href} className="space-y-1">
                             <button

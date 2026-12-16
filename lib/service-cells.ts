@@ -9,6 +9,12 @@ export type ServiceCellIcon =
   | "Leaf"
   | "HeartPulse";
 
+export interface ServiceCellMember {
+  name: string;
+  image: string;
+  subtitle: string;
+}
+
 export interface ServiceCell {
   number: string;
   slug: string;
@@ -25,6 +31,7 @@ export interface ServiceCell {
   activitiesHi: { title: string; detail: string }[];
   pledgeEn: string;
   pledgeHi: string;
+  members: ServiceCellMember[];
 }
 
 export const SERVICE_CELLS: ServiceCell[] = [
@@ -68,6 +75,43 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "Caring for the honour and families of those who dedicate their lives to society's safety is our moral duty. The Trust strives to fulfil this duty through sincere service.",
     pledgeHi:
       "जो लोग समाज की सुरक्षा के लिए अपना जीवन समर्पित करते हैं, उनके सम्मान और परिवारों की चिंता करना हमारा नैतिक दायित्व है। हमारा ट्रस्ट इस दायित्व को सेवा के रूप में निभाने का प्रयास करेगा।",
+    members: [
+      {
+        name: "DR. SUMITA MISRA",
+        image: "/images/members/dr-sumita-misra.jpg",
+        subtitle: "ADDITIONAL CHIEF SECRETARY, HOME & REVENUE (IAS 1990)",
+      },
+      {
+        name: "GEETA BHARTI",
+        image: "/images/members/geeta-bharti.jpg",
+        subtitle: "SECRETARY, HOME-I & HOME-II DEPT., HARYANA (IAS HARYANA 2005)",
+      },
+      {
+        name: "AMNA TASNEEM",
+        image: "/images/members/amna-tasneem.jpg",
+        subtitle: "SPECIAL SECRETARY, HOME DEPARTMENT, HARYANA (IAS HARYANA 2012)",
+      },
+      {
+        name: "VIJAY KUMAR UPADHYAY",
+        image: "/images/members/vijay-kumar-upadhyay.jpg",
+        subtitle: "OSD IN HOME MINISTER'S OFFICE",
+      },
+      {
+        name: "SHASHANK MANI TRIPATHI",
+        image: "/images/members/shashank-mani-tripathi.jpg",
+        subtitle: "OSD TO HOME MINISTER (IAS AGMUT 2015)",
+      },
+      {
+        name: "CHHATRA MANI",
+        image: "/images/members/chhatra-mani.jpg",
+        subtitle: "OSD IN HOME MINISTER'S OFFICE",
+      },
+      {
+        name: "DHARMENDRA KUMAR",
+        image: "/images/members/dharmendra-kumar.jpg",
+        subtitle: "OSD IN HOME MINISTER'S OFFICE",
+      },
+    ],
   },
   {
     number: "02",
@@ -111,6 +155,28 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "Our soldiers are not only guardians of our borders, they are the pride of the entire nation. Standing with their families is a matter of service, gratitude, and Rashtra Dharma.",
     pledgeHi:
       "हमारे सैनिक केवल देश की सीमाओं के रक्षक नहीं, बल्कि पूरे राष्ट्र के गौरव हैं। उनके परिवारों का सम्मान और सहयोग हमारे लिए सेवा, कृतज्ञता और राष्ट्रधर्म का विषय है।",
+    members: [
+      {
+        name: "SUKRITI LIKHI",
+        image: "/images/members/sukriti-likhi.jpg",
+        subtitle: "SECRETARY, DEPT. OF EX-SERVICEMEN WELFARE, MINISTRY OF DEFENCE (IAS HARYANA 1993)",
+      },
+      {
+        name: "DEEPTI UMASHANKAR",
+        image: "/images/members/deepti-umashankar.jpg",
+        subtitle: "SECRETARY TO THE PRESIDENT OF INDIA (IAS 1993)",
+      },
+      {
+        name: "SENTIYANGER IMCHEN",
+        image: "/images/members/sentiyanger-imchen.jpg",
+        subtitle: "NAGALAND CADRE (IAS 1991)",
+      },
+      {
+        name: "JITENDRA KUMAR SINHA",
+        image: "/images/members/jitendra-kumar-sinha.jpg",
+        subtitle: "TRIPURA CADRE (IAS 1996)",
+      },
+    ],
   },
   {
     number: "03",
@@ -156,6 +222,58 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "No person should be denied justice or their rightful protections merely due to lack of awareness, guidance, or financial resources.",
     pledgeHi:
       "कोई भी व्यक्ति केवल इसलिए न्याय और अपने अधिकारों से वंचित न रहे क्योंकि उसके पास जानकारी, मार्गदर्शन या आर्थिक संसाधनों की कमी है।",
+    members: [
+      {
+        name: "JUSTICE ASHWANI KUMAR MISHRA",
+        image: "/images/members/justice-ashwani-kumar-mishra.jpg",
+        subtitle: "CHIEF JUSTICE, PUNJAB & HARYANA HIGH COURT",
+      },
+      {
+        name: "JUSTICE HARSIMRAN SINGH SETHI",
+        image: "/images/members/justice-harsimran-singh-sethi.jpg",
+        subtitle: "PERMANENT JUDGE, PUNJAB & HARYANA HIGH COURT",
+      },
+      {
+        name: "JUSTICE ALKA SARIN",
+        image: "/images/members/justice-alka-sarin.jpg",
+        subtitle: "JUDGE, PUNJAB & HARYANA HIGH COURT",
+      },
+      {
+        name: "SIDDHARTH LUTHRA",
+        image: "/images/members/siddharth-luthra.jpg",
+        subtitle: "SENIOR ADVOCATE & FORMER ADDL. SOLICITOR GENERAL",
+      },
+      {
+        name: "ANURAG RASTOGI",
+        image: "/images/members/anurag-rastogi.jpg",
+        subtitle: "CHIEF SECRETARY, HARYANA (IAS 1990)",
+      },
+      {
+        name: "NIDHI KHARE",
+        image: "/images/members/nidhi-khare.jpg",
+        subtitle: "SECRETARY, DEPT. OF CONSUMER AFFAIRS, GOVT. OF INDIA (IAS 1992)",
+      },
+      {
+        name: "MONICA MALIK",
+        image: "/images/members/monica-malik.jpg",
+        subtitle: "SECRETARY, HARYANA STATE COMMISSION FOR PROTECTION OF CHILD RIGHTS (IAS HARYANA 2009)",
+      },
+      {
+        name: "KANIKA GOYAL",
+        image: "/images/members/kanika-goyal.jpg",
+        subtitle: "ADC-CUM-DISTRICT CITIZEN RESOURCES INFORMATION OFFICER, KURUKSHETRA (IAS 2023)",
+      },
+      {
+        name: "ANJALI SHROTRIYA",
+        image: "/images/members/anjali-shrotriya.jpg",
+        subtitle: "SUB-DIVISIONAL OFFICER (CIVIL) (IAS HARYANA 2022)",
+      },
+      {
+        name: "ANKITA PUWAR",
+        image: "/images/members/ankita-puwar.jpg",
+        subtitle: "SUB-DIVISIONAL OFFICER (CIVIL), CHANDIGARH (IAS HARYANA 2023)",
+      },
+    ],
   },
   {
     number: "04",
@@ -199,6 +317,63 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "True service is not just giving food or clothes—it is igniting hope, securing a child's future, building self-reliance, and ensuring no one feels alone in hard times.",
     pledgeHi:
       "सेवा का वास्तविक अर्थ केवल भोजन या वस्त्र देना नहीं, बल्कि किसी के जीवन में आशा जगाना, उसे आत्मनिर्भर बनाना और कठिन समय में उसके साथ खड़े रहना है।",
+    members: [
+      {
+        name: "G. ANUPAMA",
+        image: "/images/members/g-anupama.jpg",
+        subtitle: "SENIOR ADMINISTRATIVE SECRETARY LEVEL (IAS 1991)",
+      },
+      {
+        name: "DR. MADHU RANI TEOTIA",
+        image: "/images/members/dr-madhu-rani-teotia.jpg",
+        subtitle: "IAS — SECRETARY TO CHIEF MINISTER",
+      },
+      {
+        name: "SANDEEP KUMAR SINGH",
+        image: "/images/members/sandeep-kumar-singh.jpg",
+        subtitle: "IAS — SPECIAL SECRETARY TO CHIEF MINISTER",
+      },
+      {
+        name: "AJAY KUMAR",
+        image: "/images/members/ajay-kumar.jpg",
+        subtitle: "DEPUTY PRINCIPAL SECRETARY-II TO CM & CHIEF ADMINISTRATOR, HSVP (IAS 2013)",
+      },
+      {
+        name: "D. THARA",
+        image: "/images/members/d-thara.jpg",
+        subtitle: "SECRETARY, MINISTRY OF HOUSING & URBAN AFFAIRS, GOVT. OF INDIA (IAS 1995)",
+      },
+      {
+        name: "DUSHYANT KUMAR BEHERA",
+        image: "/images/members/dushyant-kumar-behera.jpg",
+        subtitle: "CEO, GMDA GURUGRAM & FMDA FARIDABAD (IAS 2007)",
+      },
+      {
+        name: "PANKAJ",
+        image: "/images/members/pankaj-ias.jpg",
+        subtitle: "COMMISSIONER, MUNICIPAL CORPORATION GURUGRAM (IAS 2020)",
+      },
+      {
+        name: "DILKHUSH MEENA",
+        image: "/images/members/dilkhush-meena.jpg",
+        subtitle: "COMMISSIONER, DDA (IAS 2019)",
+      },
+      {
+        name: "CHIMALA SHIVA GOPAL REDDY",
+        image: "/images/members/chimala-shiva-gopal-reddy.jpg",
+        subtitle: "DEPUTY COMMISSIONER, MCD (IAS 2020)",
+      },
+      {
+        name: "APARAJITA",
+        image: "/images/members/aparajita.jpg",
+        subtitle: "DEPUTY COMMISSIONER (DC), KAITHAL, HARYANA (IAS HARYANA 2018)",
+      },
+      {
+        name: "VAISHALI SINGH",
+        image: "/images/members/vaishali-singh.jpg",
+        subtitle: "ADMINISTRATOR, HSVP, GURUGRAM (IAS HARYANA 2019)",
+      },
+    ],
   },
   {
     number: "05",
@@ -236,6 +411,28 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "Every woman deserves the opportunity to progress with dignity, confidence, safety, and self-reliance.",
     pledgeHi:
       "हर महिला को सम्मान, आत्मविश्वास, सुरक्षा और आत्मनिर्भरता के साथ आगे बढ़ने का अवसर मिले।",
+    members: [
+      {
+        name: "ANURADHA THAKUR",
+        image: "/images/members/anuradha-thakur.jpg",
+        subtitle: "SECRETARY, DEPT. OF ECONOMIC AFFAIRS, MINISTRY OF FINANCE (IAS 1994)",
+      },
+      {
+        name: "GARIMA MITTAL",
+        image: "/images/members/garima-mittal.jpg",
+        subtitle: "DIRECTOR, DEPT. OF COMMERCE, GOVT. OF INDIA (IAS HARYANA 2010)",
+      },
+      {
+        name: "PRIYANKA SONI",
+        image: "/images/members/priyanka-soni.jpg",
+        subtitle: "SPECIAL SECRETARY, GOVT. OF HARYANA (IAS HARYANA 2012)",
+      },
+      {
+        name: "ANU GARG",
+        image: "/images/members/anu-garg.jpg",
+        subtitle: "ODISHA CADRE (IAS 1991)",
+      },
+    ],
   },
   {
     number: "06",
@@ -273,6 +470,28 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "To nurture youth who are not merely job seekers, but responsible, value-rooted, self-reliant contributors to nation building.",
     pledgeHi:
       "युवाओं को केवल रोजगार प्राप्त करने वाला नहीं, बल्कि जिम्मेदार, संस्कारी, आत्मनिर्भर और राष्ट्र निर्माण में सहभागी नागरिक बनाना।",
+    members: [
+      {
+        name: "VINEET GARG",
+        image: "/images/members/vineet-garg.jpg",
+        subtitle: "ADDITIONAL CHIEF SECRETARY, HIGHER EDUCATION (IAS 1991)",
+      },
+      {
+        name: "SWATI SHEMAR",
+        image: "/images/members/swati-shemar.jpg",
+        subtitle: "ADDITIONAL DIRECTOR, EDUCATION (IAS 2023)",
+      },
+      {
+        name: "ANJU CHAUDHRY",
+        image: "/images/members/anju-chaudhry.jpg",
+        subtitle: "DIRECTOR, EMPLOYMENT, HARYANA (IAS HARYANA 2011)",
+      },
+      {
+        name: "MUSKAN SRIVASTAVA",
+        image: "/images/members/muskan-srivastava.jpg",
+        subtitle: "IAS OFFICER TRAINEE, LBSNAA (IAS HARYANA 2025)",
+      },
+    ],
   },
   {
     number: "07",
@@ -308,6 +527,23 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "To build a healthy, value-oriented society through spiritual awakening, righteous conduct, compassion, and positive thought.",
     pledgeHi:
       "आध्यात्मिक चेतना, सदाचार, करुणा और सकारात्मक विचारों के माध्यम से एक स्वस्थ एवं संस्कारित समाज का निर्माण करना।",
+    members: [
+      {
+        name: "V. SRINIVAS",
+        image: "/images/members/v-srinivas.jpg",
+        subtitle: "RAJASTHAN CADRE (IAS 1989)",
+      },
+      {
+        name: "APOORVA KUMAR SINGH",
+        image: "/images/members/apoorva-kumar-singh.jpg",
+        subtitle: "SENIOR ADMINISTRATIVE SECRETARY LEVEL (IAS 1991)",
+      },
+      {
+        name: "ANURAG AGARWAL",
+        image: "/images/members/anurag-agarwal.jpg",
+        subtitle: "SENIOR ADMINISTRATIVE SECRETARY LEVEL (IAS 1994)",
+      },
+    ],
   },
   {
     number: "08",
@@ -345,6 +581,23 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "Protecting nature is not merely an environmental topic—it is our sacred responsibility toward future generations.",
     pledgeHi:
       "प्रकृति की रक्षा करना केवल पर्यावरण का विषय नहीं, बल्कि आने वाली पीढ़ियों के प्रति हमारी जिम्मेदारी है।",
+    members: [
+      {
+        name: "SANGEETA TETARWAL",
+        image: "/images/members/sangeeta-tetarwal.jpg",
+        subtitle: "DIRECTOR, NEW & RENEWABLE ENERGY DEPT., HARYANA (IAS HARYANA 2013)",
+      },
+      {
+        name: "MANINDER KAUR DWIVEDI",
+        image: "/images/members/maninder-kaur-dwivedi.jpg",
+        subtitle: "ADDITIONAL SECRETARY, DEPT. OF AGRICULTURE & FARMERS WELFARE, GOVT. OF INDIA (IAS 1995)",
+      },
+      {
+        name: "MANOJ KUMAR AGRAWAL",
+        image: "/images/members/manoj-kumar-agrawal.jpg",
+        subtitle: "WEST BENGAL CADRE (IAS 1990)",
+      },
+    ],
   },
   {
     number: "09",
@@ -363,25 +616,255 @@ export const SERVICE_CELLS: ServiceCell[] = [
     objectiveHi:
       "समाज के सभी वर्गों में स्वास्थ्य जागरूकता बढ़ाना तथा आर्थिक रूप से कमजोर लोगों को स्वास्थ्य एवं चिकित्सा सुविधाओं तक पहुँचाने में सहयोग करना।",
     activitiesEn: [
-      { title: "Free Health Check-Up Camps", detail: "Organizing general health screening camps in underserved urban and rural areas." },
-      { title: "Eye Care & Awareness", detail: "Conducting eye check-up camps and preventive health awareness drives." },
-      { title: "Blood Donation Camps", detail: "Coordinating voluntary blood donation drives with licensed blood banks." },
-      { title: "Patient Support", detail: "Facilitating medical assistance for needy patients within available resources." },
-      { title: "Maternal, Child & Elder Health", detail: "Focused health and nutrition awareness for women, children, and senior citizens." },
-      { title: "Government Health Scheme Guidance", detail: "Helping needy families learn about and access available public health schemes." },
+      { title: "Heart Health", detail: "Cardiac care, heart disease awareness, and surgical support coordination." },
+      { title: "Cancer Care", detail: "Cancer awareness, early screening, and patient support assistance." },
+      { title: "Women's Health", detail: "Gynecology, maternal care, and holistic women's wellness programs." },
+      { title: "Child Health", detail: "Pediatrics, neonatal care, and child nutrition awareness." },
+      { title: "Mental Health", detail: "Mental wellness, stress relief, and compassionate counseling." },
+      { title: "Neurology", detail: "Brain and nervous system care, awareness, and specialist guidance." },
+      { title: "Senior Citizen Health", detail: "Geriatric care and dedicated medical support for the elderly." },
+      { title: "Rural Health", detail: "Organizing free medical camps and health check-ups in villages." },
+      { title: "Ayurveda & Yoga", detail: "Holistic health, preventive lifestyle, Ayurveda, and yoga wellness." },
+      { title: "Medical Aid", detail: "Direct medical assistance and hospital coordination for needy patients." },
     ],
     activitiesHi: [
-      { title: "निःशुल्क स्वास्थ्य जाँच शिविर", detail: "जरूरतमंद क्षेत्रों में निःशुल्क स्वास्थ्य जाँच शिविर।" },
-      { title: "नेत्र जाँच एवं जागरूकता", detail: "नेत्र जाँच एवं स्वास्थ्य जागरूकता अभियान।" },
-      { title: "रक्तदान शिविर", detail: "रक्तदान शिविरों का आयोजन।" },
-      { title: "चिकित्सा सहायता एवं अस्पताल समन्वय", detail: "जरूरतमंद मरीजों को चिकित्सा सहायता व चिकित्सकों से सहयोगात्मक कार्यक्रम।" },
-      { title: "महिला, बाल एवं वृद्ध स्वास्थ्य", detail: "महिलाओं, बच्चों एवं बुजुर्गों के स्वास्थ्य और पोषण पर विशेष जागरूकता।" },
-      { title: "सरकारी स्वास्थ्य योजनाओं की जानकारी", detail: "जरूरतमंद लोगों को उपलब्ध सरकारी स्वास्थ्य योजनाओं की जानकारी देना।" },
+      { title: "हृदय स्वास्थ्य", detail: "हृदय रोग एवं सर्जरी जागरूकता व सहायता समन्वय।" },
+      { title: "कैंसर सहायता", detail: "कैंसर जागरूकता एवं मरीज सहायता।" },
+      { title: "महिला स्वास्थ्य", detail: "स्त्री रोग एवं महिला स्वास्थ्य कार्यक्रम।" },
+      { title: "बाल स्वास्थ्य", detail: "बाल रोग एवं नवजात शिशु देखभाल।" },
+      { title: "मानसिक स्वास्थ्य", detail: "मानसिक स्वास्थ्य एवं परामर्श सेवाएँ।" },
+      { title: "न्यूरोलॉजी", detail: "मस्तिष्क एवं तंत्रिका रोग जागरूकता व मार्गदर्शन।" },
+      { title: "वरिष्ठ नागरिक स्वास्थ्य", detail: "वृद्धावस्था चिकित्सा एवं विशेष देखभाल।" },
+      { title: "ग्रामीण स्वास्थ्य", detail: "गाँवों में निःशुल्क चिकित्सा शिविर एवं स्वास्थ्य जाँच।" },
+      { title: "आयुर्वेद एवं योग", detail: "समग्र स्वास्थ्य एवं जीवनशैली सुधार।" },
+      { title: "चिकित्सा सहायता", detail: "जरूरतमंद मरीजों को उपचार एवं अस्पताल सहायता।" },
     ],
     pledgeEn:
-      "Financial hardship must never become a barrier to essential healthcare. Every person in need deserves support to reach proper medical care.",
+      "Medicine is not merely a profession—it is a noble medium of service to humanity. Our resolve is that no needy person is ever deprived of treatment, guidance, or dignity due to lack of resources.",
     pledgeHi:
-      "आर्थिक कठिनाई किसी व्यक्ति की स्वास्थ्य संबंधी जरूरतों के रास्ते में बाधा न बने। हर जरूरतमंद को उचित चिकित्सा सहायता तक पहुँचने में सहयोग मिले।",
+      "चिकित्सा केवल व्यवसाय नहीं, मानवता की सेवा का महान माध्यम है। हमारा प्रयास होगा कि धन के अभाव में किसी जरूरतमंद को उपचार, मार्गदर्शन और सम्मान से वंचित न रहना पड़े। ॐ नमो भगवते वासुदेवाय।",
+    members: [
+      {
+        name: "SUDHEER RAJPAL",
+        image: "/images/members/sudheer-rajpal.jpg",
+        subtitle: "ADDITIONAL CHIEF SECRETARY, HEALTH & FAMILY WELFARE (IAS 1990)",
+      },
+    ],
+  },
+  {
+    number: "10",
+    slug: "sanatan-culture",
+    icon: "Sun",
+    titleEn: "Sanatan Culture, Gita & Sanskar Wing",
+    titleHi: "सनातन संस्कृति, गीता एवं संस्कार प्रकोष्ठ",
+    taglineEn: "Preserving Sanatan values, Vedic wisdom, and Gita teachings in every home.",
+    taglineHi: "हर घर में सनातन संस्कार, वैदिक ज्ञान और श्रीमद्भगवद्गीता के संदेश का प्रसार।",
+    introEn:
+      "Rooted in our mission of Har Ghar Sanskar, Har Ghar Geeta, this wing promotes Indian cultural heritage, family values, mantra sadhana, and character-building based on the timeless wisdom of the Shrimad Bhagavad Gita.",
+    introHi:
+      "‘हर घर संस्कार, हर घर गीता’ के संकल्प पर आधारित यह प्रकोष्ठ भारतीय आध्यात्मिक परंपराओं, पारिवारिक संस्कारों, मंत्र साधना और श्रीमद्भगवद्गीता के जीवनोपयोगी ज्ञान के संरक्षण एवं प्रचार-प्रसार हेतु कार्य करता है।",
+    objectiveEn:
+      "To nurture cultural pride, moral values, and spiritual awareness across families, schools, and communities.",
+    objectiveHi:
+      "परिवारों, विद्यालयों और समाज में सांस्कृतिक गौरव, नैतिक मूल्यों एवं आध्यात्मिक चेतना का संवर्धन करना।",
+    activitiesEn: [
+      { title: "Gita Study Circles", detail: "Organizing weekly Bhagavad Gita reading, reflection, and youth discussion sessions." },
+      { title: "Sanskar Workshops", detail: "Conducting value-education and character-building sessions for children and families." },
+      { title: "Mantra & Bhakti Satsang", detail: "Promoting collective chanting of Om Namo Bhagwate Vasudevaya and devotional gatherings." },
+      { title: "Cultural Preservation", detail: "Celebrating traditional festivals and Indian heritage with dignity and social harmony." },
+    ],
+    activitiesHi: [
+      { title: "गीता स्वाध्याय मंडल", detail: "श्रीमद्भगवद्गीता के साप्ताहिक पाठ, चिंतन और युवा संवाद सत्रों का आयोजन।" },
+      { title: "संस्कार कार्यशालाएँ", detail: "बच्चों और परिवारों के लिए नैतिक शिक्षा और चरित्र निर्माण कार्यशालाएँ।" },
+      { title: "मंत्र एवं भक्ति सत्संग", detail: "ॐ नमो भगवते वासुदेवाय महामंत्र के सामूहिक जप और भक्ति कार्यक्रमों का प्रोत्साहन।" },
+      { title: "सांस्कृतिक संरक्षण", detail: "भारतीय पर्वों, परंपराओं और सामाजिक सद्भाव का सम्मानपूर्वक संवर्धन।" },
+    ],
+    pledgeEn:
+      "When values and the wisdom of the Gita enter every home, society naturally moves toward peace, harmony, and strength.",
+    pledgeHi:
+      "जब प्रत्येक घर में संस्कार और गीता का प्रकाश पहुँचता है, तब समाज स्वतः ही शांति, सद्भाव और शक्ति की ओर अग्रसर होता है।",
+    members: [
+      {
+        name: "SWAMI AVDHESHANAND GIRI JI MAHARAJ",
+        image: "/images/members/swami-avdheshanand-giri.jpg",
+        subtitle: "ACHARYA MAHAMANDALESHWAR, JUNA AKHADA (HARIHAR ASHRAM, HARIDWAR)",
+      },
+      {
+        name: "SWAMI KAILASHANAND GIRI JI MAHARAJ",
+        image: "/images/members/swami-kailashanand-giri.jpg",
+        subtitle: "ACHARYA MAHAMANDALESHWAR, SHRI PANCHAYATI AKHADA NIRANJANI",
+      },
+    ],
+  },
+  {
+    number: "11",
+    slug: "education-excellence",
+    icon: "GraduationCap",
+    titleEn: "Education & Academic Excellence Wing",
+    titleHi: "शिक्षा एवं शैक्षणिक उत्कृष्टता प्रकोष्ठ",
+    taglineEn: "Connecting universities, educators, and students for value-based learning.",
+    taglineHi: "विश्वविद्यालयों, शिक्षकों और विद्यार्थियों को मूल्यपरक एवं आधुनिक शिक्षा से जोड़ना।",
+    introEn:
+      "Education is the strongest foundation of nation-building. This wing brings together Vice-Chancellors, professors, principals, and teachers to strengthen academic quality, scholarships, mentorship, and ethical leadership among students.",
+    introHi:
+      "शिक्षा राष्ट्र निर्माण की सबसे मजबूत नींव है। यह प्रकोष्ठ कुलपतियों, प्राध्यापकों, प्रधानाचार्यों और शिक्षकों के मार्गदर्शन में गुणवत्तापूर्ण शिक्षा, छात्रवृत्ति, करियर मार्गदर्शन और नैतिक नेतृत्व को बढ़ावा देता है।",
+    objectiveEn:
+      "To bridge resource gaps in education and blend modern knowledge with timeless Indian values.",
+    objectiveHi:
+      "शिक्षा में संसाधनों की कमी को दूर करना और आधुनिक ज्ञान को भारतीय जीवन मूल्यों से जोड़ना।",
+    activitiesEn: [
+      { title: "Academic Mentorship", detail: "Connecting students with senior professors, educators, and career mentors." },
+      { title: "Scholarships & Study Kits", detail: "Supporting deserving and economically modest students with books, fees, and learning tools." },
+      { title: "Seminars & Conferences", detail: "Hosting value-based education dialogues in schools, colleges, and universities." },
+      { title: "Teacher Recognition", detail: "Honouring dedicated teachers and principals shaping future generations." },
+    ],
+    activitiesHi: [
+      { title: "शैक्षणिक मार्गदर्शन", detail: "विद्यार्थियों को वरिष्ठ प्राध्यापकों, शिक्षकों और करियर मार्गदर्शकों से जोड़ना।" },
+      { title: "छात्रवृत्ति एवं अध्ययन सामग्री", detail: "मेधावी और जरूरतमंद छात्रों को पुस्तकों, फीस और अध्ययन सामग्री में सहायता।" },
+      { title: "सेमिनार एवं संवाद", detail: "विद्यालयों, महाविद्यालयों और विश्वविद्यालयों में मूल्यपरक शिक्षा पर संगोष्ठियाँ।" },
+      { title: "शिक्षक सम्मान", detail: "पीढ़ियों का निर्माण करने वाले समर्पित शिक्षकों एवं प्रधानाचार्यों का सम्मान।" },
+    ],
+    pledgeEn:
+      "True education enlightens the intellect while awakening compassion, character, and responsibility.",
+    pledgeHi:
+      "सच्ची शिक्षा बुद्धि को प्रखर बनाने के साथ-साथ करुणा, चरित्र और कर्तव्यनिष्ठा को भी जागृत करती है।",
+    members: [],
+  },
+  {
+    number: "12",
+    slug: "farmer-rural-welfare",
+    icon: "Leaf",
+    titleEn: "Farmer Welfare & Rural Development Wing",
+    titleHi: "किसान कल्याण एवं ग्राम विकास प्रकोष्ठ",
+    taglineEn: "Honouring our Annadata farmers and building self-reliant rural communities.",
+    taglineHi: "अन्नदाता किसानों का सम्मान और आत्मनिर्भर, समृद्ध ग्राम समाज का निर्माण।",
+    introEn:
+      "Farmers are the backbone of life and national sustenance. This wing works for farmer dignity, natural and sustainable farming awareness, rural education, and connecting rural families with welfare initiatives.",
+    introHi:
+      "किसान केवल अन्न उत्पादक नहीं, बल्कि जीवन और राष्ट्र के आधार हैं। यह प्रकोष्ठ किसानों के सम्मान, प्राकृतिक व टिकाऊ कृषि जागरूकता, ग्रामीण शिक्षा और ग्राम विकास के लिए कार्य करता है।",
+    objectiveEn:
+      "To empower farmers and rural households with knowledge, dignity, sustainable practices, and community support.",
+    objectiveHi:
+      "किसानों और ग्रामीण परिवारों को ज्ञान, सम्मान, टिकाऊ कृषि और सामुदायिक सहयोग से सशक्त बनाना।",
+    activitiesEn: [
+      { title: "Natural Farming Awareness", detail: "Promoting organic, soil-friendly, and sustainable agricultural practices." },
+      { title: "Farmer Recognition", detail: "Honouring progressive farmers and rural innovators." },
+      { title: "Rural Youth & Women Support", detail: "Enabling rural self-help groups and livelihood training." },
+      { title: "Welfare Scheme Guidance", detail: "Helping rural families access government agricultural and social welfare programs." },
+    ],
+    activitiesHi: [
+      { title: "प्राकृतिक कृषि जागरूकता", detail: "जैविक, भूमि-अनुकूल और टिकाऊ खेती की पद्धतियों का प्रचार-प्रसार।" },
+      { title: "किसान सम्मान", detail: "प्रगतिशील किसानों और ग्रामीण नवाचारकर्ताओं का सम्मान।" },
+      { title: "ग्रामीण युवा एवं महिला सहयोग", detail: "ग्रामीण स्वयं सहायता समूहों और आजीविका प्रशिक्षण को बढ़ावा।" },
+      { title: "योजना मार्गदर्शन", detail: "ग्रामीण परिवारों को कृषि व जनकल्याणकारी योजनाओं की जानकारी से जोड़ना।" },
+    ],
+    pledgeEn:
+      "When the farmer prospers with dignity, the entire nation grows stronger and more resilient.",
+    pledgeHi:
+      "जब किसान सम्मान के साथ समृद्ध होता है, तब पूरा राष्ट्र सशक्त और आत्मनिर्भर बनता है।",
+    members: [],
+  },
+  {
+    number: "13",
+    slug: "csr-industry-partnership",
+    icon: "Award",
+    titleEn: "CSR, Industry & Institutional Partnership Wing",
+    titleHi: "सीएसआर, उद्योग एवं संस्थागत सहभागिता प्रकोष्ठ",
+    taglineEn: "Channeling corporate responsibility and institutional strength into measurable social impact.",
+    taglineHi: "कॉर्पोरेट सामाजिक उत्तरदायित्व (CSR) और संस्थागत शक्ति को सार्थक जनसेवा से जोड़ना।",
+    introEn:
+      "Meaningful social transformation accelerates when business leaders, industrialists, and institutions partner with transparent grassroots service. This wing structures CSR collaborations in education, healthcare, women empowerment, and rural upliftment.",
+    introHi:
+      "जब उद्योगपति, व्यापारिक नेतृत्व और संस्थान पारदर्शी जनसेवा से जुड़ते हैं, तो सामाजिक परिवर्तन की गति कई गुना बढ़ जाती है। यह प्रकोष्ठ शिक्षा, स्वास्थ्य, महिला सशक्तिकरण और ग्राम उत्थान में CSR सहभागिता का समन्वय करता है।",
+    objectiveEn:
+      "To build transparent, accountable, and high-impact CSR and institutional partnerships for public welfare.",
+    objectiveHi:
+      "जनकल्याण के लिए पारदर्शी, उत्तरदायी और प्रभावी CSR एवं संस्थागत साझेदारियाँ विकसित करना।",
+    activitiesEn: [
+      { title: "CSR Project Design", detail: "Structuring measurable community programs in education, health, and environment." },
+      { title: "Institutional Alliances", detail: "Partnering with universities, hospitals, and corporate foundations." },
+      { title: "Impact & Transparency Reports", detail: "Providing clear project documentation, utilization updates, and impact summaries." },
+      { title: "Adopt-a-Cause Drives", detail: "Enabling organizations to sponsor medical camps, school kits, or tree plantations." },
+    ],
+    activitiesHi: [
+      { title: "CSR परियोजना निर्माण", detail: "शिक्षा, स्वास्थ्य और पर्यावरण के क्षेत्र में परिणामोन्मुख सामाजिक परियोजनाएँ।" },
+      { title: "संस्थागत गठबंधन", detail: "विश्वविद्यालयों, अस्पतालों और कॉर्पोरेट फाउंडेशनों के साथ सहभागिता।" },
+      { title: "प्रभाव एवं पारदर्शिता रिपोर्ट", detail: "स्पष्ट दस्तावेजीकरण, उपयोग विवरण और प्रभाव आकलन प्रदान करना।" },
+      { title: "सेवा अभियान प्रायोजन", detail: "चिकित्सा शिविर, शिक्षा किट और वृक्षारोपण अभियानों में संस्थागत सहयोग।" },
+    ],
+    pledgeEn:
+      "Prosperity achieves its highest purpose when shared responsibly for the upliftment of society.",
+    pledgeHi:
+      "संपन्नता की सार्थकता तभी है जब वह समाज के उत्थान और मानव कल्याण में सहभागी बने।",
+    members: [],
+  },
+  {
+    number: "14",
+    slug: "media-communication",
+    icon: "HandHeart",
+    titleEn: "Media, Literature & Public Communication Wing",
+    titleHi: "मीडिया, साहित्य एवं जनसंचार प्रकोष्ठ",
+    taglineEn: "Spreading positive, value-driven stories, spiritual literature, and public awareness.",
+    taglineHi: "सकारात्मक पत्रकारिता, आध्यात्मिक साहित्य और जन-जागरूकता संदेशों का प्रसार।",
+    introEn:
+      "Constructive communication shapes public consciousness. This wing oversees Trust publications, spiritual literature, digital outreach, press coordination, and positive storytelling that highlights real service and human values.",
+    introHi:
+      "सकारात्मक संवाद समाज की चेतना को दिशा देता है। यह प्रकोष्ठ ट्रस्ट के प्रकाशनों, आध्यात्मिक साहित्य, डिजिटल जनसंचार, प्रेस समन्वय और सेवा कार्यों की प्रेरणादायी कहानियों के प्रसार का कार्य करता है।",
+    objectiveEn:
+      "To communicate the Trust's spiritual and humanitarian initiatives with dignity, clarity, and global reach.",
+    objectiveHi:
+      "ट्रस्ट के आध्यात्मिक एवं मानवीय अभियानों को गरिमा, स्पष्टता और वैश्विक पहुँच के साथ जन-जन तक पहुँचाना।",
+    activitiesEn: [
+      { title: "Trust Publications & Books", detail: "Publishing and distributing Gita-inspired books, booklets, and value literature." },
+      { title: "Digital & Social Outreach", detail: "Sharing official messages, festival greetings, and service highlights." },
+      { title: "Media & Press Coordination", detail: "Engaging responsible journalists and media platforms for public-interest awareness." },
+      { title: "Audio-Visual Storytelling", detail: "Documenting real-world community impact through short films and talks." },
+    ],
+    activitiesHi: [
+      { title: "प्रकाशन एवं साहित्य", detail: "गीता और सनातन मूल्यों पर आधारित पुस्तकों एवं साहित्य का प्रकाशन और वितरण।" },
+      { title: "डिजिटल जनसंचार", detail: "आधिकारिक संदेश, पर्व शुभकामनाएँ और सेवा कार्यों की झलकियाँ साझा करना।" },
+      { title: "मीडिया समन्वय", detail: "जनहित जागरूकता के लिए जिम्मेदार पत्रकारों और मीडिया मंचों से संवाद।" },
+      { title: "दृश्य-श्रव्य प्रलेखन", detail: "लघु वीडियो और संवादों के माध्यम से सेवा प्रभाव का प्रलेखन।" },
+    ],
+    pledgeEn:
+      "Words carry power; we commit our communication to truth, inspiration, and social harmony.",
+    pledgeHi:
+      "शब्दों में समाज को बदलने की शक्ति है; हमारा संवाद सदैव सत्य, प्रेरणा और सद्भाव को समर्पित रहेगा।",
+    members: [],
+  },
+  {
+    number: "15",
+    slug: "global-outreach",
+    icon: "ShieldCheck",
+    titleEn: "Global Outreach & International Chapters Wing",
+    titleHi: "वैश्विक प्रसार एवं अंतर्राष्ट्रीय समन्वय प्रकोष्ठ",
+    taglineEn: "Uniting the global Indian diaspora and well-wishers in universal human service.",
+    taglineHi: "विश्व भर में प्रवासी भारतीयों और मानवता के शुभचिंतकों को सेवा व भक्ति से जोड़ना।",
+    introEn:
+      "Vasudhaiva Kutumbakam—the world is one family. Inspired by Pujniya Sadhvi Ji's vision of taking the Trust's message beyond borders, this wing connects international well-wishers, cultural ambassadors, and global volunteers.",
+    introHi:
+      "‘वसुधैव कुटुम्बकम्’ की भावना से प्रेरित यह प्रकोष्ठ पूजनीय साध्वी जी के वैश्विक संकल्प के अनुरूप विश्व के विभिन्न देशों में प्रवासी भारतीयों, सांस्कृतिक दूतों और सेवा-भावी सहयोगियों को जोड़ता है।",
+    objectiveEn:
+      "To build international chapters, cultural dialogues, and cross-border humanitarian collaboration.",
+    objectiveHi:
+      "अंतर्राष्ट्रीय इकाइयों, सांस्कृतिक संवाद और वैश्विक मानवीय सहयोग का विस्तार करना।",
+    activitiesEn: [
+      { title: "International Chapters", detail: "Connecting overseas devotees, professionals, and coordinators with Trust initiatives." },
+      { title: "Global Gita & Yoga Dialogues", detail: "Hosting online and international spiritual, yoga, and wellness sessions." },
+      { title: "Diaspora Volunteering", detail: "Enabling global Indians to contribute expertise and resources to Indian grassroots cells." },
+      { title: "Universal Harmony", detail: "Representing Sanatan values of peace, compassion, and service on global platforms." },
+    ],
+    activitiesHi: [
+      { title: "अंतर्राष्ट्रीय समन्वय", detail: "विदेशों में निवासरत श्रद्धालुओं, पेशेवरों और समन्वयकों को ट्रस्ट से जोड़ना।" },
+      { title: "वैश्विक गीता एवं योग संवाद", detail: "ऑनलाइन व अंतर्राष्ट्रीय स्तर पर आध्यात्मिक एवं योग सत्रों का आयोजन।" },
+      { title: "प्रवासी सेवा सहभागिता", detail: "विदेश स्थित भारतीयों को भारत के सेवा प्रकोष्ठों में योगदान के अवसर देना।" },
+      { title: "विश्व बंधुत्व", detail: "वैश्विक मंचों पर शांति, करुणा और सेवा के सनातन मूल्यों का प्रतिनिधित्व।" },
+    ],
+    pledgeEn:
+      "From every heart to every nation—one mantra, one consciousness, one humanity.",
+    pledgeHi:
+      "प्रत्येक हृदय से प्रत्येक राष्ट्र तक—एक मंत्र, एक चेतना, एक मानवता।",
+    members: [],
   },
 ];
 
