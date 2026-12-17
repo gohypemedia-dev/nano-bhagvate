@@ -866,6 +866,66 @@ export const SERVICE_CELLS: ServiceCell[] = [
       "प्रत्येक हृदय से प्रत्येक राष्ट्र तक—एक मंत्र, एक चेतना, एक मानवता।",
     members: [],
   },
+  {
+    number: "16",
+    slug: "public-representatives",
+    icon: "Award",
+    titleEn: "Public Representatives & Governance Wing",
+    titleHi: "जनप्रतिनिधि एवं सुशासन प्रकोष्ठ",
+    taglineEn: "Aligning public leadership, policy vision, and civic service with the welfare of every citizen.",
+    taglineHi: "जनकल्याण, सुशासन और राष्ट्र निर्माण के लिए जनप्रतिनिधियों एवं नीति-निर्माताओं का समन्वय।",
+    introEn:
+      "Public representatives and constitutional leaders shape national progress and grassroots welfare. Inspired by our vision of keeping the last citizen at the center of governance, this wing connects public policy dialogue with community upliftment.",
+    introHi:
+      "जनप्रतिनिधि एवं संवैधानिक नेतृत्व राष्ट्र की प्रगति और अंतिम व्यक्ति तक जनकल्याण पहुँचाने की मुख्य धुरी हैं। सुशासन, पारदर्शिता और राष्ट्रहित की भावना के साथ यह प्रकोष्ठ समाज और नीति-निर्माण के बीच सेतु का कार्य करता है।",
+    objectiveEn:
+      "To encourage citizen-centric governance, civic responsibility, and collaborative public welfare initiatives.",
+    objectiveHi:
+      "जन-केंद्रित सुशासन, नागरिक उत्तरदायित्व और सहयोगात्मक जनकल्याण अभियानों को प्रोत्साहित करना।",
+    activitiesEn: [
+      { title: "Public Welfare Dialogue", detail: "Connecting grassroots social needs with constructive civic and policy initiatives." },
+      { title: "Antyodaya Outreach", detail: "Ensuring welfare awareness reaches farmers, youth, women, and underserved families." },
+      { title: "Civic & Nation-Building Forums", detail: "Hosting value-driven dialogues on ethics, governance, and social harmony." },
+      { title: "Community Development Drives", detail: "Supporting local sanitation, education, health, and public infrastructure awareness." },
+    ],
+    activitiesHi: [
+      { title: "जनकल्याण संवाद", detail: "जमीनी सामाजिक आवश्यकताओं को रचनात्मक नीति और नागरिक पहल से जोड़ना।" },
+      { title: "अंत्योदय संपर्क", detail: "किसान, युवा, महिला और जरूरतमंद परिवारों तक जनकल्याण योजनाओं की जागरूकता पहुँचाना।" },
+      { title: "सुशासन एवं राष्ट्र-निर्माण मंच", detail: "नैतिकता, सुशासन और सामाजिक सद्भाव पर मूल्यपरक संगोष्ठियाँ।" },
+      { title: "सामुदायिक विकास अभियान", detail: "स्वच्छता, शिक्षा, स्वास्थ्य और जन-सुविधा जागरूकता कार्यक्रम।" },
+    ],
+    pledgeEn:
+      "May governance always remain a sacred medium of public service, compassion, and nation-building.",
+    pledgeHi:
+      "सत्ता और नेतृत्व सदैव जनसेवा, करुणा और राष्ट्र निर्माण का पवित्र माध्यम बने रहें।",
+    members: [
+      {
+        name: "SHRI NARENDRA MODI",
+        image: "/images/members/pm-narendra-modi.jpg",
+        subtitle: "HON'BLE PRIME MINISTER OF INDIA",
+      },
+      {
+        name: "SHRI AMIT SHAH",
+        image: "/images/members/amit-shah.jpg",
+        subtitle: "HON'BLE UNION MINISTER OF HOME AFFAIRS & COOPERATION",
+      },
+      {
+        name: "SHRI RAJNATH SINGH",
+        image: "/images/members/rajnath-singh.jpg",
+        subtitle: "HON'BLE UNION MINISTER OF DEFENCE",
+      },
+      {
+        name: "SHRI YOGI ADITYANATH",
+        image: "/images/members/yogi-adityanath.jpg",
+        subtitle: "HON'BLE CHIEF MINISTER OF UTTAR PRADESH",
+      },
+      {
+        name: "SHRI NAYAB SINGH SAINI",
+        image: "/images/members/nayab-singh-saini.jpg",
+        subtitle: "HON'BLE CHIEF MINISTER OF HARYANA",
+      },
+    ],
+  },
 ];
 
 export const TRANSPARENCY_CHARTER = {

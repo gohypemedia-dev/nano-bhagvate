@@ -87,17 +87,16 @@ export default function ServiceCellDetailPage() {
                   <span className="w-1.5 h-7 rounded-full bg-[#E86F1D]" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E86F1D]">
-                      {hi ? "ट्रस्ट संयोजक मंडल" : "TRUST CONVENORS"}
+                      {hi ? "नेतृत्व एवं मार्गदर्शन" : "LEADERSHIP & ADVISORY"}
                     </p>
                     <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#2B201A]">
-                      {hi ? "प्रकोष्ठ के प्रमुख संयोजक" : "Wing Convenors & Advisors"}
+                      {hi ? "प्रकोष्ठ के प्रमुख व्यक्तित्व" : "Wing Advisors & Profiles"}
                     </h2>
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#14532D]/10 text-[#14532D] text-xs font-bold uppercase tracking-wider">
                   <Users className="w-3.5 h-3.5" />
-                  {cell.members.length}{" "}
-                  {hi ? "संयोजक" : cell.members.length === 1 ? "Convenor" : "Convenors"}
+                  {cell.members.length}
                 </span>
               </div>
 
@@ -116,10 +115,7 @@ export default function ServiceCellDetailPage() {
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
                       />
                     </div>
-                    <div className="pt-2.5 pb-1 w-full flex flex-col items-center justify-center min-h-[66px]">
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#FBF2E7] border border-[#E7D8C8] text-[9px] font-extrabold uppercase tracking-wider text-[#E86F1D] mb-1">
-                        {hi ? "ट्रस्ट संयोजक" : "Trust Convenor"}
-                      </span>
+                    <div className="pt-2.5 pb-1 w-full flex flex-col items-center justify-center min-h-[54px]">
                       <h3 className="font-sans font-bold text-[11px] sm:text-xs text-[#1E1612] uppercase tracking-wide leading-tight line-clamp-1 group-hover:text-[#E86F1D] transition-colors">
                         {member.name}
                       </h3>

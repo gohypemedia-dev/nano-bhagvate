@@ -40,8 +40,8 @@ export default function ServiceCellsPage() {
           <ParagraphReveal>
             <p className="text-sm sm:text-base md:text-lg text-[#2B201A]/85 max-w-3xl mx-auto leading-relaxed">
               {hi
-                ? "हमारा विश्वास है कि धर्म केवल पूजा-पाठ तक सीमित नहीं है, बल्कि समाज के हर जरूरतमंद व्यक्ति के साथ सम्मान, सहयोग, सुरक्षा, न्याय और मानवीय संवेदना के साथ खड़े होने में प्रकट होता है। इसी संकल्प के साथ ट्रस्ट के 15 राष्ट्रीय सेवा प्रकोष्ठ समर्पित हैं।"
-                : "We believe true Dharma extends beyond rituals—standing with every person who needs dignity, support, safety, justice, and compassion. Through 15 structured National Service Wings, the Trust works across spiritual, social, and humanitarian pillars."}
+                ? "हमारा विश्वास है कि धर्म केवल पूजा-पाठ तक सीमित नहीं है, बल्कि समाज के हर जरूरतमंद व्यक्ति के साथ सम्मान, सहयोग, सुरक्षा, न्याय और मानवीय संवेदना के साथ खड़े होने में प्रकट होता है। इसी संकल्प के साथ ट्रस्ट के 16 राष्ट्रीय सेवा प्रकोष्ठ समर्पित हैं।"
+                : "We believe true Dharma extends beyond rituals—standing with every person who needs dignity, support, safety, justice, and compassion. Through 16 structured National Service Wings, the Trust works across spiritual, social, and humanitarian pillars."}
             </p>
           </ParagraphReveal>
 
@@ -86,7 +86,7 @@ export default function ServiceCellsPage() {
         <div className="page-container max-w-6xl space-y-10">
           <div className="text-center">
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#2B201A]">
-              {hi ? "सभी राष्ट्रीय सेवा प्रकोष्ठ" : "Explore All 15 Service Wings"}
+              {hi ? "सभी राष्ट्रीय सेवा प्रकोष्ठ" : "Explore All 16 Service Wings"}
             </h2>
           </div>
 
@@ -120,7 +120,7 @@ export default function ServiceCellsPage() {
                               ))}
                             </div>
                             <span className="text-[11px] font-semibold text-[#14532D]">
-                              {cell.members.length} {hi ? "संयोजक" : cell.members.length === 1 ? "Convenor" : "Convenors"}
+                              {cell.members.length} {hi ? "प्रमुख व्यक्तित्व" : cell.members.length === 1 ? "Profile" : "Profiles"}
                             </span>
                           </div>
                         )}

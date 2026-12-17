@@ -237,7 +237,7 @@ export default function Header() {
         {
           href: "/service-cells",
           label: lang === "hi" ? "राष्ट्रीय सेवा प्रकोष्ठ" : "National Service Cells",
-          sub: lang === "hi" ? "01 से 15 राष्ट्रीय प्रकोष्ठ" : "15 National Wings (01–15)",
+          sub: lang === "hi" ? "01 से 16 राष्ट्रीय प्रकोष्ठ" : "16 National Wings (01–16)",
         },
         {
           href: "/csr",
