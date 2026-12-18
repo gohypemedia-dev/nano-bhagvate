@@ -74,7 +74,7 @@ function GalleryCard({ item, title, onOpen, lang }: GalleryCardProps) {
           <video
             ref={videoRef}
             src={item.src}
-            poster={item.thumbnail}
+            poster={item.thumbnail || undefined}
             muted
             loop
             playsInline

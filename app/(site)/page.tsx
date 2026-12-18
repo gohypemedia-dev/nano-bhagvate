@@ -172,7 +172,7 @@ export default function HomePage() {
         <div className="hidden sm:block relative w-full">
           {/* Full Original Hero Photo with Next.js high-priority preload & optimization */}
           <Image
-            src="/images/new-home-page-banner.webp"
+            src="/images/home-hero-office.jpg"
             alt="Namo Bhagwate Vasudevaya Trust - Pujya Sadhvi Vijeshanand Saraswati Ji"
             className="w-full h-auto block select-none"
             priority
@@ -209,7 +209,7 @@ export default function HomePage() {
         <div className="sm:hidden relative z-10 w-full">
           {/* Full Original Mobile Photo with Next.js high-priority preload & optimization */}
           <Image
-            src="/images/new-home-page-banner.webp"
+            src="/images/home-hero-office.jpg"
             alt="Namo Bhagwate Vasudevaya Trust - Pujya Sadhvi Vijeshanand Saraswati Ji"
             className="w-full h-auto block select-none"
             priority
