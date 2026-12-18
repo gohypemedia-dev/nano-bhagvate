@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "Guided by the timeless wisdom of the Bhagavad Gita, Namo Bhagwate Vasudevaya Trust works to uplift lives through spiritual education, community service, women and youth empowerment, farmer welfare, and compassionate action.",
   keywords: [
     "Namo Bhagwate Vasudevaya Trust",
-    "Pujya Sadhvi Vijeshanand Saraswati Ji",
+    "Pujaniya Sadhvi Vijeshanand Saraswati Ji",
     "Bhagavad Gita",
     "Seva",
     "Sugarcane Farming Guide",

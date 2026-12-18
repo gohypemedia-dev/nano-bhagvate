@@ -173,7 +173,7 @@ export default function HomePage() {
           {/* Full Original Hero Photo with Next.js high-priority preload & optimization */}
           <Image
             src="/images/home-hero-office.jpg"
-            alt="Namo Bhagwate Vasudevaya Trust - Pujya Sadhvi Vijeshanand Saraswati Ji"
+            alt="Namo Bhagwate Vasudevaya Trust - Pujaniya Sadhvi Vijeshanand Saraswati Ji"
             className="w-full h-auto block select-none"
             priority
             sizes="100vw"
@@ -210,7 +210,7 @@ export default function HomePage() {
           {/* Full Original Mobile Photo with Next.js high-priority preload & optimization */}
           <Image
             src="/images/home-hero-office.jpg"
-            alt="Namo Bhagwate Vasudevaya Trust - Pujya Sadhvi Vijeshanand Saraswati Ji"
+            alt="Namo Bhagwate Vasudevaya Trust - Pujaniya Sadhvi Vijeshanand Saraswati Ji"
             className="w-full h-auto block select-none"
             priority
             sizes="100vw"

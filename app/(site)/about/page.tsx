@@ -206,11 +206,11 @@ export default function AboutPage() {
               <p>
                 {lang === "hi" ? (
                   <>
-                    <strong>नमो भगवते वासुदेवाय ट्रस्ट</strong> की स्थापना वर्ष २०१९ में <strong>पूज्य साध्वी विजेषानंद सरस्वती जी</strong> द्वारा एक पावन और सुदृढ़ विश्वास के साथ की गई थी: <em>प्राचीन ज्ञान और आधुनिक प्रगति परस्पर विरोधी नहीं, बल्कि एक सशक्त समाज के निर्माण में एक-दूसरे के पूरक हैं।</em>
+                    <strong>नमो भगवते वासुदेवाय ट्रस्ट</strong> की स्थापना वर्ष २०१९ में <strong>पूजनीय साध्वी विजेशानंद सरस्वती जी</strong> द्वारा एक पावन और सुदृढ़ विश्वास के साथ की गई थी: <em>प्राचीन ज्ञान और आधुनिक प्रगति परस्पर विरोधी नहीं, बल्कि एक सशक्त समाज के निर्माण में एक-दूसरे के पूरक हैं।</em>
                   </>
                 ) : (
                   <>
-                    <strong>Namo Bhagwate Vasudevaya Foundation</strong> was founded in 2019 by <strong>Pujya Sadhvi Vijeshanand Saraswati Ji</strong> with a simple but powerful belief: <em>ancient wisdom and modern progress are not opposing forces, but partners in building stronger communities.</em>
+                    <strong>Namo Bhagwate Vasudevaya Foundation</strong> was founded in 2019 by <strong>Pujaniya Sadhvi Vijeshanand Saraswati Ji</strong> with a simple but powerful belief: <em>ancient wisdom and modern progress are not opposing forces, but partners in building stronger communities.</em>
                   </>
                 )}
               </p>

@@ -30,9 +30,9 @@ const testimonialsData: Testimonial[] = [
     roleHi: "कथा श्रोता एवं सेवा सहयोगी",
     rating: 5,
     quote:
-      "Attending Pujya Sadhvi Ji's Shrimad Bhagwat Katha brought profound peace to our family during a very difficult year. Her discourse on selfless duty in the Gita gave us clarity and strength.",
+      "Attending Pujaniya Sadhvi Ji's Shrimad Bhagwat Katha brought profound peace to our family during a very difficult year. Her discourse on selfless duty in the Gita gave us clarity and strength.",
     quoteHi:
-      "पूज्य साध्वी जी की श्रीमद्भागवत कथा में भाग लेने से हमारे परिवार को कठिन समय में अलौकिक शांति मिली। गीता के निष्काम कर्म पर उनके मार्गदर्शन ने हमें संबल और आत्मिक बल प्रदान किया।",
+      "पूजनीय साध्वी जी की श्रीमद्भागवत कथा में भाग लेने से हमारे परिवार को कठिन समय में अलौकिक शांति मिली। गीता के निष्काम कर्म पर उनके मार्गदर्शन ने हमें संबल और आत्मिक बल प्रदान किया।",
   },
   {
     name: "Maharaj Singh Rawat",
