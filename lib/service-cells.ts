@@ -11,7 +11,7 @@ export type ServiceCellIcon =
 
 export interface ServiceCellMember {
   name: string;
-  image: string;
+  image?: string;
   subtitle: string;
 }
 
@@ -31,6 +31,8 @@ export interface ServiceCell {
   activitiesHi: { title: string; detail: string }[];
   pledgeEn: string;
   pledgeHi: string;
+  disclaimerEn?: string;
+  disclaimerHi?: string;
   members: ServiceCellMember[];
 }
 
@@ -671,12 +673,14 @@ export const SERVICE_CELLS: ServiceCell[] = [
       { title: "Gita Study Circles", detail: "Organizing weekly Bhagavad Gita reading, reflection, and youth discussion sessions." },
       { title: "Sanskar Workshops", detail: "Conducting value-education and character-building sessions for children and families." },
       { title: "Mantra & Bhakti Satsang", detail: "Promoting collective chanting of Om Namo Bhagwate Vasudevaya and devotional gatherings." },
+      { title: "Campus Kirtan, Bhajan & Gita Paath", detail: "Organizing bhajan-kirtan, sankirtan, and Shrimad Bhagavad Gita recitation programs in colleges and universities." },
       { title: "Cultural Preservation", detail: "Celebrating traditional festivals and Indian heritage with dignity and social harmony." },
     ],
     activitiesHi: [
       { title: "गीता स्वाध्याय मंडल", detail: "श्रीमद्भगवद्गीता के साप्ताहिक पाठ, चिंतन और युवा संवाद सत्रों का आयोजन।" },
       { title: "संस्कार कार्यशालाएँ", detail: "बच्चों और परिवारों के लिए नैतिक शिक्षा और चरित्र निर्माण कार्यशालाएँ।" },
       { title: "मंत्र एवं भक्ति सत्संग", detail: "ॐ नमो भगवते वासुदेवाय महामंत्र के सामूहिक जप और भक्ति कार्यक्रमों का प्रोत्साहन।" },
+      { title: "कॉलेज एवं विश्वविद्यालय में कीर्तन, भजन व गीता पाठ", detail: "महाविद्यालयों और विश्वविद्यालयों में भजन-कीर्तन, संकीर्तन एवं श्रीमद्भगवद्गीता पाठ का आयोजन।" },
       { title: "सांस्कृतिक संरक्षण", detail: "भारतीय पर्वों, परंपराओं और सामाजिक सद्भाव का सम्मानपूर्वक संवर्धन।" },
     ],
     pledgeEn:
@@ -716,12 +720,14 @@ export const SERVICE_CELLS: ServiceCell[] = [
       { title: "Academic Mentorship", detail: "Connecting students with senior professors, educators, and career mentors." },
       { title: "Scholarships & Study Kits", detail: "Supporting deserving and economically modest students with books, fees, and learning tools." },
       { title: "Seminars & Conferences", detail: "Hosting value-based education dialogues in schools, colleges, and universities." },
+      { title: "University Kirtan, Bhajan & Gita Paath", detail: "Inviting colleges and universities to host spiritual bhajan-kirtan, sankirtan, and Bhagavad Gita Paath." },
       { title: "Teacher Recognition", detail: "Honouring dedicated teachers and principals shaping future generations." },
     ],
     activitiesHi: [
       { title: "शैक्षणिक मार्गदर्शन", detail: "विद्यार्थियों को वरिष्ठ प्राध्यापकों, शिक्षकों और करियर मार्गदर्शकों से जोड़ना।" },
       { title: "छात्रवृत्ति एवं अध्ययन सामग्री", detail: "मेधावी और जरूरतमंद छात्रों को पुस्तकों, फीस और अध्ययन सामग्री में सहायता।" },
       { title: "सेमिनार एवं संवाद", detail: "विद्यालयों, महाविद्यालयों और विश्वविद्यालयों में मूल्यपरक शिक्षा पर संगोष्ठियाँ।" },
+      { title: "कॉलेज/विश्वविद्यालय में कीर्तन एवं गीता पाठ", detail: "शैक्षणिक परिसरों में भजन, कीर्तन और श्रीमद्भगवद्गीता पाठ हेतु ट्रस्ट से सीधा संपर्क।" },
       { title: "शिक्षक सम्मान", detail: "पीढ़ियों का निर्माण करने वाले समर्पित शिक्षकों एवं प्रधानाचार्यों का सम्मान।" },
     ],
     pledgeEn:
@@ -923,6 +929,228 @@ export const SERVICE_CELLS: ServiceCell[] = [
         name: "SHRI NAYAB SINGH SAINI",
         image: "/images/members/nayab-singh-saini.jpg",
         subtitle: "HON'BLE CHIEF MINISTER OF HARYANA",
+      },
+    ],
+  },
+  {
+    number: "17",
+    slug: "national-social-service",
+    icon: "HandHeart",
+    titleEn: "National Social Service & Humanitarian Leadership Wing",
+    titleHi: "राष्ट्रीय समाजसेवी एवं मानव सेवा प्रकोष्ठ",
+    taglineEn: "Celebrating India's changemakers and uniting social workers across every state for human dignity.",
+    taglineHi: "भारत के प्रतिष्ठित समाजसेवियों की प्रेरणा से शिक्षा, स्वास्थ्य, पर्यावरण और मानव सेवा का राष्ट्रीय नेटवर्क।",
+    introEn:
+      "This wing honors the spirit of India's renowned humanitarians, social reformers, and grassroots changemakers across child welfare, education, women empowerment, healthcare, rural upliftment, environment, and human dignity—while inviting dedicated citizens across states to join our national seva network.",
+    introHi:
+      "यह प्रकोष्ठ शिक्षा, महिला सशक्तिकरण, बाल संरक्षण, स्वास्थ्य, ग्रामीण विकास, जल-पर्यावरण संरक्षण, स्वच्छता और मानवाधिकार के क्षेत्र में उल्लेखनीय योगदान देने वाले भारत के प्रतिष्ठित समाजसेवियों से प्रेरणा लेता है और देश के विभिन्न राज्यों के समर्पित समाजसेवियों को एक राष्ट्रीय मंच से जोड़ता है।",
+    objectiveEn:
+      "To build a nationwide social service network inspired by exemplary humanitarian leadership across India.",
+    objectiveHi:
+      "भारत के विभिन्न राज्यों के वास्तविक समाजसेवियों, शिक्षाविदों, चिकित्सकों, किसानों और पर्यावरण कार्यकर्ताओं को राष्ट्रीय मानव सेवा नेटवर्क से जोड़ना।",
+    activitiesEn: [
+      { title: "Child & Education Seva", detail: "Child rights, protection, and education support for underprivileged children." },
+      { title: "Women Welfare", detail: "Women safety, dignity, education, and self-reliance initiatives." },
+      { title: "Healthcare Service", detail: "Rural medical outreach, health camps, and hospital coordination." },
+      { title: "Rural Development", detail: "Uplifting farmers, villages, and grassroots self-help initiatives." },
+      { title: "Environmental Conservation", detail: "Water conservation, river rejuvenation, tree plantation, and nature care." },
+      { title: "Human Rights & Dignity", detail: "Social equality, sanitation workers' dignity, and humanitarian advocacy." },
+      { title: "Disaster & Relief Seva", detail: "Clothing, ration, and emergency relief for distressed families." },
+      { title: "Social Entrepreneurship", detail: "Clean energy, livelihoods, and self-employment models for rural communities." },
+    ],
+    activitiesHi: [
+      { title: "बाल एवं शिक्षा सेवा", detail: "बाल अधिकार, बाल संरक्षण और वंचित बच्चों की शिक्षा।" },
+      { title: "महिला कल्याण", detail: "महिला सुरक्षा, सम्मान और आत्मनिर्भरता।" },
+      { title: "स्वास्थ्य सेवा", detail: "ग्रामीण चिकित्सा शिविर एवं स्वास्थ्य सहायता।" },
+      { title: "ग्रामीण विकास", detail: "किसानों और गाँवों का समग्र उत्थान।" },
+      { title: "पर्यावरण संरक्षण", detail: "जल संरक्षण, नदी पुनर्जीवन, वन एवं प्रकृति सेवा।" },
+      { title: "मानवाधिकार एवं गरिमा", detail: "सामाजिक समानता और मानवीय गरिमा का संरक्षण।" },
+      { title: "आपदा एवं राहत सेवा", detail: "संकट के समय जरूरतमंदों को त्वरित सहायता।" },
+      { title: "सामाजिक उद्यमिता", detail: "स्वच्छ ऊर्जा, रोजगार एवं स्वरोजगार।" },
+    ],
+    pledgeEn:
+      "Inspired by selfless humanitarians across India, we pledge to make compassionate service a living movement in every district.",
+    pledgeHi:
+      "भारत के महान समाजसेवियों के सेवा भाव से प्रेरित होकर हम प्रत्येक क्षेत्र में मानवता और करुणा के इस अभियान को आगे बढ़ाने का संकल्प लेते हैं।",
+    disclaimerEn:
+      "Inspirational Public Profiles: The distinguished social workers featured below are showcased purely as inspirational changemakers. They are not presented as members, patrons, advisors, or official office-bearers of Namo Bhagwate Vasudevaya Trust.",
+    disclaimerHi:
+      "प्रेरणादायी परिचय (सूचनात्मक): नीचे प्रदर्शित प्रतिष्ठित समाजसेवी व्यक्तित्व केवल जन-प्रेरणा के लिए प्रस्तुत किए गए हैं; इन्हें बिना औपचारिक सहमति के ट्रस्ट का आधिकारिक सदस्य, संरक्षक या पदाधिकारी नहीं माना जाए।",
+    members: [
+      {
+        name: "KAILASH SATYARTHI",
+        image: "/images/members/kailash-satyarthi.jpg",
+        subtitle: "NOBEL PEACE LAUREATE • FOUNDER, BACHPAN BACHAO ANDOLAN (CHILD RIGHTS)",
+      },
+      {
+        name: "SUDHA MURTY",
+        image: "/images/members/sudha-murty.jpg",
+        subtitle: "PADMA BHUSHAN • PHILANTHROPIST & AUTHOR (EDUCATION & WOMEN WELFARE)",
+      },
+      {
+        name: "ANSHU GUPTA",
+        image: "/images/members/anshu-gupta.jpg",
+        subtitle: "RAMON MAGSAYSAY AWARDEE • FOUNDER, GOONJ (RURAL & DISASTER RELIEF)",
+      },
+      {
+        name: "DR. BEZWADA WILSON",
+        image: "/images/members/bezwada-wilson.jpg",
+        subtitle: "RAMON MAGSAYSAY AWARDEE • FOUNDER, SAFAI KARMACHARI ANDOLAN",
+      },
+      {
+        name: "DR. S. G. SUSHEELAMMA",
+        image: "/images/members/sw-susheelamma.jpg",
+        subtitle: "PADMA SHRI 2026 • FOUNDER PRESIDENT, SUMANGALI SEVA ASHRAM",
+      },
+      {
+        name: "DR. RAJENDRA SINGH",
+        image: "/images/members/rajendra-singh.jpg",
+        subtitle: "WATERMAN OF INDIA • RAMON MAGSAYSAY & STOCKHOLM WATER PRIZE",
+      },
+      {
+        name: "DR. PRAKASH AMTE",
+        image: "/images/members/prakash-amte.jpg",
+        subtitle: "PADMA SHRI & RAMON MAGSAYSAY • LOK BIRADARI PRAKALP (TRIBAL SEVA)",
+      },
+      {
+        name: "DR. HARISH HANDE",
+        image: "/images/members/harish-hande.jpg",
+        subtitle: "RAMON MAGSAYSAY AWARDEE • FOUNDER, SELCO (CLEAN ENERGY & LIVELIHOODS)",
+      },
+      {
+        name: "VANDANA SHIVA",
+        image: "/images/members/sw-vandana-shiva.jpg",
+        subtitle: "RIGHT LIVELIHOOD AWARDEE • FOUNDER, NAVDANYA (BIODIVERSITY & ORGANIC FARMING)",
+      },
+      {
+        name: "MEDHA PATKAR",
+        image: "/images/members/sw-medha-patkar.jpg",
+        subtitle: "GOLDMAN ENVIRONMENTAL PRIZE • NARMADA BACHAO ANDOLAN",
+      },
+      {
+        name: "ELA BHATT",
+        image: "/images/members/sw-ela-bhatt.jpg",
+        subtitle: "RIGHT LIVELIHOOD AWARDEE • FOUNDER, SEWA (WOMEN'S LIVELIHOODS)",
+      },
+      {
+        name: "RADHA BHATT",
+        image: "/images/members/sw-radha-bhatt.jpg",
+        subtitle: "PADMA SHRI 2025 • LAKSHMI ASHRAM, KAUSANI (WOMEN & RURAL UPLIFTMENT)",
+      },
+      {
+        name: "BHAGAT PURAN SINGH",
+        image: "/images/members/sw-bhagat-puran-singh.jpg",
+        subtitle: "FOUNDER, PINGALWARA AMRITSAR (SELFLESS HUMANITARIAN SERVICE)",
+      },
+      {
+        name: "DR. INDERJIT KAUR",
+        image: "/images/members/sw-inderjit-kaur.jpg",
+        subtitle: "PADMA BHUSHAN 2008 • PATRON-PRESIDENT, ALL INDIA PINGALWARA SOCIETY",
+      },
+      {
+        name: "SNEHA MISHRA",
+        image: "/images/members/sw-sneha-mishra.jpg",
+        subtitle: "AAINA, ODISHA (WOMEN, CHILDREN & DISABILITY RIGHTS)",
+      },
+      {
+        name: "SHAHEEN MISTRI",
+        image: "/images/members/sw-shaheen-mistri.jpg",
+        subtitle: "FOUNDER, TEACH FOR INDIA & AKANKSHA FOUNDATION (EDUCATION)",
+      },
+      {
+        name: "AFROZ SHAH",
+        image: "/images/members/sw-afroz-shah.jpg",
+        subtitle: "UN CHAMPIONS OF THE EARTH • VERSOVA BEACH CLEANUP MOVEMENT",
+      },
+      {
+        name: "ARUNACHALAM MURUGANANTHAM",
+        image: "/images/members/sw-arunachalam-muruganantham.jpg",
+        subtitle: "PADMA SHRI • JAYAASHREE INDUSTRIES (WOMEN HEALTH & HYGIENE)",
+      },
+      {
+        name: "GURVINDER SINGH",
+        image: "/images/members/sw-gurvinder-singh.jpg",
+        subtitle: "PADMA SHRI 2024 • BAL GOPAL DHAM, SIRSA (HUMANITARIAN CARE)",
+      },
+      {
+        name: "DR. BHIM SINGH BHAVESH",
+        image: "/images/members/sw-bhim-singh-bhavesh.jpg",
+        subtitle: "PADMA SHRI 2025 • NAI AASHA, BIHAR (COMMUNITY UPLIFTMENT)",
+      },
+      {
+        name: "CHAMI MURMU",
+        image: "/images/members/sw-chami-murmu.jpg",
+        subtitle: "PADMA SHRI 2024 • JHARKHAND (FOREST CONSERVATION & WOMEN EMPOWERMENT)",
+      },
+      {
+        name: "CHAITRAM DEVCHAND PAWAR",
+        image: "/images/members/sw-chaitram-pawar.jpg",
+        subtitle: "PADMA SHRI 2025 • MAHARASHTRA (TRIBAL & FOREST CONSERVATION)",
+      },
+      {
+        name: "LIBIA LOBO SARDESAI",
+        image: "/images/members/sw-libia-lobo-sardesai.jpg",
+        subtitle: "PADMA SHRI 2025 • GOA (WOMEN'S COOPERATIVE & SOCIAL RIGHTS)",
+      },
+      {
+        name: "DUKHU MAJHI",
+        image: "/images/members/sw-dukhu-majhi.jpg",
+        subtitle: "PADMA SHRI 2024 • WEST BENGAL (TREE PLANTATION & ENVIRONMENT)",
+      },
+      {
+        name: "BUDHRI TATI",
+        image: "/images/members/sw-budhri-tati.jpg",
+        subtitle: "PADMA SHRI 2026 • CHHATTISGARH (TRIBAL GIRLS EDUCATION)",
+      },
+      {
+        name: "DR. SUNITA GODBOLE",
+        image: "/images/members/sw-sunita-godbole.jpg",
+        subtitle: "PADMA SHRI 2026 • CHHATTISGARH & MAHARASHTRA (TRIBAL HEALTHCARE)",
+      },
+      {
+        name: "DR. RAJNIKANT",
+        image: "/images/members/sw-rajnikant.jpg",
+        subtitle: "PADMA SHRI 2019 • HUMAN WELFARE ASSOCIATION, VARANASI",
+      },
+      {
+        name: "DR. H. SUDARSHAN",
+        image: "/images/members/sw-h-sudarshan.jpg",
+        subtitle: "PADMA SHRI & RIGHT LIVELIHOOD • VGKK & KARUNA TRUST, KARNATAKA",
+      },
+      {
+        name: "PRITI PATKAR",
+        image: "/images/members/sw-priti-patkar.jpg",
+        subtitle: "FOUNDER & DIRECTOR, PRERANA MUMBAI (CHILD PROTECTION)",
+      },
+      {
+        name: "BHARTI THAKUR",
+        image: "/images/members/sw-bharti-thakur.jpg",
+        subtitle: "NARMADA TRIBAL EDUCATION & SOCIAL SERVICE, KHARGONE (MP)",
+      },
+      {
+        name: "SHYAMA TANWAR",
+        image: "/images/members/sw-shyama-tanwar.jpg",
+        subtitle: "SECRETARY, SAMBHALI TRUST, JODHPUR (WOMEN SKILL & EMPOWERMENT)",
+      },
+      {
+        name: "GEETABEN RAKESHBHAI PARAGI",
+        image: "/images/members/sw-geetaben-paragi.jpg",
+        subtitle: "EKTA MAHILA SANGATHAN, GUJARAT (RURAL WOMEN RIGHTS)",
+      },
+      {
+        name: "SHARDABEN",
+        image: "/images/members/sw-shardaben.jpg",
+        subtitle: "WADIYA VILLAGE COMMUNITY CHILD PROTECTION INITIATIVE",
+      },
+      {
+        name: "SISTER SUDHA VARGHESE",
+        image: "/images/members/sw-sudha-varghese.jpg",
+        subtitle: "PADMA SHRI • FOUNDER, NARI GUNJAN (GIRLS EDUCATION & JUSTICE)",
+      },
+      {
+        name: "SNEHAL JOSHI",
+        image: "/images/members/sw-snehal-joshi.jpg",
+        subtitle: "JANMASTHAN HOSPITAL, WEST CHAMPARAN (RURAL HEALTHCARE)",
       },
     ],
   },

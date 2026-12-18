@@ -14,6 +14,7 @@ import {
   getActiveTranslateCode,
   triggerGoogleTranslate,
 } from "@/components/GoogleTranslateBridge";
+import AccessibilityWidget from "@/components/AccessibilityWidget";
 
 function LogoSubTagline({ compact = false }: { compact?: boolean }) {
   return (
@@ -237,7 +238,22 @@ export default function Header() {
         {
           href: "/service-cells",
           label: lang === "hi" ? "राष्ट्रीय सेवा प्रकोष्ठ" : "National Service Cells",
-          sub: lang === "hi" ? "01 से 16 राष्ट्रीय प्रकोष्ठ" : "16 National Wings (01–16)",
+          sub: lang === "hi" ? "01 से 17 राष्ट्रीय प्रकोष्ठ" : "17 National Wings (01–17)",
+        },
+        {
+          href: "/service-cells/national-social-service",
+          label: lang === "hi" ? "राष्ट्रीय समाजसेवी प्रकोष्ठ" : "Social Service Wing",
+          sub: lang === "hi" ? "प्रतिष्ठित समाजसेवी एवं मानव सेवा" : "Humanitarian Leadership",
+        },
+        {
+          href: "/councils",
+          label: lang === "hi" ? "राष्ट्रीय विशेषज्ञ परिषद" : "Expert Councils",
+          sub: lang === "hi" ? "IAS, पुलिस, न्याय, संत व समाजसेवी" : "IAS, Police, Judiciary, Saints & More",
+        },
+        {
+          href: "/up-directory",
+          label: lang === "hi" ? "उत्तर प्रदेश प्रशासन निर्देशिका" : "UP Admin Directory",
+          sub: lang === "hi" ? "75 जिले, 18 मंडल, मंत्रिपरिषद" : "75 Districts, Divisions & Govt",
         },
         {
           href: "/csr",
@@ -298,6 +314,8 @@ export default function Header() {
                   const isGroupActive =
                     pathname === "/initiatives" ||
                     pathname.startsWith("/service-cells") ||
+                    pathname === "/councils" ||
+                    pathname === "/up-directory" ||
                     pathname === "/csr";
                   return (
                     <div
@@ -369,8 +387,9 @@ export default function Header() {
               })}
             </nav>
 
-            {/* 3. RIGHT: Language Selector + Cart + Account + Orange Donate Button */}
+            {/* 3. RIGHT: Listen + Language Selector + Cart + Account + Orange Donate Button */}
             <div className="flex items-center justify-end gap-1 xl:gap-2 2xl:gap-3 shrink-0 whitespace-nowrap">
+              <AccessibilityWidget />
               {/* Language Selector Dropdown (6 Languages) */}
               <div className="relative notranslate" ref={langMenuRef}>
                 <button
@@ -493,8 +512,9 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Mobile Controls: Language + Cart + Hamburger */}
+          {/* Mobile Controls: Listen + Language + Cart + Hamburger */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <AccessibilityWidget compact />
             {/* Language Dropdown (Mobile) */}
             <div className="relative notranslate" ref={mobileLangMenuRef}>
               <button
@@ -620,6 +640,8 @@ export default function Header() {
                         const isGroupActive =
                           pathname === "/initiatives" ||
                           pathname.startsWith("/service-cells") ||
+                          pathname === "/councils" ||
+                          pathname === "/up-directory" ||
                           pathname === "/csr";
                         return (
                           <div key={link.href} className="space-y-1">

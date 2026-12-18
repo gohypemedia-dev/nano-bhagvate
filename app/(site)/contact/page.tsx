@@ -330,6 +330,54 @@ export default function ContactPage() {
                 </ul>
               </div>
 
+              {/* Campus Kirtan, Bhajan & Bhagavad Gita Paath Card */}
+              <div className="card-warm bg-gradient-to-br from-[#FBF2E7] to-[#FFF9F2] border-[#E86F1D]/40 space-y-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E86F1D]">
+                  {lang === "hi" ? "शैक्षणिक संस्थान आयोजन" : "COLLEGES & UNIVERSITIES"}
+                </p>
+                <h3 className="font-editorial text-xl font-bold text-[#2B201A]">
+                  {lang === "hi"
+                    ? "कॉलेज / विश्वविद्यालय में कीर्तन, भजन एवं गीता पाठ"
+                    : "Host Kirtan, Bhajan & Gita Paath at Your Campus"}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#2B201A]/80 leading-relaxed">
+                  {lang === "hi"
+                    ? "यदि आप अपने कॉलेज, विश्वविद्यालय या संस्थान में भजन-कीर्तन, संकीर्तन अथवा श्रीमद्भगवद्गीता पाठ का आयोजन करवाना चाहते हैं, तो ट्रस्ट से सीधे जुड़ें।"
+                    : "Colleges, universities, and educational institutions wishing to organize spiritual Kirtan, Bhajan, or Shrimad Bhagavad Gita Paath on campus can connect directly with the Trust."}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFormSubmitted(false);
+                      setFormData((prev) => ({
+                        ...prev,
+                        subject:
+                          lang === "hi"
+                            ? "कॉलेज/विश्वविद्यालय में कीर्तन, भजन एवं गीता पाठ आयोजन"
+                            : "Campus Kirtan, Bhajan & Bhagavad Gita Paath Request",
+                      }));
+                      document
+                        .getElementById("contact-subject")
+                        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }}
+                    className="px-4 py-2 rounded-xl bg-[#E86F1D] hover:bg-[#D25E12] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    {lang === "hi" ? "फॉर्म में विषय भरें" : "Request via Form"}
+                  </button>
+                  <a
+                    href={`https://wa.me/918860665000?text=${encodeURIComponent(
+                      "Namaste! We would like to invite Namo Bhagwate Vasudevaya Trust to organize a Kirtan / Bhajan / Bhagavad Gita Paath at our College/University."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#0F3F22] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                  >
+                    {lang === "hi" ? "व्हाट्सएप पर जुड़ें" : "Connect on WhatsApp"}
+                  </a>
+                </div>
+              </div>
+
               {/* Interactive Location Placeholder Card */}
               <div className="card-warm bg-[#FFF9F2] text-center space-y-3">
                 <MapPin className="w-8 h-8 text-[#B8893E] mx-auto animate-bounce" />

@@ -100,20 +100,37 @@ export default function ServiceCellDetailPage() {
                 </span>
               </div>
 
+              {(cell.disclaimerEn || cell.disclaimerHi) && (
+                <div className="rounded-xl bg-[#FBF2E7] border border-[#E7D8C8] px-4 py-2.5 text-xs text-[#5C4D43] leading-relaxed">
+                  {hi ? cell.disclaimerHi : cell.disclaimerEn}
+                </div>
+              )}
+
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {cell.members.map((member) => (
                   <div
                     key={member.name}
                     className="h-full bg-white border border-[#E7D8C8]/80 hover:border-[#E86F1D] rounded-2xl p-2.5 shadow-[0_4px_16px_-4px_rgba(43,32,26,0.06)] hover:shadow-[0_12px_28px_-6px_rgba(232,111,29,0.18)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center group"
                   >
-                    <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#FAF3EC] ring-1 ring-black/5">
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
-                      />
+                    <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#FAF3EC] ring-1 ring-black/5 flex items-center justify-center">
+                      {member.image ? (
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
+                        />
+                      ) : (
+                        <span className="font-editorial text-2xl sm:text-3xl font-bold text-[#E86F1D]">
+                          {member.name
+                            .split(" ")
+                            .filter(Boolean)
+                            .slice(0, 2)
+                            .map((n) => n[0])
+                            .join("")}
+                        </span>
+                      )}
                     </div>
                     <div className="pt-2.5 pb-1 w-full flex flex-col items-center justify-center min-h-[54px]">
                       <h3 className="font-sans font-bold text-[11px] sm:text-xs text-[#1E1612] uppercase tracking-wide leading-tight line-clamp-1 group-hover:text-[#E86F1D] transition-colors">

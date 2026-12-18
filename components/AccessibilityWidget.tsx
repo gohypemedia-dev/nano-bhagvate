@@ -50,7 +50,7 @@ function detectSpeechLang(text: string, fallbackLang: string): string {
   return fallbackLang === "hi" ? "hi-IN" : "en-IN";
 }
 
-export default function AccessibilityWidget() {
+export default function AccessibilityWidget({ compact = false }: { compact?: boolean }) {
   const { lang } = useApp();
   const pathname = usePathname();
   const hi = lang === "hi";
@@ -188,9 +188,42 @@ export default function AccessibilityWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 select-none">
+    <div className="relative select-none shrink-0 notranslate">
+      {/* Header Inline Button matching Language Selector */}
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-label={hi ? "सुनें और अक्षर आकार बदलें" : "Listen to page & adjust text size"}
+        title={hi ? "सुनें और अक्षर आकार" : "Listen & Text Size"}
+        className={`inline-flex items-center gap-1 border transition-colors cursor-pointer ${
+          compact
+            ? "px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] min-h-[36px]"
+            : "px-1.5 xl:px-2.5 py-1 xl:py-1.5 rounded-lg xl:rounded-xl text-[10.5px] xl:text-xs min-h-[32px] xl:min-h-[40px]"
+        } font-bold ${
+          speechState === "speaking"
+            ? "bg-[#14532D] text-white border-[#14532D] animate-pulse"
+            : "bg-transparent hover:bg-[#FBF2E7] text-[#2B201A] border-[#E7D8C8]"
+        }`}
+      >
+        <Volume2
+          className={`${compact ? "w-3.5 h-3.5" : "w-3.5 h-3.5 xl:w-4 xl:h-4"} ${
+            speechState === "speaking" ? "text-white" : "text-[#E86F1D]"
+          }`}
+        />
+        <span className={compact ? "hidden sm:inline" : "hidden xl:inline"}>
+          {speechState === "speaking"
+            ? hi
+              ? "सुन रहे हैं..."
+              : "Listening..."
+            : hi
+            ? "सुनें"
+            : "Listen"}
+        </span>
+      </button>
+
       {open && (
-        <div className="bg-white/95 backdrop-blur-md border border-[#E7D8C8] rounded-2xl shadow-xl p-3 w-[250px] space-y-2.5 text-[#2B201A]">
+        <div className="absolute top-full right-0 mt-2 z-50 bg-white/95 backdrop-blur-md border border-[#E7D8C8] rounded-2xl shadow-xl p-3 w-[250px] space-y-2.5 text-[#2B201A]">
           <div className="flex items-center justify-between border-b border-[#E7D8C8]/70 pb-2">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E86F1D]">
               <Volume2 className="w-4 h-4" />
@@ -289,29 +322,6 @@ export default function AccessibilityWidget() {
           </div>
         </div>
       )}
-
-      {/* Floating Pill Button */}
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-label={hi ? "सुनें और अक्षर आकार बदलें" : "Listen to page & adjust text size"}
-        className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full shadow-lg border transition-all cursor-pointer ${
-          speechState === "speaking"
-            ? "bg-[#14532D] text-white border-[#14532D] animate-pulse"
-            : "bg-white/95 hover:bg-[#FBF2E7] text-[#2B201A] border-[#E7D8C8]"
-        }`}
-      >
-        <Volume2 className={`w-4 h-4 ${speechState === "speaking" ? "text-white" : "text-[#E86F1D]"}`} />
-        <span className="text-xs font-bold tracking-wide">
-          {speechState === "speaking"
-            ? hi
-              ? "सुन रहे हैं..."
-              : "Listening..."
-            : hi
-            ? "सुनें"
-            : "Listen"}
-        </span>
-      </button>
     </div>
   );
 }
