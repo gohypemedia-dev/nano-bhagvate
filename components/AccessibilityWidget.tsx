@@ -7,7 +7,54 @@ import { useApp } from "@/context/AppContext";
 
 type SpeechState = "idle" | "speaking" | "paused";
 
-function splitIntoChunks(text: string, maxLen = 220): string[] {
+function extractReadableText(): string {
+  const mainEl = document.querySelector("main");
+  if (!mainEl) return "";
+
+  const clone = mainEl.cloneNode(true) as HTMLElement;
+
+  // Remove non-readable / decorative elements
+  clone
+    .querySelectorAll(
+      "script, style, noscript, svg, button, nav, input, select, textarea, [aria-hidden='true'], .sr-only, .animate-marquee"
+    )
+    .forEach((el) => el.remove());
+
+  // Skip the first <section> (Hero section) if there is content after it
+  const sections = clone.querySelectorAll(":scope > div > section, :scope > section");
+  if (sections.length > 1) {
+    sections[0].remove();
+  }
+
+  // Extract structured blocks so sentences end cleanly
+  const blocks = clone.querySelectorAll("h1, h2, h3, h4, p, li, blockquote");
+  const lines: string[] = [];
+  const seen = new Set<string>();
+
+  if (blocks.length > 0) {
+    blocks.forEach((el) => {
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!t || t.length < 2) return;
+      if (seen.has(t)) return;
+      seen.add(t);
+      const endsWithPunct = /[।.!?]$/.test(t);
+      lines.push(endsWithPunct ? t : `${t}.`);
+    });
+  } else {
+    const fallback = (clone.textContent || "").replace(/\s+/g, " ").trim();
+    if (fallback) lines.push(fallback);
+  }
+
+  // Strip emojis & special symbols that cause TTS glitches
+  return lines
+    .join(" ")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/[•|→←★☆✓✔]/g, ", ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function splitIntoChunks(text: string, maxLen = 180): string[] {
   const cleaned = text.replace(/\s+/g, " ").trim();
   if (!cleaned) return [];
 
@@ -16,15 +63,16 @@ function splitIntoChunks(text: string, maxLen = 220): string[] {
   let current = "";
 
   for (const sentence of rawSentences) {
-    if (!sentence.trim()) continue;
-    if ((current + " " + sentence).trim().length <= maxLen) {
-      current = (current + " " + sentence).trim();
+    const s = sentence.trim();
+    if (!s) continue;
+    if ((current + " " + s).trim().length <= maxLen) {
+      current = (current + " " + s).trim();
     } else {
       if (current) chunks.push(current);
-      if (sentence.length <= maxLen) {
-        current = sentence.trim();
+      if (s.length <= maxLen) {
+        current = s;
       } else {
-        const words = sentence.split(" ");
+        const words = s.split(" ");
         let part = "";
         for (const w of words) {
           if ((part + " " + w).trim().length <= maxLen) {
@@ -50,6 +98,22 @@ function detectSpeechLang(text: string, fallbackLang: string): string {
   return fallbackLang === "hi" ? "hi-IN" : "en-IN";
 }
 
+function pickBestVoice(voices: SpeechSynthesisVoice[], targetLang: string): SpeechSynthesisVoice | null {
+  if (!voices.length) return null;
+  const prefix = targetLang.split("-")[0].toLowerCase();
+
+  // Prefer Google / Microsoft Natural / India voices
+  const exactMatches = voices.filter((v) => v.lang.toLowerCase() === targetLang.toLowerCase());
+  const prefixMatches = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
+  const pool = exactMatches.length > 0 ? exactMatches : prefixMatches;
+  if (!pool.length) return null;
+
+  return (
+    pool.find((v) => /google|natural|neural|swara|madhur|neerja|prabhat|heera|kalpana/i.test(v.name)) ||
+    pool[0]
+  );
+}
+
 export default function AccessibilityWidget({ compact = false }: { compact?: boolean }) {
   const { lang } = useApp();
   const pathname = usePathname();
@@ -65,10 +129,20 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
   const chunkIndexRef = useRef<number>(0);
   const activeRunIdRef = useRef<number>(0);
   const speechLangRef = useRef<string>("en-IN");
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const currentUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       setSupported(true);
+      const loadVoices = () => {
+        voicesRef.current = window.speechSynthesis.getVoices();
+      };
+      loadVoices();
+      window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+      return () => {
+        window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
+      };
     }
   }, []);
 
@@ -76,18 +150,17 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
     activeRunIdRef.current += 1;
     chunksRef.current = [];
     chunkIndexRef.current = 0;
+    currentUtteranceRef.current = null;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
     setSpeechState("idle");
   }, []);
 
-  // Stop speech when navigating between pages
   useEffect(() => {
     stopSpeech();
   }, [pathname, stopSpeech]);
 
-  // Cancel speech on unmount
   useEffect(() => {
     return () => {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -96,50 +169,51 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
     };
   }, []);
 
-  // Apply root font size scale
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.style.fontSize = fontScale === 100 ? "" : `${fontScale}%`;
     }
   }, [fontScale]);
 
-  const speakNextChunk = useCallback(
-    (runId: number, currentRate: number) => {
+  const speakNextChunk = useCallback((runId: number, currentRate: number) => {
+    if (runId !== activeRunIdRef.current) return;
+    const idx = chunkIndexRef.current;
+    if (idx >= chunksRef.current.length) {
+      currentUtteranceRef.current = null;
+      setSpeechState("idle");
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(chunksRef.current[idx]);
+    utterance.lang = speechLangRef.current;
+    utterance.rate = currentRate;
+    utterance.pitch = 1;
+
+    const voices =
+      voicesRef.current.length > 0 ? voicesRef.current : window.speechSynthesis.getVoices();
+    const bestVoice = pickBestVoice(voices, speechLangRef.current);
+    if (bestVoice) {
+      utterance.voice = bestVoice;
+      utterance.lang = bestVoice.lang;
+    }
+
+    utterance.onend = () => {
       if (runId !== activeRunIdRef.current) return;
-      const idx = chunkIndexRef.current;
-      if (idx >= chunksRef.current.length) {
-        setSpeechState("idle");
-        return;
-      }
+      chunkIndexRef.current += 1;
+      speakNextChunk(runId, currentRate);
+    };
 
-      const utterance = new SpeechSynthesisUtterance(chunksRef.current[idx]);
-      utterance.lang = speechLangRef.current;
-      utterance.rate = currentRate;
+    utterance.onerror = (ev) => {
+      if (runId !== activeRunIdRef.current) return;
+      if (ev.error === "interrupted" || ev.error === "canceled") return;
+      chunkIndexRef.current += 1;
+      speakNextChunk(runId, currentRate);
+    };
 
-      const voices = window.speechSynthesis.getVoices();
-      const langPrefix = speechLangRef.current.split("-")[0];
-      const preferredVoice =
-        voices.find((v) => v.lang === speechLangRef.current) ||
-        voices.find((v) => v.lang.startsWith(langPrefix));
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
-
-      utterance.onend = () => {
-        if (runId !== activeRunIdRef.current) return;
-        chunkIndexRef.current += 1;
-        speakNextChunk(runId, currentRate);
-      };
-
-      utterance.onerror = () => {
-        if (runId !== activeRunIdRef.current) return;
-        setSpeechState("idle");
-      };
-
-      window.speechSynthesis.speak(utterance);
-    },
-    []
-  );
+    // Keep reference to prevent browser GC from killing onend
+    currentUtteranceRef.current = utterance;
+    window.speechSynthesis.speak(utterance);
+  }, []);
 
   const handlePlayOrPause = () => {
     if (!supported) return;
@@ -156,9 +230,7 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
       return;
     }
 
-    // Start fresh reading of <main>
-    const mainEl = document.querySelector("main");
-    const rawText = mainEl ? mainEl.innerText : document.body.innerText;
+    const rawText = extractReadableText();
     const chunks = splitIntoChunks(rawText);
     if (chunks.length === 0) return;
 
@@ -172,24 +244,28 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
 
     setSpeechState("speaking");
     setOpen(true);
-    speakNextChunk(runId, rate);
+
+    // Small delay after cancel() prevents Chrome speechSynthesis silent-drop bug
+    setTimeout(() => {
+      speakNextChunk(runId, rate);
+    }, 60);
   };
 
   const handleCycleRate = () => {
     const nextRate = rate === 1 ? 1.2 : rate === 1.2 ? 0.85 : 1;
     setRate(nextRate);
     if (speechState === "speaking") {
-      // Restart from current chunk at new speed
       window.speechSynthesis.cancel();
       activeRunIdRef.current += 1;
       const runId = activeRunIdRef.current;
-      speakNextChunk(runId, nextRate);
+      setTimeout(() => {
+        speakNextChunk(runId, nextRate);
+      }, 60);
     }
   };
 
   return (
     <div className="relative select-none shrink-0 notranslate">
-      {/* Header Inline Button matching Language Selector */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -239,7 +315,6 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
             </button>
           </div>
 
-          {/* Read Aloud Controls */}
           {supported && (
             <div className="flex items-center gap-1.5">
               <button
@@ -290,7 +365,6 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
             </div>
           )}
 
-          {/* Font Size Controls */}
           <div className="flex items-center justify-between pt-1 border-t border-[#E7D8C8]/60">
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2B201A]/75">
               <Type className="w-3.5 h-3.5 text-[#14532D]" />
