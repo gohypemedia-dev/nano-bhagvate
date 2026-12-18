@@ -570,3 +570,10 @@ body {
 .flip-card-inner.is-flipped {
   transform: rotateY(180deg);
 }
+
+/* Non-hero subtext: slightly bold with a subtle dark greenish tint for readability */
+main section:not(:first-of-type) p:not([class*="text-white"]):not([class*="text-[#E86F1D]"]):not([class*="text-[#D25E12]"]):not([class*="text-[#B8893E]"]):not([class*="text-[#8C6B3E]"]):not([class*="text-white"] *):not([class*="bg-[#14532D]"] *):not([class*="bg-[#2F5A43]"] *):not([class*="bg-[#1E"] *):not(button *),
+main section:not(:first-of-type) li:not([class*="text-white"]):not([class*="text-[#E86F1D]"]):not([class*="text-white"] *):not([class*="bg-[#14532D]"] *):not([class*="bg-[#2F5A43]"] *) {
+  font-weight: 600;
+  color: #243D2E;
+}
