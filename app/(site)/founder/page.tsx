@@ -299,26 +299,51 @@ export default function FounderPage() {
           </div>
 
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {AUDIENCE_MESSAGES.map((item, idx) => (
-              <StaggerItem key={idx}>
-                <div className="h-full bg-white hover:bg-[#FFFDF9] p-5 sm:p-6 rounded-2xl border border-[#E7D8C8] hover:border-[#E86F1D] shadow-xs hover:shadow-warm-md transition-all duration-200 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#FBF2E7] border border-[#E7D8C8] text-xs font-extrabold text-[#E86F1D]">
-                      {String(idx + 1).padStart(2, "0")}
+            {AUDIENCE_MESSAGES.map((item, idx) => {
+              const cardLinks = [
+                "/councils?cat=saints",
+                "/service-cells/sanatan-culture",
+                "/councils?cat=scientists",
+                "/service-cells/health-medical-assistance",
+                "/service-cells/armed-forces-honour",
+                "/councils?cat=police",
+                "/councils?cat=judiciary",
+                "/councils?cat=representatives",
+                "/councils?cat=ias",
+                "/service-cells/education-excellence",
+                "/service-cells/farmer-rural-welfare",
+                "/service-cells/csr-industry-partnership",
+              ];
+              const targetHref = cardLinks[idx] || "/councils";
+              return (
+                <StaggerItem key={idx}>
+                  <Link
+                    href={targetHref}
+                    className="h-full bg-white hover:bg-[#FFFDF9] p-5 sm:p-6 rounded-2xl border border-[#E7D8C8] hover:border-[#E86F1D] shadow-xs hover:shadow-warm-md transition-all duration-200 flex flex-col justify-between gap-3 group"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#FBF2E7] border border-[#E7D8C8] text-xs font-extrabold text-[#E86F1D]">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-[14px] sm:text-[15px] font-bold text-[#E86F1D] text-right leading-snug">
+                          {hi ? item.subtitleHi : item.subtitleEn}
+                        </span>
+                      </div>
+                      <h3 className="font-editorial text-base sm:text-lg font-bold text-[#1F1712] group-hover:text-[#E86F1D] transition-colors leading-snug pt-0.5">
+                        {hi ? item.titleHi : item.titleEn}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#3E3129]/85 leading-relaxed">
+                        {hi ? item.bodyHi : item.bodyEn}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#14532D] group-hover:text-[#E86F1D] pt-2 border-t border-[#E7D8C8]/60">
+                      {hi ? "प्रकोष्ठ एवं परिषद देखें →" : "Explore Council & Profiles →"}
                     </span>
-                    <span className="text-[14px] sm:text-[15px] font-bold text-[#E86F1D] text-right leading-snug">
-                      {hi ? item.subtitleHi : item.subtitleEn}
-                    </span>
-                  </div>
-                  <h3 className="font-editorial text-base sm:text-lg font-bold text-[#1F1712] leading-snug pt-0.5">
-                    {hi ? item.titleHi : item.titleEn}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#3E3129]/85 leading-relaxed">
-                    {hi ? item.bodyHi : item.bodyEn}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
+                  </Link>
+                </StaggerItem>
+              );
+            })}
           </StaggerContainer>
 
           {/* Kalki Vision + Definition of Success */}

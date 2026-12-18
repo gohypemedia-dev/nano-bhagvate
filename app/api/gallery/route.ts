@@ -33,7 +33,9 @@ export async function GET() {
         displayOrder: item.displayOrder,
         date: item.date ?? undefined,
       }));
-      return NextResponse.json(formatted, {
+      const dbIds = new Set(formatted.map((i) => i.id));
+      const localOnly = galleryData.filter((i) => !dbIds.has(i.id));
+      return NextResponse.json([...localOnly, ...formatted], {
         headers: CACHE_HEADERS,
       });
     }

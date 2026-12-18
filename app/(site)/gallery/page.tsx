@@ -36,7 +36,7 @@ export default async function GalleryPage() {
     });
 
     if (dbItems.length > 0) {
-      items = dbItems.map((item) => ({
+      const mappedDb: GalleryItem[] = dbItems.map((item) => ({
         id: item.id,
         type: item.type === "PHOTO" ? "photo" : "video",
         title: item.title,
@@ -52,6 +52,9 @@ export default async function GalleryPage() {
         displayOrder: item.displayOrder,
         date: item.date ?? undefined,
       }));
+      const dbIds = new Set(mappedDb.map((i) => i.id));
+      const localOnly = galleryData.filter((i) => !dbIds.has(i.id));
+      items = [...localOnly, ...mappedDb];
     }
   } catch (error) {
     console.error("Error fetching gallery items for site:", error);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -108,6 +108,16 @@ export default function CouncilsPage() {
 
   const [activeCat, setActiveCat] = useState<CouncilCategory>("all");
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("cat") as CouncilCategory | null;
+    if (
+      param &&
+      ["all", "ias", "police", "judiciary", "saints", "social", "representatives", "doctors", "teachers", "scientists"].includes(param)
+    ) {
+      setActiveCat(param);
+    }
+  }, []);
 
   const allProfiles = useMemo(() => buildCouncilProfiles(), []);
 

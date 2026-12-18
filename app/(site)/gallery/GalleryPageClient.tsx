@@ -130,6 +130,15 @@ interface CuratedCategory {
 
 const CURATED_CATEGORIES: CuratedCategory[] = [
   {
+    key: "pujaniya-sadhvi-ji",
+    labelEn: "Pujaniya Sadhvi Vijeshanand Saraswati Ji",
+    labelHi: "पूजनीय साध्वी विजेशानंद सरस्वती जी",
+    match: (i) =>
+      /sadhvi|vijeshanand|साध्वी|विजेशानंद/i.test(i.event || "") ||
+      /sadhvi|vijeshanand|साध्वी|विजेशानंद/i.test(i.title || "") ||
+      /sadhvi|vijeshanand|साध्वी|विजेशानंद/i.test(i.titleHi || ""),
+  },
+  {
     key: "spiritual-discourse",
     labelEn: "Spiritual Discourse & Satsang",
     labelHi: "कथा एवं पावन सत्संग",
