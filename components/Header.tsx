@@ -21,7 +21,7 @@ function LogoSubTagline({ compact = false }: { compact?: boolean }) {
     <div className={`w-[118%] -mx-[9%] flex flex-col items-center select-none bg-transparent relative z-10 transition-transform group-hover:scale-105 ${compact ? "-mt-[5px]" : "-mt-[6px] xl:-mt-[9px]"}`}>
       <svg
         viewBox="0 0 240 32"
-        className={`w-full h-auto ${compact ? "max-h-[13px] sm:max-h-[15px]" : "max-h-[15px] xl:max-h-[18px]"}`}
+        className={`w-full h-auto ${compact ? "max-h-[15px] sm:max-h-[17px]" : "max-h-[15px] xl:max-h-[18px]"}`}
         fill="none"
       >
         {/* Top Dotted Ornamental Line */}
@@ -297,10 +297,10 @@ export default function Header() {
                 <LogoSubTagline />
               </div>
               <div className="flex flex-col shrink-0 justify-center">
-                <span className="font-editorial text-[11px] xl:text-[14.5px] 2xl:text-[18px] font-bold tracking-[0.06em] xl:tracking-[0.12em] 2xl:tracking-[0.17em] text-[#E86F1D] leading-tight transition-colors whitespace-nowrap">
+                <span className={`font-editorial font-bold text-[#E86F1D] leading-tight transition-colors whitespace-nowrap ${lang === "hi" ? "text-[13px] xl:text-[16.5px] 2xl:text-[20px] tracking-[0.28em] xl:tracking-[0.32em] 2xl:tracking-[0.34em]" : "text-[11px] xl:text-[14.5px] 2xl:text-[18px] tracking-[0.06em] xl:tracking-[0.12em] 2xl:tracking-[0.17em]"}`}>
                   {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
                 </span>
-                <span className="font-editorial text-[11px] xl:text-[14.5px] 2xl:text-[18px] font-bold tracking-[0.01em] xl:tracking-[0.03em] 2xl:tracking-[0.05em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap">
+                <span className={`font-editorial font-bold text-[#E86F1D] uppercase leading-tight whitespace-nowrap ${lang === "hi" ? "text-[13px] xl:text-[16.5px] 2xl:text-[20px] tracking-[0.12em] xl:tracking-[0.14em] 2xl:tracking-[0.15em]" : "text-[11px] xl:text-[14.5px] 2xl:text-[18px] tracking-[0.01em] xl:tracking-[0.03em] 2xl:tracking-[0.05em]"}`}>
                   {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
                 </span>
                 <BrandTagline />
@@ -502,10 +502,10 @@ export default function Header() {
               <LogoSubTagline compact />
             </div>
             <div className="flex flex-col min-w-0 shrink">
-              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] font-bold tracking-[0.06em] min-[400px]:tracking-[0.11em] sm:tracking-[0.14em] text-[#E86F1D] leading-tight whitespace-nowrap truncate">
+              <span className={`font-editorial font-bold text-[#E86F1D] leading-tight whitespace-nowrap truncate ${lang === "hi" ? "text-[13px] min-[400px]:text-[15px] sm:text-[17px] tracking-[0.08em]" : "text-[11.5px] min-[400px]:text-[13px] sm:text-[15.5px] tracking-[0.11em] min-[400px]:tracking-[0.14em] sm:tracking-[0.16em]"}`}>
                 {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
               </span>
-              <span className="font-editorial text-[9.5px] min-[400px]:text-[11px] sm:text-[14px] font-bold tracking-normal min-[400px]:tracking-[0.01em] sm:tracking-[0.03em] text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate">
+              <span className={`font-editorial font-bold text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate ${lang === "hi" ? "text-[13px] min-[400px]:text-[15px] sm:text-[17px] tracking-[0.04em]" : "text-[11.5px] min-[400px]:text-[13px] sm:text-[15.5px] tracking-[0.03em] min-[400px]:tracking-[0.05em] sm:tracking-[0.07em]"}`}>
                 {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
               </span>
               <BrandTagline compact />
