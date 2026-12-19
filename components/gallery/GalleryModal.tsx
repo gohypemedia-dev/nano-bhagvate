@@ -149,6 +149,15 @@ export default function GalleryModal({
     touchStartY.current = null;
   };
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  }, [isOpen, item?.id]);
+
   if (!isOpen || !item) return null;
 
   const title = lang === "hi" && item.titleHi ? item.titleHi : item.title;
@@ -253,17 +262,35 @@ export default function GalleryModal({
                     </a>
                   </div>
                 ) : (
-                  <video
-                    src={parsedVideo.embedUrl}
-                    poster={item.thumbnail}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="w-full max-h-[68vh] rounded-xl shadow-2xl bg-black border border-white/10"
-                    onError={() => setVideoError(true)}
-                  >
-                    Your browser does not support the video tag.
-                  </video>
+                  <>
+                    <video
+                      src={parsedVideo.embedUrl}
+                      poster={item.thumbnail}
+                      controls
+                      autoPlay
+                      muted
+                      playsInline
+                      className="w-full max-h-[68vh] rounded-xl shadow-2xl bg-black border border-white/10"
+                      onPlay={() => audioRef.current?.play().catch(() => {})}
+                      onPause={() => audioRef.current?.pause()}
+                      onEnded={() => {
+                        if (audioRef.current) {
+                          audioRef.current.pause();
+                          audioRef.current.currentTime = 0;
+                        }
+                      }}
+                      onError={() => setVideoError(true)}
+                    >
+                      Your browser does not support the video tag.
+                    </video>
+                    <audio
+                      ref={audioRef}
+                      src="/audio/mantra.mp3"
+                      loop
+                      preload="auto"
+                      className="hidden"
+                    />
+                  </>
                 )
               ) : (
                 /* YouTube / Vimeo Responsive Privacy Embed */
