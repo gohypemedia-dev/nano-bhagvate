@@ -284,8 +284,8 @@ export default function Header() {
 
             {/* 1. LEFT: Trust Logo + Brand Name */}
             <Link href="/" className="flex items-center gap-1.5 xl:gap-2.5 2xl:gap-3 shrink-0 group whitespace-nowrap">
-              <div className="flex flex-col items-center justify-center shrink-0 w-[52px] xl:w-[68px] 2xl:w-[82px]">
-                <div className="relative w-[50px] h-[50px] xl:w-[66px] xl:h-[66px] 2xl:w-[80px] 2xl:h-[80px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
+              <div className="flex flex-col items-center justify-center shrink-0 w-[44px] xl:w-[60px] 2xl:w-[74px]">
+                <div className="relative w-[42px] h-[42px] xl:w-[58px] xl:h-[58px] 2xl:w-[72px] 2xl:h-[72px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
                   <Image
                     src="/images/logo.jpg"
                     alt="Namo Bhagwate Vasudevaya Trust Logo"
@@ -489,8 +489,8 @@ export default function Header() {
           <div className="flex lg:hidden items-center justify-between h-[68px] sm:h-[74px] gap-2">
             {/* Mobile Logo + Brand (Enlarged & aligned with desktop) */}
             <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 group shrink">
-              <div className="flex flex-col items-center justify-center shrink-0 w-[58px] sm:w-[64px]">
-                <div className="relative w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
+              <div className="flex flex-col items-center justify-center shrink-0 w-[48px] sm:w-[54px]">
+                <div className="relative w-[48px] h-[48px] sm:w-[54px] sm:h-[54px] overflow-hidden transition-transform group-hover:scale-105 shrink-0 mix-blend-multiply">
                   <Image
                     src="/images/logo.jpg"
                     alt="Namo Bhagwate Vasudevaya Trust Logo"
@@ -499,15 +499,16 @@ export default function Header() {
                     priority
                   />
                 </div>
-                <div className="flex flex-col min-w-0 shrink">
-                  <span className={`font-editorial font-bold text-[#E86F1D] leading-tight whitespace-nowrap truncate ${lang === "hi" ? "text-[13px] min-[400px]:text-[15px] sm:text-[17px] tracking-[0.08em]" : "text-[11.5px] min-[400px]:text-[13px] sm:text-[15.5px] tracking-[0.11em] min-[400px]:tracking-[0.14em] sm:tracking-[0.16em]"}`}>
-                    {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
-                  </span>
-                  <span className={`font-editorial font-bold text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate ${lang === "hi" ? "text-[13px] min-[400px]:text-[15px] sm:text-[17px] tracking-[0.04em]" : "text-[11.5px] min-[400px]:text-[13px] sm:text-[15.5px] tracking-[0.03em] min-[400px]:tracking-[0.05em] sm:tracking-[0.07em]"}`}>
-                    {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
-                  </span>
-                  <BrandTagline compact />
-                </div>
+                <LogoSubTagline compact />
+              </div>
+              <div className="flex flex-col min-w-0 shrink">
+                <span className={`font-editorial font-bold text-[#E86F1D] leading-tight whitespace-nowrap truncate ${lang === "hi" ? "text-[12.5px] min-[400px]:text-[14px] sm:text-[16px] tracking-normal" : "text-[11px] min-[400px]:text-[12.5px] sm:text-[15px] tracking-[0.08em] min-[400px]:tracking-[0.12em] sm:tracking-[0.15em]"}`}>
+                  {lang === "hi" ? "नमो भगवते" : "NAMO BHAGWATE"}
+                </span>
+                <span className={`font-editorial font-bold text-[#E86F1D] uppercase leading-tight whitespace-nowrap truncate ${lang === "hi" ? "text-[12.5px] min-[400px]:text-[14px] sm:text-[16px] tracking-normal" : "text-[11px] min-[400px]:text-[12.5px] sm:text-[15px] tracking-[0.02em] min-[400px]:tracking-[0.04em] sm:tracking-[0.06em]"}`}>
+                  {lang === "hi" ? "वासुदेवाय ट्रस्ट" : "VASUDEVAYA TRUST"}
+                </span>
+                <BrandTagline compact />
               </div>
             </Link>
 
