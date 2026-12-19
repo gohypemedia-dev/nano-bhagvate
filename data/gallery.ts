@@ -179,48 +179,6 @@ export const galleryData: GalleryItem[] = [
     "date": "2026"
   },
   {
-    "id": "photo-dec19-new-002",
-    "type": "photo",
-    "title": "Trust Seva & Spiritual Yatra (002)",
-    "titleHi": "ट्रस्ट सेवा एवं पावन यात्रा झलकियाँ (002)",
-    "event": "Trust Seva",
-    "eventHi": "ट्रस्ट सेवा",
-    "src": "/images/gallery/dec19-new/dec19-new-photo-002.jpg",
-    "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-002.jpg",
-    "alt": "Trust Seva New Photo 002 - Namo Bhagwate Vasudevaya Trust",
-    "focalPoint": "center",
-    "displayOrder": 0,
-    "date": "2026"
-  },
-  {
-    "id": "photo-dec19-new-003",
-    "type": "photo",
-    "title": "Trust Seva & Spiritual Yatra (003)",
-    "titleHi": "ट्रस्ट सेवा एवं पावन यात्रा झलकियाँ (003)",
-    "event": "Trust Seva",
-    "eventHi": "ट्रस्ट सेवा",
-    "src": "/images/gallery/dec19-new/dec19-new-photo-003.jpg",
-    "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-003.jpg",
-    "alt": "Trust Seva New Photo 003 - Namo Bhagwate Vasudevaya Trust",
-    "focalPoint": "center",
-    "displayOrder": 0,
-    "date": "2026"
-  },
-  {
-    "id": "photo-dec19-new-004",
-    "type": "photo",
-    "title": "Trust Seva & Spiritual Yatra (004)",
-    "titleHi": "ट्रस्ट सेवा एवं पावन यात्रा झलकियाँ (004)",
-    "event": "Trust Seva",
-    "eventHi": "ट्रस्ट सेवा",
-    "src": "/images/gallery/dec19-new/dec19-new-photo-004.jpg",
-    "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-004.jpg",
-    "alt": "Trust Seva New Photo 004 - Namo Bhagwate Vasudevaya Trust",
-    "focalPoint": "center",
-    "displayOrder": 0,
-    "date": "2026"
-  },
-  {
     "id": "photo-dec19-new-009",
     "type": "photo",
     "title": "Trust Seva & Spiritual Yatra (009)",
@@ -1509,22 +1467,6 @@ export const galleryData: GalleryItem[] = [
     "date": "2026"
   },
   {
-    "id": "video-dec19-006",
-    "type": "video",
-    "title": "Trust Seva & Spiritual Yatra (Video 06)",
-    "titleHi": "ट्रस्ट सेवा एवं पावन यात्रा झलकियाँ (वीडियो 06)",
-    "event": "Shrimad Bhagwat Katha",
-    "eventHi": "श्रीमद्भागवत कथा",
-    "src": "/videos/gallery/dec19-video-006.mp4",
-    "thumbnail": "",
-    "alt": "Trust Seva Video 06 - Namo Bhagwate Vasudevaya Trust",
-    "videoProvider": "mp4",
-    "focalPoint": "center",
-    "aspectRatio": "16/9",
-    "displayOrder": 0,
-    "date": "2026"
-  },
-  {
     "id": "photo-dec19-013",
     "type": "photo",
     "title": "Trust Seva & Spiritual Yatra (013)",
@@ -1652,20 +1594,6 @@ export const galleryData: GalleryItem[] = [
     "src": "/images/gallery/dec19/dec19-photo-018.jpg",
     "thumbnail": "/images/gallery/dec19/dec19-photo-018.jpg",
     "alt": "Trust Seva Photo 018 - Namo Bhagwate Vasudevaya Trust",
-    "focalPoint": "center",
-    "displayOrder": 0,
-    "date": "2026"
-  },
-  {
-    "id": "photo-dec19-019",
-    "type": "photo",
-    "title": "Trust Seva & Spiritual Yatra (019)",
-    "titleHi": "ट्रस्ट सेवा एवं पावन यात्रा झलकियाँ (019)",
-    "event": "Trust Seva",
-    "eventHi": "ट्रस्ट सेवा",
-    "src": "/images/gallery/dec19/dec19-photo-019.jpg",
-    "thumbnail": "/images/gallery/dec19/dec19-photo-019.jpg",
-    "alt": "Trust Seva Photo 019 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
     "displayOrder": 0,
     "date": "2026"

@@ -177,6 +177,11 @@ export default function GalleryModal({
 
   if (!isOpen || !item) return null;
 
+  const keepOriginalAudio =
+    Boolean(item.useOriginalAudio) ||
+    /bhagwat|भागवत/i.test(item.event || "") ||
+    /bhagwat|भागवत/i.test(item.eventHi || "");
+
   const title = lang === "hi" && item.titleHi ? item.titleHi : item.title;
   const event = lang === "hi" && item.eventHi ? item.eventHi : item.event;
   const parsedVideo = item.type === "video" ? parseVideoSource(item.src, item.videoProvider) : null;
@@ -285,17 +290,17 @@ export default function GalleryModal({
                       poster={item.thumbnail}
                       controls
                       autoPlay
-                      muted={!item.useOriginalAudio}
+                      muted={!keepOriginalAudio}
                       playsInline
                       className="w-full max-h-[68vh] rounded-xl shadow-2xl bg-black border border-white/10"
                       onPlay={() => {
-                        if (!item.useOriginalAudio) audioRef.current?.play().catch(() => {});
+                        if (!keepOriginalAudio) audioRef.current?.play().catch(() => {});
                       }}
                       onPause={() => {
-                        if (!item.useOriginalAudio) audioRef.current?.pause();
+                        if (!keepOriginalAudio) audioRef.current?.pause();
                       }}
                       onEnded={() => {
-                        if (!item.useOriginalAudio && audioRef.current) {
+                        if (!keepOriginalAudio && audioRef.current) {
                           audioRef.current.pause();
                           audioRef.current.currentTime = 0;
                         }
@@ -304,7 +309,7 @@ export default function GalleryModal({
                     >
                       Your browser does not support the video tag.
                     </video>
-                    {!item.useOriginalAudio && (
+                    {!keepOriginalAudio && (
                       <audio
                         ref={audioRef}
                         src={getAudioTrackForItem(item.id)}
