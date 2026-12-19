@@ -108,7 +108,7 @@ function BrandTagline({ compact = false }: { compact?: boolean }) {
           y="12"
           textAnchor="middle"
           fill="#1A4D2E"
-          fontSize="12.5"
+          fontSize="11.5"
           fontWeight="700"
           fontFamily="sans-serif"
         >
