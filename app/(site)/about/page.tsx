@@ -439,7 +439,7 @@ export default function AboutPage() {
         {/* Floating Card Container (Matching Reference Image 2) */}
         <div className="relative z-10 page-container max-w-4xl text-center px-4 sm:px-6 w-full pt-2 sm:pt-4">
           <div className="bg-[#FFFDF9]/95 sm:bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#E86F1D]/35 shadow-[0_16px_40px_rgba(0,0,0,0.18)] p-6 sm:p-10 md:p-12 space-y-5">
-            <p className="text-[18px] sm:text-[20px] font-extrabold uppercase tracking-[0.12em] leading-[1.6] pt-1 text-[#B84A0B]">
+            <p className="text-[18px] sm:text-[20px] font-extrabold uppercase tracking-[0.12em] leading-[1.6] pt-1 text-[#6B1D1D]">
               {lang === "hi" ? "समग्र समाज उत्थान का संकल्प" : "WALKING TOGETHER FOR HUMANITY"}
             </p>
 

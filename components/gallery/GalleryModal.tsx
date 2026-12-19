@@ -285,13 +285,17 @@ export default function GalleryModal({
                       poster={item.thumbnail}
                       controls
                       autoPlay
-                      muted
+                      muted={!item.useOriginalAudio}
                       playsInline
                       className="w-full max-h-[68vh] rounded-xl shadow-2xl bg-black border border-white/10"
-                      onPlay={() => audioRef.current?.play().catch(() => {})}
-                      onPause={() => audioRef.current?.pause()}
+                      onPlay={() => {
+                        if (!item.useOriginalAudio) audioRef.current?.play().catch(() => {});
+                      }}
+                      onPause={() => {
+                        if (!item.useOriginalAudio) audioRef.current?.pause();
+                      }}
                       onEnded={() => {
-                        if (audioRef.current) {
+                        if (!item.useOriginalAudio && audioRef.current) {
                           audioRef.current.pause();
                           audioRef.current.currentTime = 0;
                         }
@@ -300,13 +304,15 @@ export default function GalleryModal({
                     >
                       Your browser does not support the video tag.
                     </video>
-                    <audio
-                      ref={audioRef}
-                      src={getAudioTrackForItem(item.id)}
-                      loop
-                      preload="auto"
-                      className="hidden"
-                    />
+                    {!item.useOriginalAudio && (
+                      <audio
+                        ref={audioRef}
+                        src={getAudioTrackForItem(item.id)}
+                        loop
+                        preload="auto"
+                        className="hidden"
+                      />
+                    )}
                   </>
                 )
               ) : (

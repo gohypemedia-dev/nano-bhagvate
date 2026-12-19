@@ -97,23 +97,24 @@ function BrandTagline({ compact = false }: { compact?: boolean }) {
         />
       </svg>
 
-      {/* Tagline Text */}
-      <div
-        className={`w-full flex items-center justify-between font-bold text-[#1A4D2E] leading-[1.45] whitespace-nowrap overflow-x-hidden px-0.5 py-[1px] ${compact
-          ? "text-[4.2px] min-[360px]:text-[4.8px] min-[400px]:text-[5.5px] sm:text-[6.8px]"
-          : "text-[6px] lg:text-[6.2px] xl:text-[7.2px] 2xl:text-[8px]"
-          }`}
+      {/* Tagline Text (scales proportionally, never clips on mobile) */}
+      <svg
+        viewBox="0 0 240 16"
+        className={`w-full h-auto ${compact ? "max-h-[11px] sm:max-h-[13px]" : "max-h-[13px] xl:max-h-[15px]"}`}
+        fill="none"
       >
-        <span>भक्ति</span>
-        <span className="text-[#C59034] font-normal">|</span>
-        <span>सेवा</span>
-        <span className="text-[#C59034] font-normal">|</span>
-        <span>संस्कार</span>
-        <span className="text-[#C59034] font-normal">|</span>
-        <span>समर्पण</span>
-        <span className="text-[#C59034] font-normal">|</span>
-        <span>मानव कल्याण</span>
-      </div>
+        <text
+          x="120"
+          y="12"
+          textAnchor="middle"
+          fill="#1A4D2E"
+          fontSize="12.5"
+          fontWeight="700"
+          fontFamily="sans-serif"
+        >
+          भक्ति | सेवा | संस्कार | समर्पण | मानव कल्याण
+        </text>
+      </svg>
 
       {/* Bottom Golden Ornamental Line */}
       <svg
