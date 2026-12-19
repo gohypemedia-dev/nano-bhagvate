@@ -26,6 +26,23 @@ interface GalleryModalProps {
   lastFocusedElement?: HTMLElement | null;
 }
 
+const GALLERY_AUDIO_TRACKS = [
+  "/audio/mantra.mp3",
+  "/audio/bhajan-1.mp3",
+  "/audio/bhajan-2.mp3",
+  "/audio/bhajan-3.mp3",
+  "/audio/bhajan-4.mp3",
+  "/audio/bhajan-5.mp3",
+];
+
+function getAudioTrackForItem(id: string): string {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  }
+  return GALLERY_AUDIO_TRACKS[hash % GALLERY_AUDIO_TRACKS.length];
+}
+
 export default function GalleryModal({
   isOpen,
   item,
@@ -285,7 +302,7 @@ export default function GalleryModal({
                     </video>
                     <audio
                       ref={audioRef}
-                      src="/audio/mantra.mp3"
+                      src={getAudioTrackForItem(item.id)}
                       loop
                       preload="auto"
                       className="hidden"

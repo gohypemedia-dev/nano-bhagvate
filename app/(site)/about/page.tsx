@@ -439,12 +439,12 @@ export default function AboutPage() {
         {/* Floating Card Container (Matching Reference Image 2) */}
         <div className="relative z-10 page-container max-w-4xl text-center px-4 sm:px-6 w-full pt-2 sm:pt-4">
           <div className="bg-[#FFFDF9]/95 sm:bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#E86F1D]/35 shadow-[0_16px_40px_rgba(0,0,0,0.18)] p-6 sm:p-10 md:p-12 space-y-5">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-[#E86F1D]">
+            <p className="text-[18px] sm:text-[20px] font-extrabold uppercase tracking-[0.12em] leading-[1.6] pt-1 text-[#B84A0B]">
               {lang === "hi" ? "समग्र समाज उत्थान का संकल्प" : "WALKING TOGETHER FOR HUMANITY"}
             </p>
 
             <ParagraphReveal yOffset={20}>
-              <blockquote className="font-editorial text-base sm:text-xl md:text-2xl text-[#2B1810] font-semibold leading-relaxed">
+              <blockquote className="font-editorial text-[18px] sm:text-xl md:text-2xl text-[#2B1810] font-semibold leading-relaxed">
                 {lang === "hi"
                   ? "“इन निरंतर प्रयासों के माध्यम से, नमो भगवते वासुदेवाय ट्रस्ट एक ऐसे समाज के निर्माण के लिए समर्पित है जहाँ सनातन मूल्य और आधुनिक क्षमताएँ साथ-साथ आगे बढ़ें — हर बच्चे, हर महिला, हर युवा और हर किसान के जीवन को छूते हुए।”"
                   : "“Through these efforts, Namo Bhagwate Vasudevaya Foundation strives to build a society where ancient values and modern capability walk hand in hand — one child, one woman, one young person, and one farmer at a time.”"}
@@ -454,14 +454,14 @@ export default function AboutPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
               <button
                 onClick={() => openDonateModal("General Seva")}
-                className="w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-xl bg-[#E86F1D] hover:bg-[#D25E12] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-xl bg-[#E86F1D] hover:bg-[#D25E12] text-white font-extrabold text-[16px] uppercase tracking-wider shadow-md hover:shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Heart className="w-4 h-4 fill-current text-white" />
                 <span>{lang === "hi" ? "सेवा में सहयोग करें" : "Support Our Seva"}</span>
               </button>
               <Link
                 href="/membership"
-                className="w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-xl bg-[#FFF9F2] hover:bg-white text-[#2B1810] font-bold text-xs sm:text-sm uppercase tracking-wider border border-[#E86F1D]/60 shadow-xs hover:shadow-sm active:scale-95 transition-all text-center"
+                className="w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-xl bg-[#FFF9F2] hover:bg-white text-[#2B1810] font-extrabold text-[16px] uppercase tracking-wider border border-[#E86F1D]/60 shadow-xs hover:shadow-sm active:scale-95 transition-all text-center"
               >
                 <span>{lang === "hi" ? "ट्रस्ट के सदस्य बनें" : "Become a Member"}</span>
               </Link>

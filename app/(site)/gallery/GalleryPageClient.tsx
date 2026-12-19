@@ -130,6 +130,27 @@ interface CuratedCategory {
 
 const CURATED_CATEGORIES: CuratedCategory[] = [
   {
+    key: "shrimad-bhagwat-katha",
+    labelEn: "Shrimad Bhagwat Katha",
+    labelHi: "श्रीमद्भागवत कथा",
+    match: (i) =>
+      i.type === "video" &&
+      (/bhagwat|भागवत/i.test(i.event || "") ||
+        /bhagwat|भागवत/i.test(i.eventHi || "") ||
+        /bhagwat|भागवत/i.test(i.title || "") ||
+        /bhagwat|भागवत/i.test(i.titleHi || "")),
+  },
+  {
+    key: "swami-ramdev-ji",
+    labelEn: "Swami Ramdev Ji & Prasadam",
+    labelHi: "स्वामी रामदेव जी एवं प्रसाद सेवा",
+    match: (i) =>
+      /ramdev|रामदेव/i.test(i.event || "") ||
+      /ramdev|रामदेव/i.test(i.eventHi || "") ||
+      /ramdev|रामदेव/i.test(i.title || "") ||
+      /ramdev|रामदेव/i.test(i.titleHi || ""),
+  },
+  {
     key: "pujaniya-sadhvi-ji",
     labelEn: "Pujaniya Sadhvi Vijeshanand Saraswati Ji",
     labelHi: "पूजनीय साध्वी विजेशानंद सरस्वती जी",
@@ -151,8 +172,8 @@ const CURATED_CATEGORIES: CuratedCategory[] = [
     labelEn: "Community & Annadanam Seva",
     labelHi: "समाज सेवा एवं अन्नदान",
     match: (i) =>
-      /community|annadanam|healthcare|parivar|seva/i.test(i.event || "") ||
-      /community|annadanam|bhandara|healthcare|seva/i.test(i.title || ""),
+      /community & annadanam seva/i.test(i.event || "") ||
+      /समाज सेवा एवं अन्नदान/i.test(i.eventHi || ""),
   },
   {
     key: "vedic-gurukul",
