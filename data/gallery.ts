@@ -21,6 +21,7 @@ export interface GalleryItem {
   thumbnail: string;
   alt: string;
   videoProvider?: VideoProvider;
+  useOriginalAudio?: boolean;
   focalPoint?: string;
   aspectRatio?: string;
   displayOrder: number;
