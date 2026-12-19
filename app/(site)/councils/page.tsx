@@ -88,6 +88,16 @@ function buildCouncilProfiles(): CouncilProfile[] {
     });
   }
 
+  for (let i = 1; i <= 14; i++) {
+    const num = String(i).padStart(2, "0");
+    pushUnique({
+      name: `IAS & ADMINISTRATION (${num})`,
+      subtitle: "IAS & ADMINISTRATION • UTTAR PRADESH",
+      image: `/images/councils/ias/ias-dec19-${num}.jpg`,
+      category: "ias",
+    });
+  }
+
   for (const p of UP_LEADERSHIP_PROFILES) {
     if (p.category === "constitutional" && p.image) {
       pushUnique({
