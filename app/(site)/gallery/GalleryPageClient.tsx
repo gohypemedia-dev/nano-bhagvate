@@ -3,7 +3,6 @@
 import React, { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import {
-  Search,
   Play,
   ChevronLeft,
   ChevronRight,
@@ -211,7 +210,6 @@ const CURATED_CATEGORIES: CuratedCategory[] = [
 
 export default function GalleryPageClient({ initialItems }: { initialItems?: GalleryItem[] } = {}) {
   const { lang } = useApp();
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [activeMediaFilter, setActiveMediaFilter] = useState<MediaFilter>("all");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(12);
@@ -221,23 +219,21 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
 
   const currentData = initialItems && initialItems.length > 0 ? initialItems : galleryData;
 
-  // Sort and filter items using curated categories (Shrimad Bhagwat Katha videos first)
+  // Sort and filter items using curated categories (Shrimad Bhagwat Katha videos first, then Swami Ramdev Ji videos)
   const filteredItems = useMemo(() => {
     const bhagwatCategory = CURATED_CATEGORIES[0];
+    const ramdevCategory = CURATED_CATEGORIES[1];
     let list = [...currentData].sort((a, b) => {
-      const aIsBhagwat = bhagwatCategory.match(a) ? 0 : 1;
-      const bIsBhagwat = bhagwatCategory.match(b) ? 0 : 1;
-      if (aIsBhagwat !== bIsBhagwat) return aIsBhagwat - bIsBhagwat;
+      const rank = (item: GalleryItem) => {
+        if (bhagwatCategory.match(item)) return 0;
+        if (item.type === "video" && ramdevCategory.match(item)) return 1;
+        return 2;
+      };
+      const rA = rank(a);
+      const rB = rank(b);
+      if (rA !== rB) return rA - rB;
       return a.displayOrder - b.displayOrder;
     });
-
-    // Filter by curated category
-    if (selectedCategory !== "all") {
-      const activeCat = CURATED_CATEGORIES.find((c) => c.key === selectedCategory);
-      if (activeCat) {
-        list = list.filter(activeCat.match);
-      }
-    }
 
     // Filter by media type
     if (activeMediaFilter === "photos") {
@@ -247,7 +243,7 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
     }
 
     return list;
-  }, [currentData, selectedCategory, activeMediaFilter]);
+  }, [currentData, activeMediaFilter]);
 
   // Pagination calculation
   const totalItems = filteredItems.length;
@@ -329,43 +325,10 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
         </div>
 
         {/* ==================================================================== */}
-        {/* FILTER & SEARCH BAR (Matching avsharyana.com dropdown + search btn)  */}
+        {/* MEDIA TYPE FILTER BAR (All / Photos / Videos)                        */}
         {/* ==================================================================== */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white/70 p-4 sm:p-5 rounded-2xl border border-[#E7D8C8] shadow-xs">
-          {/* Left: Category Dropdown & Search Button */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
-            <div className="relative flex-1 sm:w-72 min-w-[220px]">
-              <select
-                value={selectedCategory}
-                onChange={(e) => {
-                  setSelectedCategory(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="w-full h-11 px-3.5 py-2 rounded-lg border border-[#E7D8C8] bg-white text-xs sm:text-sm font-medium text-[#1E1612] focus:border-[#E86F1D] focus:outline-none shadow-2xs cursor-pointer"
-              >
-                <option value="all">
-                  {lang === "hi" ? "सभी श्रेणियां (All Categories)" : "Select Category / Title"}
-                </option>
-                {CURATED_CATEGORIES.map((cat) => (
-                  <option key={cat.key} value={cat.key}>
-                    {lang === "hi" ? cat.labelHi : cat.labelEn}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setCurrentPage(1)}
-              className="h-11 px-6 rounded-lg bg-[#E86F1D] hover:bg-[#D25E12] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
-            >
-              <Search className="w-4 h-4" />
-              <span>{lang === "hi" ? "खोजें" : "Search"}</span>
-            </button>
-          </div>
-
-          {/* Right: Media Type Filter Tabs (All / Photos / Videos) */}
-          <div className="flex items-center gap-1 bg-[#FBF2E7] p-1 rounded-xl border border-[#E7D8C8]/80 w-full md:w-auto justify-center">
+        <div className="flex items-center justify-center">
+          <div className="flex items-center gap-1 bg-[#FBF2E7] p-1.5 rounded-xl border border-[#E7D8C8]/80 shadow-xs">
             <button
               type="button"
               onClick={() => {
@@ -433,7 +396,6 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
             </div>
             <button
               onClick={() => {
-                setSelectedCategory("all");
                 setActiveMediaFilter("all");
                 setCurrentPage(1);
               }}
