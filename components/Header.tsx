@@ -186,6 +186,9 @@ export default function Header() {
     setActiveSiteLang(code);
     setLangMenuOpen(false);
     setMobileLangMenuOpen(false);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
     if (code === "en" || code === "hi") {
       setLang(code);
       triggerGoogleTranslate("en");
@@ -193,6 +196,9 @@ export default function Header() {
       setLang("en");
       triggerGoogleTranslate(code);
     }
+    setTimeout(() => {
+      window.location.reload();
+    }, 80);
   };
 
   const currentLangOption =

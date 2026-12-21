@@ -92,7 +92,13 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<"en" | "hi">("en");
+  const [lang, setLangState] = useState<"en" | "hi">("en");
+  const setLang = useCallback((nextLang: "en" | "hi") => {
+    setLangState(nextLang);
+    try {
+      localStorage.setItem("nbvt_lang", nextLang);
+    } catch {}
+  }, []);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [donateModal, setDonateModal] = useState<DonateModalState>({ isOpen: false });
@@ -109,8 +115,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lang]);
 
-  // Load cart from localStorage on mount
+  // Load saved language & cart from localStorage on mount
   useEffect(() => {
+    try {
+      const savedLang = localStorage.getItem("nbvt_lang");
+      if (savedLang === "en" || savedLang === "hi") {
+        setLangState(savedLang);
+      }
+    } catch {}
     try {
       const saved = localStorage.getItem("nbvt_cart");
       if (saved) {
