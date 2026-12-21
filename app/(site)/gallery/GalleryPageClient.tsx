@@ -221,9 +221,15 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
 
   const currentData = initialItems && initialItems.length > 0 ? initialItems : galleryData;
 
-  // Sort and filter items using curated categories
+  // Sort and filter items using curated categories (Shrimad Bhagwat Katha videos first)
   const filteredItems = useMemo(() => {
-    let list = [...currentData].sort((a, b) => a.displayOrder - b.displayOrder);
+    const bhagwatCategory = CURATED_CATEGORIES[0];
+    let list = [...currentData].sort((a, b) => {
+      const aIsBhagwat = bhagwatCategory.match(a) ? 0 : 1;
+      const bIsBhagwat = bhagwatCategory.match(b) ? 0 : 1;
+      if (aIsBhagwat !== bIsBhagwat) return aIsBhagwat - bIsBhagwat;
+      return a.displayOrder - b.displayOrder;
+    });
 
     // Filter by curated category
     if (selectedCategory !== "all") {

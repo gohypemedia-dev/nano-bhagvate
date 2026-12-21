@@ -30,6 +30,40 @@ export interface GalleryItem {
 
 export const galleryData: GalleryItem[] = [
   {
+    "id": "video-bhagwat-new-01",
+    "type": "video",
+    "title": "Shrimad Bhagwat Katha (New Video 01)",
+    "titleHi": "श्रीमद्भागवत कथा (नया वीडियो 01)",
+    "event": "Shrimad Bhagwat Katha",
+    "eventHi": "श्रीमद्भागवत कथा",
+    "src": "/videos/gallery/bhagwat-new-01.mp4",
+    "thumbnail": "",
+    "alt": "Shrimad Bhagwat Katha New Video 01 - Namo Bhagwate Vasudevaya Trust",
+    "videoProvider": "mp4",
+    "useOriginalAudio": true,
+    "focalPoint": "center",
+    "aspectRatio": "16/9",
+    "displayOrder": 1,
+    "date": "2026"
+  },
+  {
+    "id": "video-bhagwat-new-02",
+    "type": "video",
+    "title": "Shrimad Bhagwat Katha (New Video 02)",
+    "titleHi": "श्रीमद्भागवत कथा (नया वीडियो 02)",
+    "event": "Shrimad Bhagwat Katha",
+    "eventHi": "श्रीमद्भागवत कथा",
+    "src": "/videos/gallery/bhagwat-new-02.mp4",
+    "thumbnail": "",
+    "alt": "Shrimad Bhagwat Katha New Video 02 - Namo Bhagwate Vasudevaya Trust",
+    "videoProvider": "mp4",
+    "useOriginalAudio": true,
+    "focalPoint": "center",
+    "aspectRatio": "16/9",
+    "displayOrder": 2,
+    "date": "2026"
+  },
+  {
     "id": "video-bhagwat-raw-01",
     "type": "video",
     "title": "Shrimad Bhagwat Katha (Video 01)",
@@ -596,7 +630,7 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-039.jpg",
     "alt": "Trust Seva New Photo 039 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -93,
     "date": "2026"
   },
   {
@@ -610,7 +644,7 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-040.jpg",
     "alt": "Trust Seva New Photo 040 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -95,
     "date": "2026"
   },
   {
@@ -847,8 +881,8 @@ export const galleryData: GalleryItem[] = [
     "src": "/images/gallery/dec19-new/dec19-new-photo-057.jpg",
     "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-057.jpg",
     "alt": "Trust Seva New Photo 057 - Namo Bhagwate Vasudevaya Trust",
-    "focalPoint": "center",
-    "displayOrder": 0,
+    "focalPoint": "50% 15%",
+    "displayOrder": -99,
     "date": "2026"
   },
   {
@@ -1086,7 +1120,21 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-074.jpg",
     "alt": "Trust Seva New Photo 074 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -100,
+    "date": "2026"
+  },
+  {
+    "id": "photo-dec19-new-nayab-saini-01",
+    "type": "photo",
+    "title": "Trust Seva & Spiritual Yatra - CM Nayab Singh Saini",
+    "titleHi": "ट्रस्ट सेवा एवं पावन यात्रा झलकियाँ - मुख्यमंत्री नायब सिंह सैनी",
+    "event": "Trust Seva",
+    "eventHi": "ट्रस्ट सेवा",
+    "src": "/images/gallery/dec19-new/nayab-singh-saini-01.jpeg",
+    "thumbnail": "/images/gallery/dec19-new/nayab-singh-saini-01.jpeg",
+    "alt": "Pujaniya Sadhvi Vijeshanand Saraswati Ji with CM Nayab Singh Saini - Namo Bhagwate Vasudevaya Trust",
+    "focalPoint": "center",
+    "displayOrder": -102,
     "date": "2026"
   },
   {
@@ -1100,7 +1148,7 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-075.jpg",
     "alt": "Trust Seva New Photo 075 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -101,
     "date": "2026"
   },
   {
@@ -1114,7 +1162,7 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-076.jpg",
     "alt": "Trust Seva New Photo 076 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -103,
     "date": "2026"
   },
   {
@@ -1128,7 +1176,7 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/dec19-new/dec19-new-photo-077.jpg",
     "alt": "Trust Seva New Photo 077 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -104,
     "date": "2026"
   },
   {
@@ -2432,7 +2480,7 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/dec19/dec19-photo-057.jpg",
     "alt": "Trust Seva Photo 057 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -98,
     "date": "2026"
   },
   {
@@ -2651,8 +2699,8 @@ export const galleryData: GalleryItem[] = [
     "src": "/images/gallery/dec19/dec19-photo-067.jpg",
     "thumbnail": "/images/gallery/dec19/dec19-photo-067.jpg",
     "alt": "Trust Seva Photo 067 - Namo Bhagwate Vasudevaya Trust",
-    "focalPoint": "center",
-    "displayOrder": 0,
+    "focalPoint": "50% 15%",
+    "displayOrder": -97,
     "date": "2026"
   },
   {
@@ -4520,7 +4568,7 @@ export const galleryData: GalleryItem[] = [
     "thumbnail": "/images/gallery/founder/dec18-founder-051.jpg",
     "alt": "Pujaniya Sadhvi Vijeshanand Saraswati Ji 051 - Namo Bhagwate Vasudevaya Trust",
     "focalPoint": "center",
-    "displayOrder": 0,
+    "displayOrder": -96,
     "date": "2026"
   },
   {
@@ -4533,8 +4581,8 @@ export const galleryData: GalleryItem[] = [
     "src": "/images/gallery/founder/dec18-founder-052.jpg",
     "thumbnail": "/images/gallery/founder/dec18-founder-052.jpg",
     "alt": "Pujaniya Sadhvi Vijeshanand Saraswati Ji 052 - Namo Bhagwate Vasudevaya Trust",
-    "focalPoint": "center",
-    "displayOrder": 0,
+    "focalPoint": "50% 15%",
+    "displayOrder": -94,
     "date": "2026"
   },
   {
