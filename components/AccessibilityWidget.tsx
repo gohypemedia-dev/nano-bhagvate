@@ -4,8 +4,14 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Pause, Play, Square, Volume2 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { getActiveTranslateCode } from "@/components/GoogleTranslateBridge";
 
 type SpeechState = "idle" | "speaking" | "paused";
+
+const FEMALE_VOICE_HINTS =
+  /female|woman|girl|swara|neerja|heera|kalpana|lekha|pallavi|shruti|vani|shobha|meera|zira|hazel|samantha|victoria|karen|moira|tessa|aria|jenny|sonia|libby|google हिन्दी|google uk english female/i;
+const MALE_VOICE_HINTS =
+  /\bmale\b|\bman\b|madhur|prabhat|hemant|rishi|david|mark|george|daniel|guy|ryan|ravi/i;
 
 function extractReadableText(): string {
   const mainEl = document.querySelector("main");
@@ -13,14 +19,12 @@ function extractReadableText(): string {
 
   const clone = mainEl.cloneNode(true) as HTMLElement;
 
-  // Remove non-readable / decorative elements
   clone
     .querySelectorAll(
       "script, style, noscript, svg, button, nav, input, select, textarea, [aria-hidden='true'], .sr-only, .animate-marquee"
     )
     .forEach((el) => el.remove());
 
-  // Skip the first <section> (Hero section) if there is content after it
   const sections = clone.querySelectorAll(":scope > div > section, :scope > section");
   if (sections.length > 1) {
     sections[0].remove();
@@ -52,7 +56,7 @@ function extractReadableText(): string {
     .trim();
 }
 
-function splitIntoChunks(text: string, maxLen = 180): string[] {
+function splitIntoChunks(text: string, maxLen = 170): string[] {
   const cleaned = text.replace(/\s+/g, " ").trim();
   if (!cleaned) return [];
 
@@ -88,28 +92,30 @@ function splitIntoChunks(text: string, maxLen = 180): string[] {
   return chunks;
 }
 
-function detectSpeechLang(text: string, fallbackLang: string): string {
-  if ((text.match(/[\u0B80-\u0BFF]/g) || []).length > 15) return "ta-IN";
-  if ((text.match(/[\u0C80-\u0CFF]/g) || []).length > 15) return "kn-IN";
-  if ((text.match(/[\u0C00-\u0C7F]/g) || []).length > 15) return "te-IN";
-  if ((text.match(/[\u0D00-\u0D7F]/g) || []).length > 15) return "ml-IN";
-  if ((text.match(/[\u0900-\u097F]/g) || []).length > 20) return "hi-IN";
-  return fallbackLang === "hi" ? "hi-IN" : "en-IN";
+function detectLanguageCode(text: string, fallbackLang: string): "en" | "hi" | "ta" | "kn" | "te" | "ml" {
+  if ((text.match(/[\u0B80-\u0BFF]/g) || []).length > 10) return "ta";
+  if ((text.match(/[\u0C80-\u0CFF]/g) || []).length > 10) return "kn";
+  if ((text.match(/[\u0C00-\u0C7F]/g) || []).length > 10) return "te";
+  if ((text.match(/[\u0D00-\u0D7F]/g) || []).length > 10) return "ml";
+  if ((text.match(/[\u0900-\u097F]/g) || []).length > 15) return "hi";
+  const gtCode = getActiveTranslateCode();
+  if (gtCode && ["ta", "kn", "te", "ml"].includes(gtCode)) {
+    return gtCode as "ta" | "kn" | "te" | "ml";
+  }
+  return fallbackLang === "hi" ? "hi" : "en";
 }
 
-function pickBestVoice(voices: SpeechSynthesisVoice[], targetLang: string): SpeechSynthesisVoice | null {
+function pickFemaleVoice(voices: SpeechSynthesisVoice[], shortLang: string): SpeechSynthesisVoice | null {
   if (!voices.length) return null;
-  const prefix = targetLang.split("-")[0].toLowerCase();
-
-  const exactMatches = voices.filter((v) => v.lang.toLowerCase() === targetLang.toLowerCase());
-  const prefixMatches = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
-  const pool = exactMatches.length > 0 ? exactMatches : prefixMatches;
+  const targetPrefix = shortLang.toLowerCase();
+  const pool = voices.filter((v) => v.lang.toLowerCase().startsWith(targetPrefix));
   if (!pool.length) return null;
 
-  return (
-    pool.find((v) => /google|natural|neural|swara|madhur|neerja|prabhat|heera|kalpana/i.test(v.name)) ||
-    pool[0]
-  );
+  const nonMale = pool.filter((v) => !MALE_VOICE_HINTS.test(v.name));
+  const femaleMatch =
+    nonMale.find((v) => /in$/i.test(v.lang) && FEMALE_VOICE_HINTS.test(v.name)) ||
+    nonMale.find((v) => FEMALE_VOICE_HINTS.test(v.name));
+  return femaleMatch || null;
 }
 
 export default function AccessibilityWidget({ compact = false }: { compact?: boolean }) {
@@ -117,19 +123,19 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
   const pathname = usePathname();
   const hi = lang === "hi";
 
-  const [supported, setSupported] = useState(false);
   const [speechState, setSpeechState] = useState<SpeechState>("idle");
 
   const chunksRef = useRef<string[]>([]);
   const chunkIndexRef = useRef<number>(0);
   const activeRunIdRef = useRef<number>(0);
-  const speechLangRef = useRef<string>("en-IN");
+  const langCodeRef = useRef<"en" | "hi" | "ta" | "kn" | "te" | "ml">("en");
+  const modeRef = useRef<"speech" | "audio">("audio");
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const currentUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      setSupported(true);
       const loadVoices = () => {
         voicesRef.current = window.speechSynthesis.getVoices();
       };
@@ -146,6 +152,11 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
     chunksRef.current = [];
     chunkIndexRef.current = 0;
     currentUtteranceRef.current = null;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = "";
+      audioRef.current = null;
+    }
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -158,62 +169,111 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
 
   useEffect(() => {
     return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     };
   }, []);
 
-  const speakNextChunk = useCallback((runId: number) => {
+  const playNextAudioChunk = useCallback((runId: number) => {
     if (runId !== activeRunIdRef.current) return;
     const idx = chunkIndexRef.current;
     if (idx >= chunksRef.current.length) {
-      currentUtteranceRef.current = null;
+      audioRef.current = null;
       setSpeechState("idle");
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(chunksRef.current[idx]);
-    utterance.lang = speechLangRef.current;
-    utterance.rate = 1;
-    utterance.pitch = 1;
+    const tl = langCodeRef.current;
+    const q = chunksRef.current[idx];
+    const audio = new Audio(`/api/tts?tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(q)}`);
+    audioRef.current = audio;
 
-    const voices =
-      voicesRef.current.length > 0 ? voicesRef.current : window.speechSynthesis.getVoices();
-    const bestVoice = pickBestVoice(voices, speechLangRef.current);
-    if (bestVoice) {
-      utterance.voice = bestVoice;
-      utterance.lang = bestVoice.lang;
-    }
-
-    utterance.onend = () => {
+    audio.onended = () => {
       if (runId !== activeRunIdRef.current) return;
       chunkIndexRef.current += 1;
-      speakNextChunk(runId);
+      playNextAudioChunk(runId);
     };
 
-    utterance.onerror = (ev) => {
+    audio.onerror = () => {
       if (runId !== activeRunIdRef.current) return;
-      if (ev.error === "interrupted" || ev.error === "canceled") return;
       chunkIndexRef.current += 1;
-      speakNextChunk(runId);
+      playNextAudioChunk(runId);
     };
 
-    currentUtteranceRef.current = utterance;
-    window.speechSynthesis.speak(utterance);
+    audio.play().catch(() => {
+      if (runId !== activeRunIdRef.current) return;
+      setSpeechState("idle");
+    });
   }, []);
 
-  const handleTogglePlayPause = () => {
-    if (!supported) return;
+  const speakNextBrowserChunk = useCallback(
+    (runId: number) => {
+      if (runId !== activeRunIdRef.current) return;
+      const idx = chunkIndexRef.current;
+      if (idx >= chunksRef.current.length) {
+        currentUtteranceRef.current = null;
+        setSpeechState("idle");
+        return;
+      }
 
+      const voices =
+        voicesRef.current.length > 0 ? voicesRef.current : window.speechSynthesis.getVoices();
+      const femaleVoice = pickFemaleVoice(voices, langCodeRef.current);
+
+      // If no female browser voice exists for this language, seamlessly switch to /api/tts female MP3
+      if (!femaleVoice) {
+        modeRef.current = "audio";
+        playNextAudioChunk(runId);
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(chunksRef.current[idx]);
+      utterance.voice = femaleVoice;
+      utterance.lang = femaleVoice.lang;
+      utterance.rate = 1;
+      utterance.pitch = 1.05;
+
+      utterance.onend = () => {
+        if (runId !== activeRunIdRef.current) return;
+        chunkIndexRef.current += 1;
+        speakNextBrowserChunk(runId);
+      };
+
+      utterance.onerror = (ev) => {
+        if (runId !== activeRunIdRef.current) return;
+        if (ev.error === "interrupted" || ev.error === "canceled") return;
+        chunkIndexRef.current += 1;
+        speakNextBrowserChunk(runId);
+      };
+
+      currentUtteranceRef.current = utterance;
+      window.speechSynthesis.speak(utterance);
+    },
+    [playNextAudioChunk]
+  );
+
+  const handleTogglePlayPause = () => {
     if (speechState === "speaking") {
-      window.speechSynthesis.pause();
+      if (modeRef.current === "audio" && audioRef.current) {
+        audioRef.current.pause();
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.pause();
+      }
       setSpeechState("paused");
       return;
     }
 
     if (speechState === "paused") {
-      window.speechSynthesis.resume();
+      if (modeRef.current === "audio" && audioRef.current) {
+        audioRef.current.play().catch(() => {});
+      } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.resume();
+      }
       setSpeechState("speaking");
       return;
     }
@@ -222,21 +282,45 @@ export default function AccessibilityWidget({ compact = false }: { compact?: boo
     const chunks = splitIntoChunks(rawText);
     if (chunks.length === 0) return;
 
-    window.speechSynthesis.cancel();
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+
     activeRunIdRef.current += 1;
     const runId = activeRunIdRef.current;
 
+    const detected = detectLanguageCode(rawText, lang);
+    langCodeRef.current = detected;
     chunksRef.current = chunks;
     chunkIndexRef.current = 0;
-    speechLangRef.current = detectSpeechLang(rawText, lang);
+
+    // For South Indian languages (ta/kn/te/ml) use /api/tts female MP3 directly;
+    // for en/hi use female browser voice if available, otherwise /api/tts female MP3.
+    const voices =
+      typeof window !== "undefined" && "speechSynthesis" in window
+        ? voicesRef.current.length > 0
+          ? voicesRef.current
+          : window.speechSynthesis.getVoices()
+        : [];
+    const hasFemaleBrowserVoice =
+      (detected === "en" || detected === "hi") && Boolean(pickFemaleVoice(voices, detected));
 
     setSpeechState("speaking");
-    setTimeout(() => {
-      speakNextChunk(runId);
-    }, 60);
-  };
 
-  if (!supported) return null;
+    if (hasFemaleBrowserVoice) {
+      modeRef.current = "speech";
+      setTimeout(() => {
+        speakNextBrowserChunk(runId);
+      }, 60);
+    } else {
+      modeRef.current = "audio";
+      playNextAudioChunk(runId);
+    }
+  };
 
   return (
     <div className="inline-flex items-center gap-1 select-none shrink-0 notranslate">
