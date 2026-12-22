@@ -27,12 +27,16 @@ interface GalleryModalProps {
 }
 
 const GALLERY_AUDIO_TRACKS = [
-  "/audio/mantra.mp3",
-  "/audio/bhajan-1.mp3",
-  "/audio/bhajan-2.mp3",
-  "/audio/bhajan-3.mp3",
-  "/audio/bhajan-4.mp3",
-  "/audio/bhajan-5.mp3",
+  "/audio/bhajan-clip-01.mp3",
+  "/audio/bhajan-clip-06.mp3",
+  "/audio/bhajan-clip-02.mp3",
+  "/audio/bhajan-clip-07.mp3",
+  "/audio/bhajan-clip-03.mp3",
+  "/audio/bhajan-clip-08.mp3",
+  "/audio/bhajan-clip-04.mp3",
+  "/audio/bhajan-clip-09.mp3",
+  "/audio/bhajan-clip-05.mp3",
+  "/audio/bhajan-clip-10.mp3",
 ];
 
 function getAudioTrackForItem(id: string): string {

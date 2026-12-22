@@ -599,6 +599,51 @@ export const SERVICE_CELLS: ServiceCell[] = [
         image: "/images/members/manoj-kumar-agrawal.jpg",
         subtitle: "WEST BENGAL CADRE (IAS 1990)",
       },
+      {
+        name: "SHRI BHUPENDER YADAV",
+        image: "/images/members/bhupender-yadav.jpg",
+        subtitle: "UNION CABINET MINISTER, ENVIRONMENT, FOREST & CLIMATE CHANGE, GOVT. OF INDIA",
+      },
+      {
+        name: "SHRI KIRTI VARDHAN SINGH",
+        image: "/images/members/kirti-vardhan-singh.jpg",
+        subtitle: "UNION MINISTER OF STATE, ENVIRONMENT, FOREST & CLIMATE CHANGE, GOVT. OF INDIA",
+      },
+      {
+        name: "NARENDRA BHUSHAN",
+        image: "/images/members/narendra-bhushan.jpg",
+        subtitle: "SECRETARY, MINISTRY OF ENVIRONMENT, GOVT. OF INDIA (IAS UP 1992)",
+      },
+      {
+        name: "SANTOSH TIWARI",
+        image: "/images/members/santosh-tiwari.jpg",
+        subtitle: "DIRECTOR GENERAL OF FORESTS & SPECIAL SECRETARY, MINISTRY OF ENVIRONMENT",
+      },
+      {
+        name: "SHRI RAO NARBIR SINGH",
+        image: "/images/members/rao-narbir-singh.jpg",
+        subtitle: "CABINET MINISTER, ENVIRONMENT, FOREST & WILDLIFE, HARYANA",
+      },
+      {
+        name: "SUDHIR RAJPAL",
+        image: "/images/members/sudhir-rajpal-env.jpg",
+        subtitle: "ADDITIONAL CHIEF SECRETARY, ENVIRONMENT, FOREST & WILDLIFE, HARYANA (IAS)",
+      },
+      {
+        name: "VIVEK SAXENA",
+        image: "/images/members/vivek-saxena.jpg",
+        subtitle: "PRINCIPAL CHIEF CONSERVATOR OF FORESTS (PCCF) & CHIEF WILDLIFE WARDEN, HARYANA (IFS)",
+      },
+      {
+        name: "ANURAG RASTOGI",
+        image: "/images/members/anurag-rastogi.jpg",
+        subtitle: "CHIEF SECRETARY, GOVERNMENT OF HARYANA (IAS)",
+      },
+      {
+        name: "SHEKHAR VIDYARTHI",
+        image: "/images/members/shekhar-vidyarthi.jpg",
+        subtitle: "CHAIRMAN, HARYANA STATE POLLUTION CONTROL BOARD & DG FIRE SERVICES (IAS 2004)",
+      },
     ],
   },
   {
@@ -650,6 +695,56 @@ export const SERVICE_CELLS: ServiceCell[] = [
         name: "SUDHEER RAJPAL",
         image: "/images/members/sudheer-rajpal.jpg",
         subtitle: "ADDITIONAL CHIEF SECRETARY, HEALTH & FAMILY WELFARE (IAS 1990)",
+      },
+      {
+        name: "DR. NARESH TREHAN",
+        image: "/images/members/dr-naresh-trehan.jpg",
+        subtitle: "FOUNDER & CHAIRMAN, MEDANTA | CARDIAC & CARDIOTHORACIC SURGERY (PADMA SHRI, PADMA BHUSHAN)",
+      },
+      {
+        name: "DR. DEVI PRASAD SHETTY",
+        image: "/images/members/dr-devi-prasad-shetty.jpg",
+        subtitle: "FOUNDER, NARAYANA HEALTH | CARDIAC SURGERY (PADMA SHRI, PADMA BHUSHAN)",
+      },
+      {
+        name: "DR. ASHOK SETH",
+        image: "/images/members/dr-ashok-seth.jpg",
+        subtitle: "CHAIRMAN, FORTIS ESCORTS HEART INSTITUTE | INTERVENTIONAL CARDIOLOGY (PADMA SHRI, PADMA BHUSHAN)",
+      },
+      {
+        name: "DR. T. S. KLER",
+        image: "/images/members/dr-ts-kler.jpg",
+        subtitle: "CARDIOLOGY & ELECTROPHYSIOLOGY SPECIALIST (PADMA BHUSHAN)",
+      },
+      {
+        name: "DR. SHIV KUMAR SARIN",
+        image: "/images/members/dr-shiv-kumar-sarin.jpg",
+        subtitle: "DIRECTOR, ILBS, NEW DELHI | LIVER & GASTROENTEROLOGY",
+      },
+      {
+        name: "DR. PANANGIPALLI VENUGOPAL",
+        image: "/images/members/dr-panangipalli-venugopal.jpg",
+        subtitle: "FORMER HEAD & DIRECTOR, AIIMS | CARDIOTHORACIC SURGERY",
+      },
+      {
+        name: "DR. P. VIJAY ANAND REDDY",
+        image: "/images/members/dr-p-vijay-anand-reddy.jpg",
+        subtitle: "DIRECTOR, APOLLO CANCER CENTRE, HYDERABAD | ONCOLOGY (PADMA SHRI 2026)",
+      },
+      {
+        name: "DR. K. R. PALANISWAMY",
+        image: "/images/members/dr-kr-palaniswamy.jpg",
+        subtitle: "SENIOR CONSULTANT, APOLLO HOSPITAL, CHENNAI | GASTROENTEROLOGY (PADMA BHUSHAN 2026)",
+      },
+      {
+        name: "PROF. SHYAM SUNDAR",
+        image: "/images/members/prof-shyam-sundar.jpg",
+        subtitle: "EMERITUS PROFESSOR, IMS BHU | INFECTIOUS DISEASES (PADMA SHRI 2026)",
+      },
+      {
+        name: "DR. DATTATREYUDU NORI",
+        image: "/images/members/dr-dattatreyudu-nori.jpg",
+        subtitle: "RADIATION ONCOLOGY SPECIALIST (PADMA BHUSHAN 2026)",
       },
     ],
   },
