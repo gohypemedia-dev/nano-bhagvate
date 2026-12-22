@@ -6,6 +6,7 @@ import {
   Play,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Maximize2,
   Film,
   Camera,
@@ -159,6 +160,14 @@ const CURATED_CATEGORIES: CuratedCategory[] = [
       /sadhvi|vijeshanand|साध्वी|विजेशानंद/i.test(i.titleHi || ""),
   },
   {
+    key: "public-life-memories",
+    labelEn: "Public Life & Cherished Memories",
+    labelHi: "राजनीतिक यात्रा एवं पावन स्मृतियाँ",
+    match: (i) =>
+      /public life & cherished memories|राजनीतिक यात्रा एवं पावन स्मृतियाँ/i.test(i.event || "") ||
+      /public life & cherished memories|राजनीतिक यात्रा एवं पावन स्मृतियाँ/i.test(i.eventHi || ""),
+  },
+  {
     key: "spiritual-discourse",
     labelEn: "Spiritual Discourse & Satsang",
     labelHi: "कथा एवं पावन सत्संग",
@@ -210,6 +219,7 @@ const CURATED_CATEGORIES: CuratedCategory[] = [
 
 export default function GalleryPageClient({ initialItems }: { initialItems?: GalleryItem[] } = {}) {
   const { lang } = useApp();
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [activeMediaFilter, setActiveMediaFilter] = useState<MediaFilter>("all");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(12);
@@ -235,6 +245,14 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
       return a.displayOrder - b.displayOrder;
     });
 
+    // Filter by selected category
+    if (selectedCategory !== "all") {
+      const activeCat = CURATED_CATEGORIES.find((c) => c.key === selectedCategory);
+      if (activeCat) {
+        list = list.filter(activeCat.match);
+      }
+    }
+
     // Filter by media type
     if (activeMediaFilter === "photos") {
       list = list.filter((i) => i.type === "photo");
@@ -243,7 +261,7 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
     }
 
     return list;
-  }, [currentData, activeMediaFilter]);
+  }, [currentData, selectedCategory, activeMediaFilter]);
 
   // Pagination calculation
   const totalItems = filteredItems.length;
@@ -325,9 +343,9 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
         </div>
 
         {/* ==================================================================== */}
-        {/* MEDIA TYPE FILTER BAR (All / Photos / Videos)                        */}
+        {/* MEDIA TYPE & CATEGORY FILTER BAR                                     */}
         {/* ==================================================================== */}
-        <div className="flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
           <div className="flex items-center gap-1 bg-[#FBF2E7] p-1.5 rounded-xl border border-[#E7D8C8]/80 shadow-xs">
             <button
               type="button"
@@ -374,6 +392,33 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
               <span>{lang === "hi" ? "वीडियो" : "Videos"}</span>
             </button>
           </div>
+
+          {/* 4 Curated Categories Dropdown (Orange) */}
+          <div className="relative w-full max-w-xs sm:max-w-sm">
+            <select
+              aria-label={lang === "hi" ? "श्रेणी चुनें" : "Select Category"}
+              value={selectedCategory}
+              onChange={(e) => {
+                setSelectedCategory(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="w-full appearance-none h-10 pl-4 pr-10 rounded-xl bg-[#E86F1D] hover:bg-[#D25E12] text-white text-xs sm:text-sm font-bold border border-[#D25E12] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#E86F1D]/40 transition-colors cursor-pointer"
+            >
+              <option value="all" className="bg-white text-[#1E1612] font-semibold">
+                {lang === "hi" ? "सभी श्रेणियां" : "All Categories"}
+              </option>
+              {CURATED_CATEGORIES.slice(0, 4).map((cat) => (
+                <option
+                  key={cat.key}
+                  value={cat.key}
+                  className="bg-white text-[#1E1612] font-medium"
+                >
+                  {lang === "hi" ? cat.labelHi : cat.labelEn}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="w-4 h-4 text-white pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+          </div>
         </div>
 
         {/* ==================================================================== */}
@@ -396,6 +441,7 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
             </div>
             <button
               onClick={() => {
+                setSelectedCategory("all");
                 setActiveMediaFilter("all");
                 setCurrentPage(1);
               }}
