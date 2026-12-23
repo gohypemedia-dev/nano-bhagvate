@@ -168,6 +168,14 @@ const CURATED_CATEGORIES: CuratedCategory[] = [
       /public life & cherished memories|राजनीतिक यात्रा एवं पावन स्मृतियाँ/i.test(i.eventHi || ""),
   },
   {
+    key: "rashtra-sevika-samiti",
+    labelEn: "Rashtra Sevika Samiti Prakoshth",
+    labelHi: "राष्ट्र सेविका समिति प्रकोष्ठ",
+    match: (i) =>
+      /rashtra sevika samiti|राष्ट्र सेविका समिति/i.test(i.event || "") ||
+      /rashtra sevika samiti|राष्ट्र सेविका समिति/i.test(i.eventHi || ""),
+  },
+  {
     key: "spiritual-discourse",
     labelEn: "Spiritual Discourse & Satsang",
     labelHi: "कथा एवं पावन सत्संग",
@@ -407,7 +415,7 @@ export default function GalleryPageClient({ initialItems }: { initialItems?: Gal
               <option value="all" className="bg-white text-[#1E1612] font-semibold">
                 {lang === "hi" ? "सभी श्रेणियां" : "All Categories"}
               </option>
-              {CURATED_CATEGORIES.slice(0, 4).map((cat) => (
+              {CURATED_CATEGORIES.slice(0, 5).map((cat) => (
                 <option
                   key={cat.key}
                   value={cat.key}
