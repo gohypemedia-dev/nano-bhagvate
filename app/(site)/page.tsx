@@ -546,7 +546,7 @@ export default function HomePage() {
                 />
               </div>
               <div className="font-sans font-bold text-2xl sm:text-3xl lg:text-[32px] text-[#E86F1D] leading-tight tracking-tight">
-                <CountUp start={20000} end={25000} suffix="+" duration={1600} />
+                <CountUp start={250000} end={300000} suffix="+" duration={1600} />
               </div>
               <div className="font-sans text-xs sm:text-[13px] md:text-sm font-bold text-black uppercase tracking-wider leading-snug">
                 {lang === "hi" ? "सक्रिय सदस्य" : "Members"}
@@ -606,7 +606,7 @@ export default function HomePage() {
                 />
               </div>
               <div className="font-sans font-bold text-2xl sm:text-3xl lg:text-[32px] text-[#E86F1D] leading-tight tracking-tight">
-                <CountUp start={90000} end={100000} suffix="+" duration={1800} />
+                <CountUp start={900000} end={1000000} suffix="+" duration={1800} />
               </div>
               <div className="font-sans text-xs sm:text-[13px] md:text-sm font-bold text-black uppercase tracking-wider leading-snug">
                 {lang === "hi" ? "लाभान्वित परिवार" : "People Impacted"}
@@ -741,6 +741,40 @@ export default function HomePage() {
         </div>
       </SectionReveal>
 
+
+      {/* VICE PRESIDENT SPOTLIGHT */}
+      <SectionReveal className="w-full py-10 sm:py-14 bg-[#FFFDF9]">
+        <div className="page-container max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E86F1D]/25 shadow-lg overflow-hidden flex flex-col md:flex-row items-center gap-6 sm:gap-8 p-6 sm:p-8">
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden shrink-0 border-2 border-[#E86F1D]/30 shadow-md">
+              <Image
+                src="/images/vp-jitender.jpg"
+                alt="Jitender Ji - Vice President, Namo Bhagwate Vasudevaya Trust"
+                fill
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="flex flex-col text-center md:text-left space-y-2.5">
+              <span className="inline-block self-center md:self-start px-3 py-1 rounded-full bg-[#FFF3E8] text-[#E86F1D] text-xs font-bold uppercase tracking-wider">
+                {lang === "hi" ? "उपाध्यक्ष • नमो भगवते वासुदेवाय ट्रस्ट" : "Vice President • Namo Bhagwate Vasudevaya Trust"}
+              </span>
+              <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#2B1810]">
+                {lang === "hi" ? "श्री जितेन्द्र जी" : "Shri Jitender Ji"}
+              </h3>
+              <p className="text-sm sm:text-base font-semibold text-[#6B4E3D]">
+                {lang === "hi"
+                  ? "कथूरा, सोनीपत (हरियाणा) • आरएसएस एवं भाजपा से 7+ वर्षों से सक्रिय जुड़ाव"
+                  : "Kathura, Sonipat (Haryana) • Associated with RSS & BJP for 7+ Years"}
+              </p>
+              <p className="text-sm sm:text-[15px] text-[#4A3728] leading-relaxed">
+                {lang === "hi"
+                  ? "सामाजिक सेवा, राष्ट्र निर्माण और सनातन संस्कृति के प्रचार-प्रसार में निरंतर सक्रिय भूमिका निभाते हुए ट्रस्ट के जन-कल्याणकारी प्रकल्पों को गति प्रदान कर रहे हैं।"
+                  : "Actively dedicated to social service, nation-building, and the promotion of Sanatan values, leading community welfare initiatives across the region."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
 
       {/* DEVOTEE TESTIMONIALS CAROUSEL (Matching reference design) */}
       <TestimonialsSection lang={lang} />
