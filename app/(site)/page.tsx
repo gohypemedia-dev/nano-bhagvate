@@ -658,7 +658,7 @@ export default function HomePage() {
             <div className="flex flex-col md:flex-row items-center gap-7 sm:gap-10">
               {/* Portrait with Double Golden-Saffron Frame */}
               <div className="relative shrink-0">
-                <div className="relative w-48 h-56 sm:w-56 sm:h-64 lg:w-60 lg:h-68 rounded-2xl overflow-hidden border-[3px] border-[#E86F1D]/40 ring-4 ring-[#FFF3E7] shadow-xl">
+                <div className="relative w-44 h-52 sm:w-56 sm:h-64 lg:w-60 lg:h-72 rounded-2xl overflow-hidden border-[3px] border-[#E86F1D]/40 ring-4 ring-[#FFF3E7] shadow-xl">
                   <Image
                     src="/images/vp-jitender.jpg"
                     alt="Shri Jitender Ji - Vice President, Namo Bhagwate Vasudevaya Trust"
@@ -679,7 +679,7 @@ export default function HomePage() {
                   <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#B84A0B]">
                     {lang === "hi" ? "नमो भगवते वासुदेवाय ट्रस्ट" : "Namo Bhagwate Vasudevaya Trust"}
                   </p>
-                  <h3 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2B1810] mt-1">
+                  <h3 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#E86F1D] mt-1">
                     {lang === "hi" ? "श्री जितेन्द्र जी" : "Shri Jitender Ji"}
                   </h3>
                 </div>
