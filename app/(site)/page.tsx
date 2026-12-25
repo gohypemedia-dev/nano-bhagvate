@@ -639,6 +639,75 @@ export default function HomePage() {
       {/* SACRED GALLERY & GLIMPSES SECTION */}
       <GallerySection />
 
+      {/* VICE PRESIDENT SPOTLIGHT (Above Our Members) */}
+      <SectionReveal className="py-14 sm:py-16 lg:py-20 bg-[#FFFDF9] border-t border-[#E7D8C8]">
+        <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center justify-center text-center mb-8 sm:mb-10">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#E86F1D] mb-2">
+              {lang === "hi" ? "ट्रस्ट नेतृत्व" : "TRUST LEADERSHIP"}
+            </span>
+            <TextReveal
+              as="h2"
+              className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2B1810] tracking-wide px-2"
+              text={lang === "hi" ? "उपाध्यक्ष परिचय" : "Vice President"}
+            />
+            <HeadingDivider className="mt-2.5" />
+          </div>
+
+          <div className="relative bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF9] to-[#FFF3E7] rounded-3xl border border-[#E86F1D]/25 shadow-[0_14px_40px_-10px_rgba(232,111,29,0.14)] overflow-hidden p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col md:flex-row items-center gap-7 sm:gap-10">
+              {/* Portrait with Double Golden-Saffron Frame */}
+              <div className="relative shrink-0">
+                <div className="relative w-48 h-56 sm:w-56 sm:h-64 lg:w-60 lg:h-68 rounded-2xl overflow-hidden border-[3px] border-[#E86F1D]/40 ring-4 ring-[#FFF3E7] shadow-xl">
+                  <Image
+                    src="/images/vp-jitender.jpg"
+                    alt="Shri Jitender Ji - Vice President, Namo Bhagwate Vasudevaya Trust"
+                    fill
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="mt-3 text-center">
+                  <span className="inline-block px-3.5 py-1 rounded-full bg-[#E86F1D] text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                    {lang === "hi" ? "उपाध्यक्ष" : "Vice President"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Details & Credentials */}
+              <div className="flex flex-col text-center md:text-left space-y-3.5 flex-1">
+                <div>
+                  <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#B84A0B]">
+                    {lang === "hi" ? "नमो भगवते वासुदेवाय ट्रस्ट" : "Namo Bhagwate Vasudevaya Trust"}
+                  </p>
+                  <h3 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2B1810] mt-1">
+                    {lang === "hi" ? "श्री जितेन्द्र जी" : "Shri Jitender Ji"}
+                  </h3>
+                </div>
+
+                {/* Key Highlight Pills */}
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-0.5">
+                  <span className="px-3 py-1 rounded-lg bg-[#FFF3E7] border border-[#E86F1D]/30 text-[#8C3607] text-xs sm:text-[13px] font-bold">
+                    {lang === "hi" ? "7+ वर्षों से ट्रस्ट से जुड़े" : "7+ Years with the Trust"}
+                  </span>
+                  <span className="px-3 py-1 rounded-lg bg-[#FFF3E7] border border-[#E86F1D]/30 text-[#8C3607] text-xs sm:text-[13px] font-bold">
+                    {lang === "hi" ? "भाजपा एवं आरएसएस कार्यकर्ता" : "Former BJP Member • RSS Contributor"}
+                  </span>
+                  <span className="px-3 py-1 rounded-lg bg-[#FBF6F0] border border-[#E7D8C8] text-[#4A3728] text-xs sm:text-[13px] font-semibold">
+                    {lang === "hi" ? "कथूरा, सोनीपत (हरियाणा)" : "Kathura, Sonipat (Haryana)"}
+                  </span>
+                </div>
+
+                <p className="text-sm sm:text-base text-[#3D2B1F] leading-relaxed">
+                  {lang === "hi"
+                    ? "श्री जितेन्द्र जी पिछले 7 वर्षों से भी अधिक समय से नमो भगवते वासुदेवाय ट्रस्ट से जुड़कर निरंतर सेवा कार्यों में सक्रिय हैं। इससे पूर्व वे भारतीय जनता पार्टी (BJP) से जुड़े रहे हैं तथा राष्ट्रीय स्वयंसेवक संघ (RSS) के लिए भी समर्पित भाव से कार्य कर चुके हैं।"
+                    : "Shri Jitender Ji has been associated with Namo Bhagwate Vasudevaya Trust for over 7 years, actively guiding its community welfare and spiritual outreach initiatives. He has previously been associated with the Bharatiya Janata Party (BJP) and has worked dedicatedly with the Rashtriya Swayamsevak Sangh (RSS) in service of society and culture."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
+
       {/* OUR MEMBERS SECTION (Contained Box Panel Matching Reference) */}
       <SectionReveal className="py-14 sm:py-18 lg:py-20 bg-[#FFF9F2] border-t border-[#E7D8C8] overflow-hidden">
         <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -741,40 +810,6 @@ export default function HomePage() {
         </div>
       </SectionReveal>
 
-
-      {/* VICE PRESIDENT SPOTLIGHT */}
-      <SectionReveal className="w-full py-10 sm:py-14 bg-[#FFFDF9]">
-        <div className="page-container max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E86F1D]/25 shadow-lg overflow-hidden flex flex-col md:flex-row items-center gap-6 sm:gap-8 p-6 sm:p-8">
-            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden shrink-0 border-2 border-[#E86F1D]/30 shadow-md">
-              <Image
-                src="/images/vp-jitender.jpg"
-                alt="Jitender Ji - Vice President, Namo Bhagwate Vasudevaya Trust"
-                fill
-                className="object-cover object-top"
-              />
-            </div>
-            <div className="flex flex-col text-center md:text-left space-y-2.5">
-              <span className="inline-block self-center md:self-start px-3 py-1 rounded-full bg-[#FFF3E8] text-[#E86F1D] text-xs font-bold uppercase tracking-wider">
-                {lang === "hi" ? "उपाध्यक्ष • नमो भगवते वासुदेवाय ट्रस्ट" : "Vice President • Namo Bhagwate Vasudevaya Trust"}
-              </span>
-              <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#2B1810]">
-                {lang === "hi" ? "श्री जितेन्द्र जी" : "Shri Jitender Ji"}
-              </h3>
-              <p className="text-sm sm:text-base font-semibold text-[#6B4E3D]">
-                {lang === "hi"
-                  ? "कथूरा, सोनीपत (हरियाणा) • आरएसएस एवं भाजपा से 7+ वर्षों से सक्रिय जुड़ाव"
-                  : "Kathura, Sonipat (Haryana) • Associated with RSS & BJP for 7+ Years"}
-              </p>
-              <p className="text-sm sm:text-[15px] text-[#4A3728] leading-relaxed">
-                {lang === "hi"
-                  ? "सामाजिक सेवा, राष्ट्र निर्माण और सनातन संस्कृति के प्रचार-प्रसार में निरंतर सक्रिय भूमिका निभाते हुए ट्रस्ट के जन-कल्याणकारी प्रकल्पों को गति प्रदान कर रहे हैं।"
-                  : "Actively dedicated to social service, nation-building, and the promotion of Sanatan values, leading community welfare initiatives across the region."}
-              </p>
-            </div>
-          </div>
-        </div>
-      </SectionReveal>
 
       {/* DEVOTEE TESTIMONIALS CAROUSEL (Matching reference design) */}
       <TestimonialsSection lang={lang} />
